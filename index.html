@@ -940,16 +940,19 @@ function renderParticipacion(){
     <div class="wait"><strong>Al cierre</strong><span>con los resultados</span></div></div><p class="sub">Fuente: <a href="${P.fuente[1]}">${P.fuente[0]}</a>.</p>`;
 }
 function hemiSVG(ps,tot){
-  const rows=11, r0=0.5, seats=[];
-  const radii=[...Array(rows)].map((_,i)=>r0+(1-r0)*i/(rows-1));
-  const sum=radii.reduce((a,r)=>a+r,0); let left=tot; const per=radii.map((r,i)=>{const n=i<rows-1?Math.round(tot*r/sum):0;return n;});
-  per[rows-1]=tot-per.slice(0,rows-1).reduce((a,x)=>a+x,0);
-  radii.forEach((r,i)=>{const n=per[i];for(let k=0;k<n;k++){const ang=Math.PI*(1-(n===1?0.5:k/(n-1)));seats.push({ang,x:r*Math.cos(ang),y:r*Math.sin(ang),r});}});
+  /* Hemiciclo: filas concéntricas con la misma separación entre puntos en todas direcciones; cada partido ocupa una cuña, por orden de escaños */
+  const r0=0.42; let rows=6, caps=[];
+  for(;rows<30;rows++){const s=(1-r0)/(rows-1);caps=[...Array(rows)].map((_,i)=>Math.floor(Math.PI*(r0+i*s)/s)+1);if(caps.reduce((a,x)=>a+x,0)>=tot)break;}
+  const s=(1-r0)/(rows-1), capT=caps.reduce((a,x)=>a+x,0);
+  let per=caps.map(c=>Math.floor(tot*c/capT)); let rest=tot-per.reduce((a,x)=>a+x,0);
+  for(let i=rows-1;rest>0;i=(i-1+rows)%rows){if(per[i]<caps[i]){per[i]++;rest--;}}
+  const seats=[];
+  per.forEach((n,i)=>{const r=r0+i*s;for(let k=0;k<n;k++){const ang=Math.PI*(1-(n===1?0.5:k/(n-1)));seats.push({ang,x:r*Math.cos(ang),y:r*Math.sin(ang),r});}});
   seats.sort((a,b)=>b.ang-a.ang||a.r-b.r);
   const col=[];ps.forEach(x=>{for(let k=0;k<x.esc;k++)col.push(x.col);});
-  const W=600,H=320,cx=300,cy=305,R=290,d=R*(1-r0)/(rows-1)*0.42;
-  return `<svg viewBox="0 0 ${W} ${H}" class="hemisvg" role="img" aria-label="Hemiciclo de ${tot} escaños">${seats.map((s,i)=>`<circle cx="${(cx+s.x*R).toFixed(1)}" cy="${(cy-s.y*R).toFixed(1)}" r="${d.toFixed(1)}" fill="${col[i]||"#ddd"}"><animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="${(i*0.004).toFixed(3)}s" fill="freeze"/></circle>`).join("")}
-   <text x="${cx}" y="${cy-48}" text-anchor="middle" class="hs-n">${tot}</text><text x="${cx}" y="${cy-24}" text-anchor="middle" class="hs-l">escaños</text><text x="${cx}" y="${cy-4}" text-anchor="middle" class="hs-l">mayoría: 176</text></svg>`;
+  const W=600,H=318,cx=300,cy=306,R=294,d=s*R*0.4;
+  return `<svg viewBox="0 0 ${W} ${H}" class="hemisvg" role="img" aria-label="Hemiciclo de ${tot} escaños">${seats.map((p,i)=>`<circle cx="${(cx+p.x*R).toFixed(1)}" cy="${(cy-p.y*R).toFixed(1)}" r="${d.toFixed(1)}" fill="${col[i]||"#ddd"}"><animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="${(i*0.004).toFixed(3)}s" fill="freeze"/></circle>`).join("")}
+   <text x="${cx}" y="${cy-44}" text-anchor="middle" class="hs-n">${tot}</text><text x="${cx}" y="${cy-20}" text-anchor="middle" class="hs-l">escaños</text><text x="${cx}" y="${cy-2}" text-anchor="middle" class="hs-l">mayoría: 176</text></svg>`;
 }
 function renderResultados(){
   const box=document.getElementById("ini-res"); const R=RESULTADOS;
