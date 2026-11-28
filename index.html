@@ -18,7 +18,7 @@
 /* Expediente público: papel frío y tinta. Los partidos no llevan color: el color solo marca el estado de una promesa. */
 :root{
   --paper:#f3f4f1; --sheet:#ffffff; --ink:#14181f; --muted:#4f5763; --rule:#d9dcd6; --hl:#FFD60A; --link:#14181f;
-  --ok:#1f7a4d; --part:#a86a00; --push:#3f5fc8; --bad:#b3261e; --none:#9a5a1e; --vague:#7a5a8f; --pend:#6b727c;
+  --ok:#1f7a4d; --part:#8a5600; --push:#3f5fc8; --bad:#b3261e; --none:#9a5a1e; --vague:#7a5a8f; --pend:#5b626b;
   --f-display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
   --f-quote:"Newsreader",Georgia,"Times New Roman",serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -42,9 +42,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .logo{flex:0 0 auto;width:clamp(48px,8vw,76px);height:auto;display:block}
 .brand{font-weight:900;font-size:clamp(30px,5.4vw,52px);letter-spacing:-.03em;line-height:1.05;margin:0}
 .brand span{background:var(--hl);color:#14181f;padding:0 .08em}
-.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.tag{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 .mastrow{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.upd{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);text-align:right;line-height:1.5}
+.upd{font-family:var(--f-mono);font-size:14px;color:var(--muted);text-align:right;line-height:1.5}
 
 /* Barra fija: menú y buscador */
 .bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
@@ -75,7 +75,7 @@ h3{font-weight:900;font-size:21px;letter-spacing:-.015em;margin:34px 0 12px}
 .sub{color:var(--muted);max-width:68ch;margin:0 0 18px}
 .lede{font-family:var(--f-quote);font-size:clamp(18px,2.2vw,21px);line-height:1.45;max-width:62ch;margin:0 0 6px}
 .note{background:var(--sheet);border-left:4px solid var(--ink);padding:12px 16px;max-width:75ch;margin:16px 0}
-.mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em}
+.mono{font-family:var(--f-mono);font-size:14px;letter-spacing:.02em}
 .muted{color:var(--muted)}
 .empty{color:var(--muted);padding:20px 0}
 
@@ -92,12 +92,12 @@ h3{font-weight:900;font-size:21px;letter-spacing:-.015em;margin:34px 0 12px}
 .cparty{color:var(--muted);font-size:14px}
 .cnum{font-weight:900;font-size:30px;line-height:1}.cnum small{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
 .clast{font-size:14px;line-height:1.35;border-top:1px solid var(--rule);padding-top:10px;margin-top:auto}
-.clast b{display:block;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.clast b{display:block;font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
 .cgo{font-weight:700;font-size:14px}
 
 /* Matriz por tema */
 .ttable{width:100%;border-collapse:collapse;font-size:15px;background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;overflow:hidden}
-.ttable th{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted);text-align:center;padding:10px 8px;border-bottom:1.5px solid var(--rule)}
+.ttable th{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted);text-align:center;padding:10px 8px;border-bottom:1.5px solid var(--rule)}
 .ttable th:first-child,.ttable td:first-child{text-align:left;padding-left:14px}
 .ttable td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:center}
 .ttable tr:last-child td{border-bottom:0}
@@ -108,21 +108,21 @@ h3{font-weight:900;font-size:21px;letter-spacing:-.015em;margin:34px 0 12px}
 /* Chips y filtros */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;align-items:center}
 .chip{font:inherit;font-size:14px;font-weight:500;border:1.5px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none}
-.chip b{font-family:var(--f-mono);font-weight:600;font-size:12px;color:var(--muted);margin-left:4px}
+.chip b{font-family:var(--f-mono);font-weight:600;font-size:14px;color:var(--muted);margin-left:4px}
 .chip[aria-pressed="true"],.chip[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip[aria-pressed="true"] b,.chip[aria-current="page"] b{color:var(--paper)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
 .filters input{font:inherit;font-size:15px;padding:7px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink);flex:1 1 240px;max-width:360px}
-.count{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.count{font-family:var(--f-mono);font-size:14px;color:var(--muted);margin:4px 0 10px}
 
 /* Promesa */
 .plist2{display:flex;flex-direction:column;gap:10px}
 .prom{background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;padding:14px 16px}
 .prom:target{border-color:var(--ink);box-shadow:0 0 0 3px var(--hl)}
 .pwho{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:6px}
-.pwho .ini{min-width:26px;height:26px;font-size:10px;padding:0 4px;border-radius:3px}
+.pwho .ini{min-width:26px;height:26px;font-size:12px;padding:0 4px;border-radius:3px}
 .ptxt{font-size:18px;line-height:1.38;font-weight:500;margin:0 0 6px}
-.pmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--muted)}
+.pmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14.5px;color:var(--muted)}
 .pmeta .st{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c)}
 .pmeta .st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
@@ -131,14 +131,14 @@ h3{font-weight:900;font-size:21px;letter-spacing:-.015em;margin:34px 0 12px}
 .g:hover::after,.g:focus::after{content:attr(data-g);position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:max-content;max-width:min(340px,82vw);background:var(--ink);color:var(--paper);font:400 14px/1.4 var(--f-sans,inherit);letter-spacing:0;text-transform:none;padding:9px 11px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:normal}
 .g:focus{outline:2px solid var(--hl);outline-offset:1px}
 dl.glos dt{font-weight:700;margin-top:10px}dl.glos dd{margin:2px 0 0;color:var(--muted)}
-.ptag{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:1px 6px}
+.ptag{font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);border-radius:4px;padding:1px 6px}
 .prog{border-style:dashed}
 .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin:4px 0 4px}
 .seg button{font:inherit;font-size:14px;font-weight:600;background:var(--sheet);color:var(--ink);border:0;padding:6px 14px;cursor:pointer}
 .seg button+button{border-left:1.5px solid var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .lsec{margin:22px 0 8px;font-size:17px}
-.badge{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.03em;border:1.5px solid var(--rule);border-radius:4px;padding:2px 7px;color:var(--ink)}
+.badge{font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.03em;border:1.5px solid var(--rule);border-radius:4px;padding:2px 7px;color:var(--ink)}
 details.more{margin-top:8px}
 details.more summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);list-style:none}
 details.more summary::-webkit-details-marker{display:none}
@@ -150,16 +150,16 @@ details.more[open] summary::before{content:"– "}
 .dlinks{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
 .bsum{overflow-x:auto;margin:14px 0}.bsum table{border-collapse:collapse;font-size:14px;min-width:560px;width:100%}
 .bsum th,.bsum td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:right}.bsum th:first-child,.bsum td:first-child{text-align:left}
-.bsum td b{font-weight:700}.bsum .pp{font-size:12px;color:var(--muted)}
+.bsum td b{font-weight:700}.bsum .pp{font-size:14px;color:var(--muted)}
 .btxt{white-space:pre-line}.btxt.cut{max-height:7.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
 .bmore{font:inherit;font-size:14px;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:var(--ink)}
-.role{font-family:var(--f-mono);font-size:11.5px;border:1.5px solid var(--rule);border-radius:4px;padding:0 6px}
+.role{font-family:var(--f-mono);font-size:13px;border:1.5px solid var(--rule);border-radius:4px;padding:0 6px}
 .nday{border-left:4px solid var(--hl);padding:2px 0 2px 12px;margin:0 0 16px}.nday h3{margin:0 0 4px;font-size:16px}.nday ul{margin:0;padding-left:18px}
 ul.erratas{padding-left:18px;max-width:75ch}ul.erratas li{margin:0 0 8px}
 .shr{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}
 .shr:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:15px;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
-.pid{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-decoration:none}
+.pid{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-decoration:none}
 .pid:hover{text-decoration:underline}
 
 /* Por tema: cuatro columnas */
@@ -169,18 +169,18 @@ ul.erratas{padding-left:18px;max-width:75ch}ul.erratas li{margin:0 0 8px}
 .colh{display:flex;gap:10px;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .colh .cname{font-size:16px}
 .mini{background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:15px;line-height:1.35}
-.mini .pmeta{font-size:12.5px;margin-top:4px}
+.mini .pmeta{font-size:14px;margin-top:4px}
 .none{color:var(--muted);font-size:14px;padding:6px 0}
 
 /* Programas y votaciones (heredado) */
 .vcard{background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;padding:16px 18px;margin:0 0 14px}
 .vcard h3{margin:4px 0 8px;font-size:19px}
 .vhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.vdate,.vmeta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.vres{font-family:var(--f-mono);font-size:12px;font-weight:600;border:1.5px solid var(--c,var(--ink));color:var(--c,var(--ink));padding:2px 8px;border-radius:4px;white-space:nowrap}
+.vdate,.vmeta{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.vres{font-family:var(--f-mono);font-size:14px;font-weight:600;border:1.5px solid var(--c,var(--ink));color:var(--c,var(--ink));padding:2px 8px;border-radius:4px;white-space:nowrap}
 .vcols{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 6px}
-.vcol b{display:block;font-size:13px;margin-bottom:4px}
-.pchip{display:inline-block;border:1.5px solid var(--rule);border-radius:999px;padding:1px 9px;margin:0 4px 4px 0;font-size:13px}
+.vcol b{display:block;font-size:14.5px;margin-bottom:4px}
+.pchip{display:inline-block;border:1.5px solid var(--rule);border-radius:999px;padding:1px 9px;margin:0 4px 4px 0;font-size:14.5px}
 .pgroup{border-top:1px solid var(--rule);padding:6px 0}
 .pgroup summary{cursor:pointer;font-weight:700;padding:5px 0}
 .pgroup summary b{font-family:var(--f-mono);font-weight:600;color:var(--muted);margin-left:6px}
@@ -202,12 +202,40 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
 footer a{color:var(--ink);font-weight:700}
 .cols3{grid-template-columns:repeat(3,1fr)}.cols2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:600px){.cols3,.cols2{grid-template-columns:1fr}}
-.crit{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4;margin:8px 0 18px}.crit th,.crit td{text-align:left;vertical-align:top;border-top:1.5px solid var(--rule);padding:9px 10px 9px 0}.crit th{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--muted)}.crit td:first-child{white-space:nowrap;font-weight:600}
+.crit{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4;margin:8px 0 18px}.crit th,.crit td{text-align:left;vertical-align:top;border-top:1.5px solid var(--rule);padding:9px 10px 9px 0}.crit th{font-family:var(--f-mono);font-size:14px;font-weight:600;color:var(--muted)}.crit td:first-child{white-space:nowrap;font-weight:600}
 .coin{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;margin:0 0 16px}.coin h3{margin:2px 0 4px;font-size:19px}.coin .cols4{margin-top:10px}.coin .mini{margin:0}.coin .none{font-size:14px;margin:0;padding:10px 12px;border:1.5px dashed var(--rule);border-radius:8px}
 .seats{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:8px 0 4px;border:1.5px solid var(--ink)}.seats span{background:var(--ink);border-right:1.5px solid var(--paper)}.seats span.off{background:var(--sheet)}
 .restab{border-collapse:collapse;width:100%;font-size:15px}.restab td,.restab th{padding:6px 8px 6px 0;border-top:1.5px solid var(--rule);text-align:left}.restab td.n{font-family:var(--f-mono);text-align:right}
 .precif{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 18px}.precif>div{background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px}.precif strong{display:block;font-family:var(--f-display);font-weight:900;font-size:34px;line-height:1.1}@media (max-width:600px){.precif{grid-template-columns:1fr 1fr}}
 .sumbox{font-size:20px;font-weight:700;margin:10px 0}
+
+/* Legibilidad y toque (28/11) */
+@media (max-width:760px){body{font-size:17px}}
+summary{min-height:44px;display:flex;align-items:center}
+.chip{min-height:40px;display:inline-flex;align-items:center;gap:4px}
+button.shr,a[href^="https://wa.me"]{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
+nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
+/* Jornada electoral */
+.jban{background:var(--ink);color:var(--paper);border-left:8px solid var(--hl);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.jban h2{color:var(--paper);margin:0 0 6px;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.jban p{margin:4px 0;font-size:17px;line-height:1.45;max-width:75ch}
+.jban a{color:var(--hl);font-weight:700;overflow-wrap:anywhere}
+.jban .jrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:10px}
+.jban .jrow div{background:rgba(255,255,255,.08);border-radius:6px;padding:8px 12px;font-size:15px}
+.jban .jrow b{display:block;font-size:22px;color:var(--hl)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 18px}
+.kpis>div{background:var(--sheet);border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpis strong{display:block;font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+.kpis span{font-size:15px;color:var(--muted)}
+.kpis .wait strong{font-size:18px;font-weight:700;color:var(--muted)}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
+.hemi{position:relative;display:flex;height:46px;border:1.5px solid var(--ink);border-radius:4px;overflow:visible;margin:22px 0 6px;background:var(--sheet)}
+.hemi span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--paper);border-right:1.5px solid var(--paper);overflow:hidden;white-space:nowrap}
+.hemi span:nth-child(4n+1){background:#14181f}.hemi span:nth-child(4n+2){background:#3d4450}.hemi span:nth-child(4n+3){background:#666e7a}.hemi span:nth-child(4n){background:#8f96a1}
+.hemi .mk{position:absolute;top:-8px;bottom:-8px;left:50.29%;border-left:3px dashed var(--bad)}
+.hemi .mkl{position:absolute;bottom:-34px;left:50.29%;transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--bad);white-space:nowrap;font-style:normal}
+.hemi{margin:14px 0 44px}@media (max-width:760px){.hemi span{font-size:0}}
+.restab td.up{color:var(--ok)}.restab td.down{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -215,7 +243,7 @@ footer a{color:var(--ink);font-weight:700}
 <header class="wrap mast">
   <div class="mastrow">
     <a class="brandrow" href="#inicio" aria-label="TrechoDeMenos, inicio"><svg class="logo" viewBox="200 250 680 580" role="img" aria-label="Logo de TrechoDeMenos: los postes DICHO y HECHO unidos por un trazo amarillo que no llega al final"><rect x="200" y="250" width="170" height="580" fill="var(--ink)"/><rect x="710" y="250" width="170" height="580" fill="var(--ink)"/><rect x="370" y="490" width="230" height="100" fill="var(--hl)"/><rect x="622" y="522" width="22" height="36" fill="var(--ink)"/><rect x="662" y="522" width="22" height="36" fill="var(--ink)"/><text x="285" y="540" transform="rotate(-90 285 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">DICHO</text><text x="795" y="540" transform="rotate(-90 795 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">HECHO</text></svg><div><h1 class="brand">Trecho<span>DeMenos</span></h1><p class="tag">Lo que va del dicho al hecho</p></div></a>
-    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 27/11/2026</span></div>
+    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 28/11/2026</span></div>
   </div>
 </header>
 <div class="bar"><div class="wrap barin">
@@ -227,7 +255,7 @@ footer a{color:var(--ink);font-weight:700}
 
 <main id="main" class="wrap">
   <section class="view" id="v-inicio" aria-labelledby="h-ini">
-    <div id="ini-res" hidden></div>
+    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div>
     <h2 id="h-ini">Lo que prometen para el 29‑N</h2>
     <p class="lede">Los compromisos del Frente Amplio, el PP, el PSOE y VOX en la campaña (de sus candidatos, portavoces y programas), con fecha, lugar y fuente. Durante la legislatura comprobaremos si se cumplen, con la prueba enlazada.</p>
     <p class="sub" id="ini-stats"></p>
@@ -694,6 +722,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-11-28","La web, lista para el 29-N: aviso con horarios que cambia a lo largo del día (colegios, avances de participación y resultados), bloque de participación y bloque de resultados con escaños, diferencia con 2023, participación, abstención, votos en blanco y nulos. Solo con datos oficiales del Ministerio del Interior. Además, letra más grande, botones más fáciles de pulsar y colores de estado con más contraste."],
   ["2026-11-27","Último día de campaña: un compromiso nuevo, del PSOE (subir en 2027 entre un 9 % y un 14 % las pensiones mínimas y no contributivas). El PP concretó dos que ya estaban en la web: un nuevo modelo de financiación autonómica en un año y los presupuestos de 2027 y 2028 (lo dijo Juan Bravo), y Feijóo puso nombre a su unidad contra el narcotráfico en el sur (recuperar el OCON Sur). El Frente Amplio y VOX no hicieron compromisos concretos nuevos en lo publicado."],
   ["2026-11-27","Debate a cuatro del 26/11 (Academia de Televisión): cuatro compromisos nuevos, PP 1 (Feijóo dejará el escaño si no gobierna), PSOE 2 (préstamos sin intereses de hasta 50.000 € para la primera vivienda y becas Erasmus de hasta 1.500 € al mes) y VOX 1 (el ingreso mínimo vital, solo para españoles). Además, doce compromisos que ya estaban en la web se repitieron en el debate: lo anotamos en cada uno (Frente Amplio 4, PP 3, PSOE 2, VOX 3)."],
   ["2026-11-26","Diez compromisos nuevos: Frente Amplio 1 (un Ministerio de Vivienda con plenas competencias), PP 7 (profesión de riesgo para Policía, Guardia Civil y Vigilancia Aduanera, penas por atentado contra agentes, unidad contra el crimen organizado en la frontera sur, cuotas de autónomos por enfermedad grave y tras el permiso de maternidad o paternidad, rebaja fiscal por renovar el alquiler tres años y que los jueces elijan a 12 vocales del CGPJ) y VOX 2 (IVA del 18 % y nuevo IRPF, y recorte de 112.000 M€ de gasto). El PSOE no hizo compromisos concretos nuevos en lo publicado."],
@@ -793,6 +822,14 @@ function renderMetodo(){
 
 /* ===== Resultados del 29-N (se rellena con datos oficiales del Ministerio del Interior) ===== */
 const RESULTADOS=null;
+/* Formato (solo datos oficiales de Interior, resultados.29neleccionesgenerales.es):
+   {escrutado:"98,7 %", hora:"23:40", fuente:["Ministerio del Interior","https://resultados.29neleccionesgenerales.es"],
+    participacion:68.12, abstencion:31.88, blancos:0.8, nulos:1.1,
+    partidos:[{n:"PP",p:"PP",esc:0,votos:0,pct:0}, ...]}  p = SUMAR|PP|PSOE|VOX para enlazar con sus promesas */
+/* Avances de participación de Interior (14:00 y 18:00 peninsular). pct23 = mismo avance en 2023, según Interior */
+const PARTICIPACION={fuente:["Ministerio del Interior","https://resultados.29neleccionesgenerales.es"],avances:[{h:"14:00",hc:"13:00",pct:null,pct23:null},{h:"18:00",hc:"17:00",pct:null,pct23:null}]};
+/* Escaños de 2023 (resultados definitivos, BOE-A-2023-18907) para comparar */
+const ESC2023={"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
@@ -851,16 +888,49 @@ function renderPactos(){
   el.innerHTML=PACTOS.map(a=>`<article class="coin"><div class="pmeta">${fmt(a.fecha)} · ${esc(a.firman.map(p=>CAND[p]?CAND[p].n:p).join(", "))}</div><h3>${esc(a.titulo)}</h3><p class="sub" style="margin:0">${(a.src||[]).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(" · ")}</p>
    ${a.puntos.map(pt=>`<div class="mini" style="margin-top:8px">${esc(pt.txt)}<div class="pmeta">${pt.nuevo?"No estaba en ningún programa de los firmantes":a.firman.map(p=>{const ids=(pt.rel||[]).filter(i=>i.startsWith("PRG-"+p+"-"));return `${esc(CAND[p]?CAND[p].n:p)}: ${ids.length?ids.map(i=>`<a href="#${i}">medida ${+i.split("-")[2].replace(/\D/g,"")}</a>`).join(", "):"no estaba en su programa"}`;}).join(" · ")}</div></div>`).join("")}</article>`).join("");
 }
+function renderJornada(){
+  const el=document.getElementById("jornada"); if(!el) return;
+  const t=Date.now(), U=s=>Date.parse(s), R=RESULTADOS;
+  const res='<a href="https://resultados.29neleccionesgenerales.es" rel="noopener">resultados.29neleccionesgenerales.es</a>';
+  const horario='<div class="jrow"><div><b>9:00 – 20:00</b>colegios abiertos, hora local (también en Canarias)</div><div><b>14:00 · 18:00</b>avances de participación (13:00 y 17:00 en Canarias)</div><div><b>21:00</b>primeros resultados oficiales (20:00 en Canarias)</div></div>';
+  let h="";
+  if(t<U("2026-11-28T23:00:00Z")) h=`<h2>Jornada de reflexión</h2><p>Hoy no se puede pedir el voto, y aquí no publicamos compromisos nuevos. Mañana, domingo 29-N, se vota.</p>${horario}`;
+  else if(t<U("2026-11-29T08:00:00Z")) h=`<h2>Hoy, 29-N, se vota</h2><p>Para votar necesitas el DNI (también en la app MiDNI), el pasaporte o el carné de conducir, con fotografía.</p>${horario}`;
+  else if(t<U("2026-11-29T19:00:00Z")) h=`<h2>Los colegios están abiertos</h2><p>Puedes votar hasta las 20:00, hora local. Lleva el DNI (o MiDNI), el pasaporte o el carné de conducir. Los datos de participación, aquí debajo en cuanto los publique Interior.</p>${horario}`;
+  else if(t<U("2026-11-29T20:00:00Z")) h=`<h2>Cerrados los colegios de la península</h2><p>En Canarias se vota hasta las 20:00 (21:00 en la península). Los primeros resultados oficiales llegan a las 21:00 (20:00 en Canarias).</p>`;
+  else if(!R && t<U("2026-12-02T00:00:00Z")) h=`<h2>Escrutinio en marcha</h2><p>Los resultados oficiales, en directo en ${res}. Aquí los tendrás en cuanto se publiquen, junto a lo que prometió cada partido.</p>`;
+  el.innerHTML=h?`<section class="jban" aria-live="polite">${h}</section>`:"";
+}
+function renderParticipacion(){
+  const box=document.getElementById("ini-part"); if(!box) return;
+  const t=Date.now(), P=PARTICIPACION, R=RESULTADOS;
+  const show=t>=Date.parse("2026-11-29T08:00:00Z")&&t<Date.parse("2026-12-02T00:00:00Z")&&!(R&&R.participacion!=null);
+  if(!show){box.hidden=true;return;} box.hidden=false;
+  const pc=x=>String(x).replace(".",",")+" %";
+  box.innerHTML=`<h2>Participación</h2><p class="sub">Avances oficiales del Ministerio del Interior. La participación final llega con los resultados.</p><div class="kpis">${P.avances.map(a=>a.pct==null?
+    (t>=Date.parse("2026-11-29T"+String(+a.h.slice(0,2)-1).padStart(2,"0")+":00:00Z")?`<div class="wait"><strong>Avance de las ${a.h}</strong><span>ya publicado: <a href="${P.fuente[1]}">en la web oficial</a>; aquí, en breve</span></div>`:`<div class="wait"><strong>Se publica a las ${a.h}</strong><span>(${a.hc} en Canarias)</span></div>`):
+    `<div><strong>${pc(a.pct)}</strong><span>a las ${a.h}${a.pct23!=null?` · en 2023, ${pc(a.pct23)} (${a.pct-a.pct23>=0?"+":""}${String((a.pct-a.pct23).toFixed(2)).replace(".",",")} puntos)`:""}</span></div>`).join("")}
+    <div class="wait"><strong>Al cierre</strong><span>con los resultados</span></div></div><p class="sub">Fuente: <a href="${P.fuente[1]}">${P.fuente[0]}</a>.</p>`;
+}
 function renderResultados(){
   const box=document.getElementById("ini-res"); const R=RESULTADOS;
   document.getElementById("nav-pactos").hidden=!(R||PACTOS.length);
   if(!R){box.hidden=true;return;} box.hidden=false;
-  const ps=R.partidos.filter(x=>x.esc>0), tot=ps.reduce((a,x)=>a+x.esc,0);
-  box.innerHTML=`<h2>Resultados del 29-N</h2><p class="sub">${esc(R.escrutado)} escrutado · Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas.</p>
-   <div class="tscroll"><table class="restab"><tr><th>Candidatura</th><th style="text-align:right">Escaños</th><th style="text-align:right">Votos</th><th style="text-align:right">%</th></tr>${ps.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${x.esc}</td><td class="n">${x.votos.toLocaleString("es-ES")}</td><td class="n">${String(x.pct).replace(".",",")}</td></tr>`).join("")}</table></div>
+  const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos), tot=ps.reduce((a,x)=>a+x.esc,0);
+  const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
+  const kp=(v,l)=>`<div><strong>${v}</strong><span>${l}</span></div>`;
+  const e23=x=>ESC2023[x.p]??ESC2023[x.n];
+  const nm=x=>x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}">${esc(x.n)}</a>`:esc(x.n);
+  box.innerHTML=`<h2>Resultados del 29-N</h2><p class="sub"><b>${esc(R.escrutado)} escrutado</b>${R.hora?` · actualizado a las ${esc(R.hora)}`:""} · Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos.</p>
+   <div class="kpis">${kp(pc(R.participacion),"participación"+(R.part23!=null?` (2023: ${pc(R.part23)})`:""))}${kp(pc(R.abstencion),"abstención")}${kp(pc(R.blancos),"votos en blanco")}${kp(pc(R.nulos),"votos nulos")}</div>
+   <h3>El reparto de los ${tot} escaños</h3>
+   <div class="hemi" role="img" aria-label="Reparto de escaños">${ps.map(x=>`<span style="width:${x.esc/tot*100}%" title="${esc(x.n)}: ${x.esc}">${x.esc/tot>=0.09?esc(x.n)+" "+x.esc:""}</span>`).join("")}<i class="mk"></i><i class="mkl">Mayoría absoluta: 176</i></div>
+   <div class="tscroll"><table class="restab"><tr><th>Candidatura</th><th style="text-align:right">Escaños</th><th style="text-align:right">± 2023</th><th style="text-align:right">Votos</th><th style="text-align:right">%</th></tr>${ps.map(x=>{const o=e23(x),d=o==null?null:x.esc-o;return `<tr><td>${nm(x)}</td><td class="n"><b>${x.esc}</b></td><td class="n ${d>0?"up":d<0?"down":""}">${d==null?"nuevo":d>0?"+"+d:d}</td><td class="n">${x.votos.toLocaleString("es-ES")}</td><td class="n">${String(x.pct).replace(".",",")}</td></tr>`;}).join("")}</table></div>
+   <p class="sub">«± 2023»: diferencia con los escaños de 2023 (resultados definitivos, BOE). El Frente Amplio se compara con Sumar.</p>
    <h3>Las cuentas</h3><p class="sub">Marca las candidaturas que quieras sumar. Para la investidura hace falta mayoría absoluta (176 de ${tot}) en la primera votación, o más síes que noes en la segunda. Es solo aritmética: no indicamos quién debería pactar con quién.</p>
    <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}">${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
-   <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div><hr style="border:0;border-top:1.5px solid var(--rule);margin:22px 0">`;
+   <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div>
+   <p class="sub">¿Y ahora? <a href="#temas">Lo que prometió cada uno, tema a tema</a> · <a href="#pactos">Pactos</a>, cuando los haya, cruzados con los programas.</p><hr style="border:0;border-top:1.5px solid var(--rule);margin:22px 0">`;
   const upd=()=>{const on=[...box.querySelectorAll('#sumchips .chip[aria-pressed="true"]')].map(b=>ps[+b.dataset.i]);const n=on.reduce((a,x)=>a+x.esc,0);
     document.getElementById("sumbar").innerHTML=on.map(x=>`<span style="width:${x.esc/tot*100}%"></span>`).join("")+`<span class="off" style="width:${(tot-n)/tot*100}%"></span>`;
     document.getElementById("sumtxt").textContent=on.length?`Suman ${n} escaños: ${n>=176?"llegan":"no llegan"} a la mayoría absoluta (176)${n<176?`; les faltan ${176-n}.`:"."}`:"Marca una o varias candidaturas.";};
@@ -909,7 +979,7 @@ let gqT; document.getElementById("gq").addEventListener("input",e=>{clearTimeout
 const tt=document.getElementById("totop");
 window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>900),{passive:true});
 tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-renderInicio(); renderResultados(); renderVotos(); renderProgramas(); renderMetodo(); route();
+renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); setInterval(()=>{renderJornada();renderParticipacion();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
 window.addEventListener("hashchange",route);
 /* Enlaces externos (fuentes, PDFs, redes): siempre en pestaña nueva */
 document.addEventListener("click",e=>{const l=e.target.closest("a[href]"); if(l&&/^https?:/i.test(l.href)&&l.host!==location.host){l.target="_blank"; l.rel="noopener noreferrer";}},true);
