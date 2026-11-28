@@ -236,6 +236,30 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .hemi .mkl{position:absolute;bottom:-34px;left:50.29%;transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--bad);white-space:nowrap;font-style:normal}
 .hemi{margin:14px 0 44px}@media (max-width:760px){.hemi span{font-size:0}}
 .restab td.up{color:var(--ok)}.restab td.down{color:var(--bad)}
+
+/* Bloque de resultados (versión con color) */
+.resbox{background:var(--sheet);border:1.5px solid var(--rule);border-radius:14px;padding:22px 24px;margin:6px 0 26px;box-shadow:0 6px 24px rgba(20,24,31,.06)}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+.res-kick{font-family:var(--f-mono);font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.res-head h2{margin:2px 0 0;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.03em}
+.res-esc{position:relative;min-width:200px;background:var(--paper);border-radius:8px;padding:8px 12px;overflow:hidden}
+.res-esc b{font-size:28px;font-weight:900;position:relative}.res-esc span{display:block;font-size:14px;color:var(--muted);position:relative}
+.res-esc i{position:absolute;left:0;bottom:0;height:5px;background:var(--hl)}
+.res-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
+@media (max-width:860px){.res-grid{grid-template-columns:1fr}}
+.hemisvg{width:100%;height:auto;display:block}.hs-n{font:900 46px var(--f-display);fill:var(--ink)}.hs-l{font:600 14px var(--f-display);fill:var(--muted)}
+.rb{margin:0 0 14px}.rb-top{display:flex;align-items:center;gap:10px}
+.rb-ini{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:34px;padding:0 6px;border-radius:6px;color:#fff;font-weight:900;font-size:15px;text-decoration:none}
+.rb-n{font-weight:700;font-size:17px;flex:1}.rb-esc{font-weight:900;font-size:28px;letter-spacing:-.02em}
+.dl{font-family:var(--f-mono);font-size:14px;font-weight:600;padding:3px 8px;border-radius:999px;min-width:62px;text-align:center}
+.dl.up{background:#e3f3ea;color:#1f7a4d}.dl.down{background:#fbe4e2;color:#b3261e}.dl.eq{background:var(--paper);color:var(--muted)}.dl.new{background:#fff4c2;color:#6b5200}
+.rb-bar{height:10px;background:var(--paper);border-radius:999px;margin:6px 0 3px;overflow:hidden}.rb-bar span{display:block;height:100%;border-radius:999px;animation:grow 1s ease-out}
+@keyframes grow{from{width:0}}
+.rb-meta{font-size:14px;color:var(--muted)}
+.chip .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:2px}
+.chip[aria-pressed="true"]{background:var(--pc,var(--ink));border-color:var(--pc,var(--ink));color:#fff}
+#sumbar{position:relative;height:30px;border-radius:999px}#sumbar span{border-right:0}#sumbar .m176{position:absolute;top:-6px;bottom:-6px;left:50.29%;border-left:3px dashed var(--ink)}
+.sumbox.ok{color:#1f7a4d}.sumbox.ko{color:#b3261e}
 </style>
 </head>
 <body>
@@ -829,7 +853,10 @@ const RESULTADOS=null;
 /* Avances de participación de Interior (14:00 y 18:00 peninsular). pct23 = mismo avance en 2023, según Interior */
 const PARTICIPACION={fuente:["Ministerio del Interior","https://resultados.29neleccionesgenerales.es"],avances:[{h:"14:00",hc:"13:00",pct:null,pct23:null},{h:"18:00",hc:"17:00",pct:null,pct23:null}]};
 /* Escaños de 2023 (resultados definitivos, BOE-A-2023-18907) para comparar */
-const ESC2023={"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
+/* Colores habituales de cada partido: SOLO en el bloque de resultados (en el resto de la web los partidos no llevan color) */
+const COLRES={"SUMAR":"#d6246e","PP":"#1d6fd6","PSOE":"#e0201b","VOX":"#4fae32"};
+const COLOTROS=["#5b626b","#7d848e","#9aa1ab","#b6bcc4","#4a5059","#c7ccd2"];
+const ESC2023={"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
@@ -912,28 +939,44 @@ function renderParticipacion(){
     `<div><strong>${pc(a.pct)}</strong><span>a las ${a.h}${a.pct23!=null?` · en 2023, ${pc(a.pct23)} (${a.pct-a.pct23>=0?"+":""}${String((a.pct-a.pct23).toFixed(2)).replace(".",",")} puntos)`:""}</span></div>`).join("")}
     <div class="wait"><strong>Al cierre</strong><span>con los resultados</span></div></div><p class="sub">Fuente: <a href="${P.fuente[1]}">${P.fuente[0]}</a>.</p>`;
 }
+function hemiSVG(ps,tot){
+  const rows=11, r0=0.5, seats=[];
+  const radii=[...Array(rows)].map((_,i)=>r0+(1-r0)*i/(rows-1));
+  const sum=radii.reduce((a,r)=>a+r,0); let left=tot; const per=radii.map((r,i)=>{const n=i<rows-1?Math.round(tot*r/sum):0;return n;});
+  per[rows-1]=tot-per.slice(0,rows-1).reduce((a,x)=>a+x,0);
+  radii.forEach((r,i)=>{const n=per[i];for(let k=0;k<n;k++){const ang=Math.PI*(1-(n===1?0.5:k/(n-1)));seats.push({ang,x:r*Math.cos(ang),y:r*Math.sin(ang),r});}});
+  seats.sort((a,b)=>b.ang-a.ang||a.r-b.r);
+  const col=[];ps.forEach(x=>{for(let k=0;k<x.esc;k++)col.push(x.col);});
+  const W=600,H=320,cx=300,cy=305,R=290,d=R*(1-r0)/(rows-1)*0.42;
+  return `<svg viewBox="0 0 ${W} ${H}" class="hemisvg" role="img" aria-label="Hemiciclo de ${tot} escaños">${seats.map((s,i)=>`<circle cx="${(cx+s.x*R).toFixed(1)}" cy="${(cy-s.y*R).toFixed(1)}" r="${d.toFixed(1)}" fill="${col[i]||"#ddd"}"><animate attributeName="opacity" from="0" to="1" dur="0.4s" begin="${(i*0.004).toFixed(3)}s" fill="freeze"/></circle>`).join("")}
+   <text x="${cx}" y="${cy-48}" text-anchor="middle" class="hs-n">${tot}</text><text x="${cx}" y="${cy-24}" text-anchor="middle" class="hs-l">escaños</text><text x="${cx}" y="${cy-4}" text-anchor="middle" class="hs-l">mayoría: 176</text></svg>`;
+}
 function renderResultados(){
   const box=document.getElementById("ini-res"); const R=RESULTADOS;
   document.getElementById("nav-pactos").hidden=!(R||PACTOS.length);
   if(!R){box.hidden=true;return;} box.hidden=false;
-  const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos), tot=ps.reduce((a,x)=>a+x.esc,0);
+  let oi=0;
+  const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos).map(x=>({...x,col:COLRES[x.p]||COLOTROS[oi++%COLOTROS.length]}));
+  const tot=ps.reduce((a,x)=>a+x.esc,0), max=Math.max(...ps.map(x=>x.esc));
   const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
-  const kp=(v,l)=>`<div><strong>${v}</strong><span>${l}</span></div>`;
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
-  const nm=x=>x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}">${esc(x.n)}</a>`:esc(x.n);
-  box.innerHTML=`<h2>Resultados del 29-N</h2><p class="sub"><b>${esc(R.escrutado)} escrutado</b>${R.hora?` · actualizado a las ${esc(R.hora)}`:""} · Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos.</p>
-   <div class="kpis">${kp(pc(R.participacion),"participación"+(R.part23!=null?` (2023: ${pc(R.part23)})`:""))}${kp(pc(R.abstencion),"abstención")}${kp(pc(R.blancos),"votos en blanco")}${kp(pc(R.nulos),"votos nulos")}</div>
-   <h3>El reparto de los ${tot} escaños</h3>
-   <div class="hemi" role="img" aria-label="Reparto de escaños">${ps.map(x=>`<span style="width:${x.esc/tot*100}%" title="${esc(x.n)}: ${x.esc}">${x.esc/tot>=0.09?esc(x.n)+" "+x.esc:""}</span>`).join("")}<i class="mk"></i><i class="mkl">Mayoría absoluta: 176</i></div>
-   <div class="tscroll"><table class="restab"><tr><th>Candidatura</th><th style="text-align:right">Escaños</th><th style="text-align:right">± 2023</th><th style="text-align:right">Votos</th><th style="text-align:right">%</th></tr>${ps.map(x=>{const o=e23(x),d=o==null?null:x.esc-o;return `<tr><td>${nm(x)}</td><td class="n"><b>${x.esc}</b></td><td class="n ${d>0?"up":d<0?"down":""}">${d==null?"nuevo":d>0?"+"+d:d}</td><td class="n">${x.votos.toLocaleString("es-ES")}</td><td class="n">${String(x.pct).replace(".",",")}</td></tr>`;}).join("")}</table></div>
-   <p class="sub">«± 2023»: diferencia con los escaños de 2023 (resultados definitivos, BOE). El Frente Amplio se compara con Sumar.</p>
+  const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:(/^otros/i.test(x.n)?"+":x.n.slice(0,4).toUpperCase());
+  const dif=x=>{const o=e23(x);if(o==null)return `<span class="dl new">nuevo</span>`;const d=x.esc-o;return `<span class="dl ${d>0?"up":d<0?"down":"eq"}">${d>0?"▲ +"+d:d<0?"▼ "+d:"= 0"}</span>`;};
+  box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N</div><h2>Resultados</h2></div>
+     <div class="res-esc"><b>${esc(R.escrutado)}</b><span>escrutado${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat(String(R.escrutado).replace(",","."))||0}%"></i></div></div>
+   <div class="res-grid"><div class="res-hemi">${hemiSVG(ps,tot)}</div>
+     <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
+       <div class="rb-bar"><span style="width:${x.esc/max*100}%;background:${x.col}"></span></div><div class="rb-meta">${x.votos.toLocaleString("es-ES")} votos · ${String(x.pct).replace(".",",")} %</div></div>`).join("")}</div></div>
+   <div class="kpis">${[[pc(R.participacion),"participación"+(R.part23!=null?` · 2023: ${pc(R.part23)}`:"")],[pc(R.abstencion),"abstención"],[pc(R.blancos),"votos en blanco"],[pc(R.nulos),"votos nulos"]].map(([v,l])=>`<div><strong>${v}</strong><span>${l}</span></div>`).join("")}</div>
+   <p class="sub">Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos. Diferencias con los escaños de 2023 (definitivos, BOE); el Frente Amplio se compara con Sumar. Los colores, solo en este bloque, son los que se asocian a cada partido.</p>
    <h3>Las cuentas</h3><p class="sub">Marca las candidaturas que quieras sumar. Para la investidura hace falta mayoría absoluta (176 de ${tot}) en la primera votación, o más síes que noes en la segunda. Es solo aritmética: no indicamos quién debería pactar con quién.</p>
-   <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}">${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
+   <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}" style="--pc:${x.col}"><i class="dot" style="background:${x.col}"></i>${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
    <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div>
-   <p class="sub">¿Y ahora? <a href="#temas">Lo que prometió cada uno, tema a tema</a> · <a href="#pactos">Pactos</a>, cuando los haya, cruzados con los programas.</p><hr style="border:0;border-top:1.5px solid var(--rule);margin:22px 0">`;
+   <p class="sub">¿Y ahora? <a href="#temas">Lo que prometió cada uno, tema a tema</a> · <a href="#pactos">Pactos</a>, cuando los haya, cruzados con los programas.</p></section>`;
   const upd=()=>{const on=[...box.querySelectorAll('#sumchips .chip[aria-pressed="true"]')].map(b=>ps[+b.dataset.i]);const n=on.reduce((a,x)=>a+x.esc,0);
-    document.getElementById("sumbar").innerHTML=on.map(x=>`<span style="width:${x.esc/tot*100}%"></span>`).join("")+`<span class="off" style="width:${(tot-n)/tot*100}%"></span>`;
-    document.getElementById("sumtxt").textContent=on.length?`Suman ${n} escaños: ${n>=176?"llegan":"no llegan"} a la mayoría absoluta (176)${n<176?`; les faltan ${176-n}.`:"."}`:"Marca una o varias candidaturas.";};
+    document.getElementById("sumbar").innerHTML=on.map(x=>`<span style="width:${x.esc/tot*100}%;background:${x.col}"></span>`).join("")+`<span class="off" style="width:${(tot-n)/tot*100}%"></span><i class="m176"></i>`;
+    const t=document.getElementById("sumtxt");t.className="sumbox"+(on.length?(n>=176?" ok":" ko"):"");
+    t.textContent=on.length?`Suman ${n} escaños: ${n>=176?"llegan":"no llegan"} a la mayoría absoluta (176)${n<176?`; les faltan ${176-n}.`:"."}`:"Marca una o varias candidaturas.";};
   box.querySelectorAll("#sumchips .chip").forEach(b=>b.addEventListener("click",()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");upd();}));upd();
 }
 
