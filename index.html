@@ -245,11 +245,11 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .res-esc{position:relative;min-width:200px;background:var(--paper);border-radius:8px;padding:8px 12px;overflow:hidden}
 .res-esc b{font-size:28px;font-weight:900;position:relative}.res-esc span{display:block;font-size:14px;color:var(--muted);position:relative}
 .res-esc i{position:absolute;left:0;bottom:0;height:5px;background:var(--hl)}
-.res-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
+.res-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}.res-hemi{position:sticky;top:12px}
 @media (max-width:860px){.res-grid{grid-template-columns:1fr}}
 .hemisvg{width:100%;height:auto;display:block}.hs-n{font:900 46px var(--f-display);fill:var(--ink)}.hs-l{font:600 14px var(--f-display);fill:var(--muted)}
 .rb{margin:0 0 14px}.rb-top{display:flex;align-items:center;gap:10px}
-.rb-ini{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:34px;padding:0 6px;border-radius:6px;color:#fff;font-weight:900;font-size:15px;text-decoration:none}
+.rb-ini:empty{min-width:18px;width:18px;height:18px;border-radius:50%;padding:0}.rb-ini{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:34px;padding:0 6px;border-radius:6px;color:#fff;font-weight:900;font-size:15px;text-decoration:none}
 .rb-n{font-weight:700;font-size:17px;flex:1}.rb-esc{font-weight:900;font-size:28px;letter-spacing:-.02em}
 .dl{font-family:var(--f-mono);font-size:14px;font-weight:600;padding:3px 8px;border-radius:999px;min-width:62px;text-align:center}
 .dl.up{background:#e3f3ea;color:#1f7a4d}.dl.down{background:#fbe4e2;color:#b3261e}.dl.eq{background:var(--paper);color:var(--muted)}.dl.new{background:#fff4c2;color:#6b5200}
@@ -857,7 +857,7 @@ const PARTICIPACION={fuente:["Ministerio del Interior","https://resultados.29nel
 /* Colores habituales de cada partido: SOLO en el bloque de resultados (en el resto de la web los partidos no llevan color) */
 const COLRES={"SUMAR":"#d6246e","PP":"#1d6fd6","PSOE":"#e0201b","VOX":"#4fae32"};
 const COLOTROS=["#5b626b","#7d848e","#9aa1ab","#b6bcc4","#4a5059","#c7ccd2"];
-const ESC2023={"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
+const ESC2023={"UPN-PP":1,"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
@@ -964,10 +964,10 @@ function renderResultados(){
   const tot=350, asig=ps.reduce((a,x)=>a+x.esc,0), max=Math.max(...ps.map(x=>x.esc));
   const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
-  const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:(/^otros/i.test(x.n)?"+":x.n.slice(0,4).toUpperCase());
+  const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:"";
   const dif=x=>{const o=e23(x);if(o==null)return `<span class="dl new">nuevo</span>`;const d=x.esc-o;return `<span class="dl ${d>0?"up":d<0?"down":"eq"}">${d>0?"▲ +"+d:d<0?"▼ "+d:"= 0"}</span>`;};
   box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N</div><h2>Resultados</h2></div>
-     <div class="res-esc"><b>${esc(R.escrutado)}</b><span>escrutado${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat(String(R.escrutado).replace(",","."))||0}%"></i></div></div>
+     <div class="res-esc"><b>${esc(R.escrutado)}</b><span>escrutado${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat((String(R.escrutado).match(/[\d.,]+/)||["0"])[0].replace(",","."))||0}%"></i></div></div>
    <div class="res-grid"><div class="res-hemi">${hemiSVG(ps,tot)}</div>
      <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
        <div class="rb-bar"><span style="width:${x.esc/max*100}%;background:${x.col}"></span></div><div class="rb-meta">${x.votos.toLocaleString("es-ES")} votos · ${String(x.pct).replace(".",",")} %</div></div>`).join("")}</div></div>
