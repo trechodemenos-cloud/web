@@ -846,7 +846,7 @@ function renderMetodo(){
 
 
 /* ===== Resultados del 29-N (se rellena con datos oficiales del Ministerio del Interior) ===== */
-const RESULTADOS={"escrutado": "Más del 14,88 %", "hora": "21:23 (hora peninsular)", "fuente": ["Ministerio del Interior, escrutinio provisional consultado a las 21:23 (hora peninsular)", "https://resultados.29neleccionesgenerales.es"], "participacion": 78.76, "part23": 66.59, "abstencion": 21.23, "blancos": 1.25, "nulos": 1.08, "partidos": [{"n": "PP", "esc": 128, "votos": 1490079, "pct": 30.51, "p": "PP"}, {"n": "PSOE", "esc": 113, "votos": 1480895, "pct": 30.33, "p": "PSOE"}, {"n": "VOX", "esc": 47, "votos": 705121, "pct": 14.44, "p": "VOX"}, {"n": "Frente Amplio", "esc": 11, "votos": 180654, "pct": 3.69, "p": "SUMAR"}, {"n": "ERC", "esc": 10, "votos": 124020, "pct": 2.54}, {"n": "EH Bildu", "esc": 7, "votos": 267294, "pct": 5.47}, {"n": "Junts", "esc": 5, "votos": 65843, "pct": 1.34}, {"n": "Adelante Andalucía", "esc": 4, "votos": 72431, "pct": 1.48}, {"n": "EAJ-PNV", "esc": 3, "votos": 155173, "pct": 3.17}, {"n": "Compromís-EUPV-Podem-ERPV", "esc": 3, "votos": 67587, "pct": 1.38}, {"n": "BNG", "esc": 2, "votos": 53261, "pct": 1.09}, {"n": "UPN-PP", "esc": 2, "votos": 18834, "pct": 0.38}]};
+const RESULTADOS={"escrutado": "En curso", "hora": "consultado a las 21:59 (hora peninsular)", "fuente": ["Ministerio del Interior, escrutinio provisional consultado a las 21:59 (hora peninsular)", "https://resultados.29neleccionesgenerales.es"], "participacion": 79.38, "part23": 66.59, "abstencion": 20.61, "blancos": 1.28, "nulos": 1.08, "partidos": [{"n": "PP", "esc": 133, "votos": 5063917, "pct": 31.79, "p": "PP"}, {"n": "PSOE", "esc": 118, "votos": 4709389, "pct": 29.57, "p": "PSOE"}, {"n": "VOX", "esc": 50, "votos": 2485272, "pct": 15.6, "p": "VOX"}, {"n": "ERC", "esc": 11, "votos": 502196, "pct": 3.15}, {"n": "Frente Amplio", "esc": 10, "votos": 730121, "pct": 4.58, "p": "SUMAR"}, {"n": "EH Bildu", "esc": 7, "votos": 439689, "pct": 2.76}, {"n": "Junts", "esc": 5, "votos": 254835, "pct": 1.6}, {"n": "Adelante Andalucía", "esc": 4, "votos": 305112, "pct": 1.91}, {"n": "Compromís-EUPV-Podem-ERPV", "esc": 3, "votos": 242082, "pct": 1.52}, {"n": "EAJ-PNV", "esc": 3, "votos": 231102, "pct": 1.45}, {"n": "BNG", "esc": 2, "votos": 167184, "pct": 1.04}, {"n": "UPN-PP", "esc": 2, "votos": 74326, "pct": 0.46}, {"n": "CCa-1ºCAN", "esc": 2, "votos": 6402, "pct": 0.04}]};
 /* Formato (solo datos oficiales de Interior, resultados.29neleccionesgenerales.es):
    {escrutado:"98,7 %", hora:"23:40", fuente:["Ministerio del Interior","https://resultados.29neleccionesgenerales.es"],
     participacion:68.12, abstencion:31.88, blancos:0.8, nulos:1.1,
@@ -857,7 +857,7 @@ const PARTICIPACION={fuente:["Ministerio del Interior","https://resultados.29nel
 /* Colores habituales de cada partido: SOLO en el bloque de resultados (en el resto de la web los partidos no llevan color) */
 const COLRES={"SUMAR":"#d6246e","PP":"#1d6fd6","PSOE":"#e0201b","VOX":"#4fae32"};
 const COLOTROS=["#5b626b","#7d848e","#9aa1ab","#b6bcc4","#4a5059","#c7ccd2"];
-const ESC2023={"UPN-PP":1,"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
+const ESC2023={"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
@@ -967,7 +967,7 @@ function renderResultados(){
   const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:"";
   const dif=x=>{const o=e23(x);if(o==null)return `<span class="dl new">nuevo</span>`;const d=x.esc-o;return `<span class="dl ${d>0?"up":d<0?"down":"eq"}">${d>0?"▲ +"+d:d<0?"▼ "+d:"= 0"}</span>`;};
   box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N</div><h2>Resultados</h2></div>
-     <div class="res-esc"><b>${esc(R.escrutado)}</b><span>escrutado${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat((String(R.escrutado).match(/[\d.,]+/)||["0"])[0].replace(",","."))||0}%"></i></div></div>
+     <div class="res-esc"><b>${esc(R.escrutado)}</b><span>${/\d/.test(R.escrutado)?"escrutado":"escrutinio"}${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat((String(R.escrutado).match(/[\d.,]+/)||["0"])[0].replace(",","."))||0}%"></i></div></div>
    <div class="res-grid"><div class="res-hemi">${hemiSVG(ps,tot)}</div>
      <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
        <div class="rb-bar"><span style="width:${x.esc/max*100}%;background:${x.col}"></span></div><div class="rb-meta">${x.votos.toLocaleString("es-ES")} votos · ${String(x.pct).replace(".",",")} %</div></div>`).join("")}</div></div>
