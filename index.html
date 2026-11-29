@@ -267,7 +267,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 <header class="wrap mast">
   <div class="mastrow">
     <a class="brandrow" href="#inicio" aria-label="TrechoDeMenos, inicio"><svg class="logo" viewBox="200 250 680 580" role="img" aria-label="Logo de TrechoDeMenos: los postes DICHO y HECHO unidos por un trazo amarillo que no llega al final"><rect x="200" y="250" width="170" height="580" fill="var(--ink)"/><rect x="710" y="250" width="170" height="580" fill="var(--ink)"/><rect x="370" y="490" width="230" height="100" fill="var(--hl)"/><rect x="622" y="522" width="22" height="36" fill="var(--ink)"/><rect x="662" y="522" width="22" height="36" fill="var(--ink)"/><text x="285" y="540" transform="rotate(-90 285 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">DICHO</text><text x="795" y="540" transform="rotate(-90 795 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">HECHO</text></svg><div><h1 class="brand">Trecho<span>DeMenos</span></h1><p class="tag">Lo que va del dicho al hecho</p></div></a>
-    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 28/11/2026</span></div>
+    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 29/11/2026</span></div>
   </div>
 </header>
 <div class="bar"><div class="wrap barin">
@@ -746,6 +746,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-11-29","Resultados del 29-N: empezamos a publicar el escrutinio oficial del Ministerio del Interior, con escaños, votos y porcentaje de cada candidatura, participación y la calculadora de mayorías. Es un resultado provisional y lo iremos actualizando hasta el final del recuento."],
   ["2026-11-28","La web, lista para el 29-N: aviso con horarios que cambia a lo largo del día (colegios, avances de participación y resultados), bloque de participación y bloque de resultados con escaños, diferencia con 2023, participación, abstención, votos en blanco y nulos. Solo con datos oficiales del Ministerio del Interior. Además, letra más grande, botones más fáciles de pulsar y colores de estado con más contraste."],
   ["2026-11-27","Último día de campaña: un compromiso nuevo, del PSOE (subir en 2027 entre un 9 % y un 14 % las pensiones mínimas y no contributivas). El PP concretó dos que ya estaban en la web: un nuevo modelo de financiación autonómica en un año y los presupuestos de 2027 y 2028 (lo dijo Juan Bravo), y Feijóo puso nombre a su unidad contra el narcotráfico en el sur (recuperar el OCON Sur). El Frente Amplio y VOX no hicieron compromisos concretos nuevos en lo publicado."],
   ["2026-11-27","Debate a cuatro del 26/11 (Academia de Televisión): cuatro compromisos nuevos, PP 1 (Feijóo dejará el escaño si no gobierna), PSOE 2 (préstamos sin intereses de hasta 50.000 € para la primera vivienda y becas Erasmus de hasta 1.500 € al mes) y VOX 1 (el ingreso mínimo vital, solo para españoles). Además, doce compromisos que ya estaban en la web se repitieron en el debate: lo anotamos en cada uno (Frente Amplio 4, PP 3, PSOE 2, VOX 3)."],
@@ -845,7 +846,7 @@ function renderMetodo(){
 
 
 /* ===== Resultados del 29-N (se rellena con datos oficiales del Ministerio del Interior) ===== */
-const RESULTADOS=null;
+const RESULTADOS={"escrutado": "Más del 14,88 %", "hora": "21:23 (hora peninsular)", "fuente": ["Ministerio del Interior, escrutinio provisional consultado a las 21:23 (hora peninsular)", "https://resultados.29neleccionesgenerales.es"], "participacion": 78.76, "part23": 66.59, "abstencion": 21.23, "blancos": 1.25, "nulos": 1.08, "partidos": [{"n": "PP", "esc": 128, "votos": 1490079, "pct": 30.51, "p": "PP"}, {"n": "PSOE", "esc": 113, "votos": 1480895, "pct": 30.33, "p": "PSOE"}, {"n": "VOX", "esc": 47, "votos": 705121, "pct": 14.44, "p": "VOX"}, {"n": "Frente Amplio", "esc": 11, "votos": 180654, "pct": 3.69, "p": "SUMAR"}, {"n": "ERC", "esc": 10, "votos": 124020, "pct": 2.54}, {"n": "EH Bildu", "esc": 7, "votos": 267294, "pct": 5.47}, {"n": "Junts", "esc": 5, "votos": 65843, "pct": 1.34}, {"n": "Adelante Andalucía", "esc": 4, "votos": 72431, "pct": 1.48}, {"n": "EAJ-PNV", "esc": 3, "votos": 155173, "pct": 3.17}, {"n": "Compromís-EUPV-Podem-ERPV", "esc": 3, "votos": 67587, "pct": 1.38}, {"n": "BNG", "esc": 2, "votos": 53261, "pct": 1.09}, {"n": "UPN-PP", "esc": 2, "votos": 18834, "pct": 0.38}]};
 /* Formato (solo datos oficiales de Interior, resultados.29neleccionesgenerales.es):
    {escrutado:"98,7 %", hora:"23:40", fuente:["Ministerio del Interior","https://resultados.29neleccionesgenerales.es"],
     participacion:68.12, abstencion:31.88, blancos:0.8, nulos:1.1,
@@ -960,7 +961,7 @@ function renderResultados(){
   if(!R){box.hidden=true;return;} box.hidden=false;
   let oi=0;
   const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos).map(x=>({...x,col:COLRES[x.p]||COLOTROS[oi++%COLOTROS.length]}));
-  const tot=ps.reduce((a,x)=>a+x.esc,0), max=Math.max(...ps.map(x=>x.esc));
+  const tot=350, asig=ps.reduce((a,x)=>a+x.esc,0), max=Math.max(...ps.map(x=>x.esc));
   const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
   const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:(/^otros/i.test(x.n)?"+":x.n.slice(0,4).toUpperCase());
@@ -971,7 +972,7 @@ function renderResultados(){
      <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
        <div class="rb-bar"><span style="width:${x.esc/max*100}%;background:${x.col}"></span></div><div class="rb-meta">${x.votos.toLocaleString("es-ES")} votos · ${String(x.pct).replace(".",",")} %</div></div>`).join("")}</div></div>
    <div class="kpis">${[[pc(R.participacion),"participación"+(R.part23!=null?` · 2023: ${pc(R.part23)}`:"")],[pc(R.abstencion),"abstención"],[pc(R.blancos),"votos en blanco"],[pc(R.nulos),"votos nulos"]].map(([v,l])=>`<div><strong>${v}</strong><span>${l}</span></div>`).join("")}</div>
-   <p class="sub">Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos. Diferencias con los escaños de 2023 (definitivos, BOE); el Frente Amplio se compara con Sumar. Los colores, solo en este bloque, son los que se asocian a cada partido.</p>
+   <p class="sub">Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos.${asig<tot?` <b>Resultado provisional:</b> con el recuento en marcha, quedan ${tot-asig} escaños por asignar (en gris en el hemiciclo) y los repartos, la participación y los porcentajes pueden cambiar.`:""} Diferencias con los escaños de 2023 (definitivos, BOE); el Frente Amplio se compara con Sumar. Los colores, solo en este bloque, son los que se asocian a cada partido.</p>
    <h3>Las cuentas</h3><p class="sub">Marca las candidaturas que quieras sumar. Para la investidura hace falta mayoría absoluta (176 de ${tot}) en la primera votación, o más síes que noes en la segunda. Es solo aritmética: no indicamos quién debería pactar con quién.</p>
    <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}" style="--pc:${x.col}"><i class="dot" style="background:${x.col}"></i>${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
    <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div>
