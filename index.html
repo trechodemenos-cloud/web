@@ -216,6 +216,28 @@ summary{min-height:44px;display:flex;align-items:center}
 button.shr,a[href^="https://wa.me"]{display:inline-flex;align-items:center;min-height:40px;padding:0 6px}
 nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 /* Jornada electoral */
+.camino{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:22px 24px;margin:18px 0 26px}
+.cm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.cm-head h2{margin:2px 0 6px;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.cm-head .sub{max-width:62ch;margin:0}
+.cm-count{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 16px;border-bottom:5px solid var(--hl)}
+.cm-count b{font-size:44px;font-weight:900;line-height:1;color:var(--hl)}
+.cm-count span{font-size:14px;line-height:1.35}
+.cm-list{list-style:none;margin:0;padding:0;position:relative}
+.cm-list li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0 14px;border-bottom:1px solid var(--rule);position:relative}
+.cm-list li:last-child{border-bottom:0}
+.cm-f{font-family:var(--mono,monospace);font-size:14px;font-weight:700;color:var(--muted);padding-top:3px}
+.cm-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cm-t b{font-size:19px}
+.cm-e{font-size:12.5px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--rule);color:var(--ink)}
+.cm-hecho .cm-e{background:#dff1e3;color:#1d6b33}
+.cm-prox .cm-e{background:var(--hl);color:#111}
+.cm-prox .cm-f{color:var(--ink)}
+.cm-pend .cm-t b{color:var(--ink)}
+.cm-b p{margin:5px 0;font-size:16px;line-height:1.45;max-width:70ch}
+.cm-dato{font-weight:700;background:#fff7cc;border-left:4px solid var(--hl);padding:6px 10px;border-radius:4px}
+.cm-src{font-size:13.5px;color:var(--muted)}
+@media (max-width:600px){.cm-list li{grid-template-columns:1fr;gap:4px}.camino{padding:18px 16px}.cm-count{width:100%}}
 .jban{background:var(--ink);color:var(--paper);border-left:8px solid var(--hl);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
 .jban h2{color:var(--paper);margin:0 0 6px;font-size:clamp(22px,3vw,30px);line-height:1.15}
 .jban p{margin:4px 0;font-size:17px;line-height:1.45;max-width:75ch}
@@ -279,9 +301,9 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 
 <main id="main" class="wrap">
   <section class="view" id="v-inicio" aria-labelledby="h-ini">
-    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div>
-    <h2 id="h-ini">Lo que prometen para el 29‑N</h2>
-    <p class="lede">Los compromisos del Frente Amplio, el PP, el PSOE y VOX en la campaña (de sus candidatos, portavoces y programas), con fecha, lugar y fuente. Durante la legislatura comprobaremos si se cumplen, con la prueba enlazada.</p>
+    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div><div id="ini-camino" hidden></div>
+    <h2 id="h-ini">Lo que prometieron para el 29‑N</h2>
+    <p class="lede">Los compromisos que hicieron el Frente Amplio, el PP, el PSOE y VOX en la campaña (sus candidatos, portavoces y programas), con fecha, lugar y fuente. Ya se ha votado: ahora toca comprobar, durante la legislatura, si se cumplen, con la prueba enlazada.</p>
     <p class="sub" id="ini-stats"></p>
     <div class="cgrid" id="cgrid"></div>
     <h3>Últimas promesas</h3>
@@ -746,6 +768,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-11-30","Después del 29-N: nueva sección «Camino a la investidura» en la portada, con los pasos que marcan la Constitución y las leyes hasta que haya Gobierno (escrutinio general, constitución de las Cortes el 23 de diciembre, grupos parlamentarios, consultas e investidura), cada uno con su fuente. Los resultados indican ahora si son provisionales u oficiales, y cada partido con escaño tiene su color en el hemiciclo."],
   ["2026-11-29","Resultados del 29-N: empezamos a publicar el escrutinio oficial del Ministerio del Interior, con escaños, votos y porcentaje de cada candidatura, participación y la calculadora de mayorías. Es un resultado provisional y lo iremos actualizando hasta el final del recuento."],
   ["2026-11-28","La web, lista para el 29-N: aviso con horarios que cambia a lo largo del día (colegios, avances de participación y resultados), bloque de participación y bloque de resultados con escaños, diferencia con 2023, participación, abstención, votos en blanco y nulos. Solo con datos oficiales del Ministerio del Interior. Además, letra más grande, botones más fáciles de pulsar y colores de estado con más contraste."],
   ["2026-11-27","Último día de campaña: un compromiso nuevo, del PSOE (subir en 2027 entre un 9 % y un 14 % las pensiones mínimas y no contributivas). El PP concretó dos que ya estaban en la web: un nuevo modelo de financiación autonómica en un año y los presupuestos de 2027 y 2028 (lo dijo Juan Bravo), y Feijóo puso nombre a su unidad contra el narcotráfico en el sur (recuperar el OCON Sur). El Frente Amplio y VOX no hicieron compromisos concretos nuevos en lo publicado."],
@@ -917,6 +940,29 @@ function renderPactos(){
   el.innerHTML=PACTOS.map(a=>`<article class="coin"><div class="pmeta">${fmt(a.fecha)} · ${esc(a.firman.map(p=>CAND[p]?CAND[p].n:p).join(", "))}</div><h3>${esc(a.titulo)}</h3><p class="sub" style="margin:0">${(a.src||[]).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(" · ")}</p>
    ${a.puntos.map(pt=>`<div class="mini" style="margin-top:8px">${esc(pt.txt)}<div class="pmeta">${pt.nuevo?"No estaba en ningún programa de los firmantes":a.firman.map(p=>{const ids=(pt.rel||[]).filter(i=>i.startsWith("PRG-"+p+"-"));return `${esc(CAND[p]?CAND[p].n:p)}: ${ids.length?ids.map(i=>`<a href="#${i}">medida ${+i.split("-")[2].replace(/\D/g,"")}</a>`).join(", "):"no estaba en su programa"}`;}).join(" · ")}</div></div>`).join("")}</article>`).join("");
 }
+/* Camino a la investidura. Solo hechos y plazos legales; "dato" se rellena cuando ocurra (con fuente). est: "hecho" | "pendiente" */
+const CAMINO={constitutiva:"2026-12-23T09:00:00Z",pasos:[
+ {f:"29 nov",t:"Elecciones generales",d:"Se eligen los 350 diputados del Congreso y los senadores. Escrutinio provisional del Ministerio del Interior.",est:"hecho",dato:"",fuente:["Resultados provisionales (Interior)","https://resultados.29neleccionesgenerales.es"]},
+ {f:"Desde el 2 dic",t:"Escrutinio general",d:"Las Juntas Electorales Provinciales hacen el recuento oficial, ya con el voto desde el extranjero (CERA). Puede mover algún escaño ajustado.",est:"pendiente",dato:"",fuente:["LOREG, art. 103","https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672"]},
+ {f:"Tras el escrutinio",t:"Proclamación de electos",d:"Las juntas proclaman a los diputados de cada provincia. Contra la proclamación cabe recurso contencioso-electoral.",est:"pendiente",dato:"",fuente:["LOREG, arts. 108 y 109","https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672"]},
+ {f:"23 dic · 10:00",t:"Se constituyen el Congreso y el Senado",d:"Primera sesión de la XVI legislatura. Se elige la Mesa del Congreso: presidencia, cuatro vicepresidencias y cuatro secretarías. 9:00 en Canarias.",est:"pendiente",dato:"",fuente:["Real Decreto de convocatoria, art. 5","https://www.democrata.es/boe/boe-disolucion-cortes-elecciones-29-noviembre/"]},
+ {f:"5 días después",t:"Grupos parlamentarios",d:"Plazo para pedir grupo propio: 15 diputados, o 5 con el 3 % de los votos de toda España o una media del 10 % donde sacan escaño. Quien no forme grupo va al Mixto.",est:"pendiente",dato:"",fuente:["Reglamento del Congreso, arts. 23 a 25","https://www.congreso.es/es/cem/tit2"]},
+ {f:"Sin fecha fija",t:"Consultas del Rey",d:"El Rey se reúne con los representantes de los grupos con escaño y propone, a través de la presidencia del Congreso, un candidato a presidir el Gobierno.",est:"pendiente",dato:"",fuente:["Constitución, art. 99.1","https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"]},
+ {f:"Sin fecha fija",t:"Debate y votación de investidura",d:"En la primera votación hace falta mayoría absoluta (176). Si no la logra, 48 horas después basta con más síes que noes.",est:"pendiente",dato:"",fuente:["Constitución, art. 99.2 y 99.3","https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"]},
+ {f:"2 meses",t:"Plazo límite",d:"Si en los dos meses siguientes a la primera votación ningún candidato es investido, se disuelven las Cortes y se repiten las elecciones.",est:"pendiente",dato:"",fuente:["Constitución, art. 99.5","https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"]}
+]};
+function renderCamino(){
+  const box=document.getElementById("ini-camino"); if(!box) return;
+  if(!RESULTADOS){box.hidden=true;return;} box.hidden=false;
+  const ms=Date.parse(CAMINO.constitutiva)-Date.now(), dias=Math.ceil(ms/864e5);
+  let next=CAMINO.pasos.findIndex(p=>p.est!=="hecho");
+  const cuenta=ms>0?`<div class="cm-count"><b>${dias}</b><span>${dias===1?"día":"días"} para que se constituyan las Cortes<br>23 de diciembre, 10:00 (9:00 en Canarias)</span></div>`:"";
+  box.innerHTML=`<section class="camino" id="investidura"><div class="cm-head"><div><div class="res-kick">DESPUÉS DEL 29-N</div><h2>Camino a la investidura</h2>
+   <p class="sub">Los pasos que marcan la Constitución y las leyes hasta que haya Gobierno. Lo iremos completando con lo que pase, con la fuente de cada dato. Sin pronósticos.</p></div>${cuenta}</div>
+   <ol class="cm-list">${CAMINO.pasos.map((p,i)=>{const st=p.est==="hecho"?"hecho":(i===next?"prox":"pend");
+     return `<li class="cm-${st}"><span class="cm-f">${esc(p.f)}</span><div class="cm-b"><div class="cm-t"><b>${esc(p.t)}</b><span class="cm-e">${st==="hecho"?"Hecho":st==="prox"?"Lo siguiente":"Pendiente"}</span></div>
+     <p>${esc(p.d)}</p>${p.dato?`<p class="cm-dato">${esc(p.dato)}</p>`:""}<a class="cm-src" href="${esc(p.fuente[1])}" rel="noopener">${esc(p.fuente[0])}</a></div></li>`;}).join("")}</ol></section>`;
+}
 function renderJornada(){
   const el=document.getElementById("jornada"); if(!el) return;
   const t=Date.now(), U=s=>Date.parse(s), R=RESULTADOS;
@@ -967,13 +1013,13 @@ function renderResultados(){
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
   const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:"";
   const dif=x=>{const o=e23(x);if(o==null)return `<span class="dl new">nuevo</span>`;const d=x.esc-o;return `<span class="dl ${d>0?"up":d<0?"down":"eq"}">${d>0?"▲ +"+d:d<0?"▼ "+d:"= 0"}</span>`;};
-  box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N</div><h2>Resultados</h2></div>
+  box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N · ${R.oficial?"ESCRUTINIO GENERAL (OFICIAL)":"ESCRUTINIO PROVISIONAL"}</div><h2>Resultados</h2></div>
      <div class="res-esc"><b>${esc(R.escrutado)}</b><span>${/\d/.test(R.escrutado)?"escrutado":"escrutinio"}${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat((String(R.escrutado).match(/[\d.,]+/)||["0"])[0].replace(",","."))||0}%"></i></div></div>
    <div class="res-grid"><div class="res-hemi">${hemiSVG(ps,tot)}</div>
      <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
        <div class="rb-bar"><span style="width:${x.esc/max*100}%;background:${x.col}"></span></div><div class="rb-meta">${x.votos.toLocaleString("es-ES")} votos · ${String(x.pct).replace(".",",")} %</div></div>`).join("")}</div></div>
    <div class="kpis">${[[pc(R.participacion),"participación"+(R.part23!=null?` · 2023: ${pc(R.part23)}`:"")],[pc(R.abstencion),"abstención"],[pc(R.blancos),"votos en blanco"],[pc(R.nulos),"votos nulos"]].map(([v,l])=>`<div><strong>${v}</strong><span>${l}</span></div>`).join("")}</div>
-   <p class="sub">Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos.${asig<tot?` <b>Resultado provisional:</b> con el recuento en marcha, quedan ${tot-asig} escaños por asignar (en gris en el hemiciclo) y los repartos, la participación y los porcentajes pueden cambiar.`:""} Diferencias con los escaños de 2023 (definitivos, BOE); el Frente Amplio se compara con Sumar. Los colores, solo en este bloque, son los que se asocian a cada partido.</p>
+   <p class="sub">Fuente: <a href="${esc(R.fuente[1])}">${esc(R.fuente[0])}</a>. Solo datos oficiales; no publicamos encuestas ni sondeos.${asig<tot?` <b>Resultado provisional:</b> con el recuento en marcha, quedan ${tot-asig} escaños por asignar (en gris en el hemiciclo) y los repartos, la participación y los porcentajes pueden cambiar.`:""}${R.oficial?"":" <b>Es el escrutinio provisional.</b> El oficial llega con el escrutinio general de las Juntas Electorales Provinciales (desde el 2 de diciembre), que suma el voto desde el extranjero (CERA) y puede mover algún escaño ajustado."} Diferencias con los escaños de 2023 (definitivos, BOE); el Frente Amplio se compara con Sumar. Los colores, solo en este bloque, son los que se asocian a cada partido.</p>
    <h3>Las cuentas</h3><p class="sub">Marca las candidaturas que quieras sumar. Para la investidura hace falta mayoría absoluta (176 de ${tot}) en la primera votación, o más síes que noes en la segunda. Es solo aritmética: no indicamos quién debería pactar con quién.</p>
    <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}" style="--pc:${x.col}"><i class="dot" style="background:${x.col}"></i>${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
    <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div>
@@ -1027,7 +1073,7 @@ let gqT; document.getElementById("gq").addEventListener("input",e=>{clearTimeout
 const tt=document.getElementById("totop");
 window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>900),{passive:true});
 tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); setInterval(()=>{renderJornada();renderParticipacion();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
+renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); renderCamino(); setInterval(()=>{renderJornada();renderParticipacion();renderCamino();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
 window.addEventListener("hashchange",route);
 /* Enlaces externos (fuentes, PDFs, redes): siempre en pestaña nueva */
 document.addEventListener("click",e=>{const l=e.target.closest("a[href]"); if(l&&/^https?:/i.test(l.href)&&l.host!==location.host){l.target="_blank"; l.rel="noopener noreferrer";}},true);
