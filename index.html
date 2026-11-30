@@ -310,9 +310,6 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
     <div class="plist2" id="latest"></div>
     <p><a href="#temas" class="cgo">Comparar a los cuatro por tema →</a> &nbsp; <a href="#novedades" class="cgo">Novedades →</a></p>
     <div class="note"><strong>Nuevo: balance 2023-2026.</strong> Qué prometieron los partidos en 2023 y qué se hizo, con la prueba de cada promesa. <a href="#balance">Ver el balance →</a></div>
-    <h3>Promesas por tema</h3>
-    <div class="tscroll"><table class="ttable" id="matrix"></table></div>
-    <p class="sub" style="margin-top:8px;font-size:14px">El número son los compromisos de campaña de cada partido en cada tema; «+N prog.», las medidas de su programa sobre ese tema. Pulsa para verlos. «—» significa que no hay ninguno.</p>
     <div class="note"><strong>¿Por qué todas están «Pendiente de verificar»?</strong> Son promesas para la próxima legislatura: solo se podrán comprobar cuando empiece. Entonces cada una tendrá su veredicto, con fecha y con la prueba enlazada. Los criterios están en <a href="#criterios">Método</a>.</div>
   </section>
 
@@ -620,7 +617,7 @@ function renderInicio(){
       ${last?`<div class="clast"><b>LA ÚLTIMA · ${fmt(last.fecha)}</b>${esc(last.txt)}</div>`:`<div class="clast muted">Aún sin promesas apuntadas.</div>`}
       <span class="cgo">Ver sus promesas →</span></a>`;}).join("");
   document.getElementById("latest").innerHTML = [...ROWS].sort(byDate).slice(0,5).map(r=>promHTML(r,true)).join("");
-  document.getElementById("matrix").innerHTML = `<thead><tr><th scope="col">Tema</th>${PARTIES.map(p=>`<th scope="col">${esc(CAND[p].a)}</th>`).join("")}</tr></thead><tbody>${TEMAS.filter(t=>ROWS.some(r=>r.t===t)||PROWS.some(m=>m.t===t)).map(t=>`<tr><th scope="row" style="text-align:left;font-family:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;border-bottom:1px solid var(--rule)"><a href="#tema/${slug(t)}" style="font-weight:500">${esc(t)}</a></th>${PARTIES.map(p=>{const n=ROWS.filter(r=>r.p===p&&r.t===t).length, k=PROWS.filter(m=>m.p===p&&m.t===t).length;return `<td>${n||k?`<a href="#${p.toLowerCase()}/${slug(t)}" aria-label="${n} en campaña y ${k} en el programa de ${esc(CAND[p].a)} sobre ${esc(t)}">${n||`<span style="display:inline-block;text-decoration:none;color:var(--muted)">—</span>`}${k?`<small style="display:block;font-size:11px;font-weight:500">+${k} prog.</small>`:""}</a>`:'<span class="zero" aria-label="ninguna">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody>`;
+  const _mx=document.getElementById("matrix"); if(_mx) _mx.innerHTML = `<thead><tr><th scope="col">Tema</th>${PARTIES.map(p=>`<th scope="col">${esc(CAND[p].a)}</th>`).join("")}</tr></thead><tbody>${TEMAS.filter(t=>ROWS.some(r=>r.t===t)||PROWS.some(m=>m.t===t)).map(t=>`<tr><th scope="row" style="text-align:left;font-family:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:500;border-bottom:1px solid var(--rule)"><a href="#tema/${slug(t)}" style="font-weight:500">${esc(t)}</a></th>${PARTIES.map(p=>{const n=ROWS.filter(r=>r.p===p&&r.t===t).length, k=PROWS.filter(m=>m.p===p&&m.t===t).length;return `<td>${n||k?`<a href="#${p.toLowerCase()}/${slug(t)}" aria-label="${n} en campaña y ${k} en el programa de ${esc(CAND[p].a)} sobre ${esc(t)}">${n||`<span style="display:inline-block;text-decoration:none;color:var(--muted)">—</span>`}${k?`<small style="display:block;font-size:11px;font-weight:500">+${k} prog.</small>`:""}</a>`:'<span class="zero" aria-label="ninguna">—</span>'}</td>`;}).join("")}</tr>`).join("")}</tbody>`;
 }
 
 /* Candidato */
