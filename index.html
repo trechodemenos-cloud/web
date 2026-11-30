@@ -856,6 +856,7 @@ const PARTICIPACION={fuente:["Ministerio del Interior","https://resultados.29nel
 /* Escaños de 2023 (resultados definitivos, BOE-A-2023-18907) para comparar */
 /* Colores habituales de cada partido: SOLO en el bloque de resultados (en el resto de la web los partidos no llevan color) */
 const COLRES={"SUMAR":"#d6246e","PP":"#1d6fd6","PSOE":"#e0201b","VOX":"#4fae32"};
+const COLNOM={"ERC":"#f6b400","EH Bildu":"#2c8c7a","Junts":"#18b4c4","Adelante Andalucía":"#00754a","Compromís-EUPV-Podem-ERPV":"#e36414","BNG":"#76b9e6","EAJ-PNV":"#7a8b2e","CCa-1ºCAN":"#ffd23f","UPN-PP":"#3a5a8c"};
 const COLOTROS=["#5b626b","#7d848e","#9aa1ab","#b6bcc4","#4a5059","#c7ccd2"];
 const ESC2023={"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
@@ -960,7 +961,7 @@ function renderResultados(){
   document.getElementById("nav-pactos").hidden=!(R||PACTOS.length);
   if(!R){box.hidden=true;return;} box.hidden=false;
   let oi=0;
-  const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos).map(x=>({...x,col:COLRES[x.p]||COLOTROS[oi++%COLOTROS.length]}));
+  const ps=R.partidos.filter(x=>x.esc>0).sort((a,b)=>b.esc-a.esc||b.votos-a.votos).map(x=>({...x,col:COLRES[x.p]||COLNOM[x.n]||COLOTROS[oi++%COLOTROS.length]}));
   const tot=350, asig=ps.reduce((a,x)=>a+x.esc,0), max=Math.max(...ps.map(x=>x.esc));
   const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
