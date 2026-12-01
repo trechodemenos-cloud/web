@@ -220,6 +220,9 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .pr-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .pr-rel>div{border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--sheet);display:flex;flex-direction:column;gap:3px}
 .pr-rel b{font-size:17px}.pr-rel span{font-size:15px}.pr-rel small{font-size:13px;color:var(--muted)}
+.cr-go{display:block;background:var(--sheet);border:1.5px solid var(--ink);border-radius:10px;padding:12px 16px;margin:16px 0;text-decoration:none;color:var(--ink)}.cr-go b{display:block;font-size:18px;margin:2px 0}.cr-go span:last-child{color:var(--muted);font-size:14.5px}.cr-go:hover{border-color:var(--hl)}
+.cr-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.cr-f{display:flex;flex-direction:column;gap:2px;margin:0}.cr-f b{font-size:40px;line-height:1.1}.cr-f small{color:var(--muted);font-size:13.5px}
+.cr-ch{margin:12px 0 4px}.cr-r{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center;margin:0 0 12px}.cr-y{font-weight:700;font-family:var(--f-mono)}.cr-y small{display:block;font-weight:400;font-size:12px;color:var(--muted)}.cr-bar{display:flex;height:22px;background:transparent}.cr-bar i,.cr-ley i{display:inline-block;height:100%}.cr-c{background:var(--ink)}.cr-a{background:var(--rule);border:1px solid var(--muted);box-sizing:border-box}.cr-n{grid-column:2;font-size:14px;color:var(--muted)}.cr-n b{color:var(--ink)}.cr-ley{font-size:14px;color:var(--muted)}.cr-ley i{width:14px;height:14px;vertical-align:-2px;margin:0 4px 0 10px}
 .pr-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;margin:0 0 12px}
 .pr-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.pr-d{font-size:14.5px;color:var(--muted)}
 .pr-row{display:grid;grid-template-columns:repeat(3,1fr) 0.8fr;gap:10px}
@@ -454,6 +457,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
   </section>
 
   <section class="view" id="v-pais" aria-labelledby="h-pais"></section>
+  <section class="view" id="v-corrupcion" aria-labelledby="h-corrupcion"></section>
 
   <section class="view" id="v-metodo" aria-labelledby="h-met">
     <h2 id="h-met">Método</h2>
@@ -496,6 +500,15 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
       <li><strong>Euros de hoy.</strong> El salario mínimo y la pensión media de 2011 y 2018 se muestran también en euros actuales, actualizados con la variación del IPC del INE desde el mes del dato hasta el último IPC publicado (cálculo propio, redondeado). El salario medio no se actualiza, porque cada dato corresponde a un año distinto.</li>
       <li><strong>Comparabilidad.</strong> Cuando un indicador cambia de método o le faltan datos, lo avisamos junto a la cifra en lugar de compararla como si nada (por ejemplo, la definición europea del riesgo de pobreza cambió en 2021). Si una estadística no existía en una fecha, lo decimos y no rellenamos el hueco.</li>
       <li><strong>Sin atribuciones.</strong> Indicamos qué Gobierno salía y cuál entraba, pero no atribuimos cada cifra a un Gobierno: en ellas influyen la economía internacional, las comunidades autónomas, el Banco Central Europeo y muchos otros factores. Damos los datos para que cada cual saque sus conclusiones.</li>
+    </ul>
+    <h3 id="m-corrupcion">Corrupción: lo que dicen los juzgados</h3>
+    <p>Esta parte de «El país en datos» recoge solo cifras oficiales del repositorio de datos sobre procesos por corrupción del Consejo General del Poder Judicial.</p>
+    <ul>
+      <li><strong>Qué es corrupción.</strong> La lista de delitos del propio CGPJ (malversación, cohecho, prevaricación de funcionarios, tráfico de influencias, fraudes y exacciones ilegales, entre otros), referida a autoridades, funcionarios y cargos públicos. No añadimos ni quitamos delitos.</li>
+      <li><strong>Solo sentencias.</strong> No contamos investigaciones, imputaciones ni denuncias. Las «sentencias dictadas» pueden estar recurridas; las «personas condenadas en firme» ya no pueden recurrir y salen del Registro Central de Penados del Ministerio de Justicia.</li>
+      <li><strong>Periodos.</strong> Usamos los años completos publicados y lo que va de año, indicando qué trimestres incluye. Los condenados en firme se publican por trimestres y los sumamos para tener el año (una persona condenada en dos trimestres contaría dos veces). Solo damos los años con el mismo método de recuento.</li>
+      <li><strong>Sin nombres ni partidos, por ahora.</strong> Las sentencias que publica el Poder Judicial no llevan nombres. Si algún día añadimos casos concretos, será solo con sentencia firme, de cargos públicos, con una fuente oficial que identifique a la persona y con los mismos criterios para todos los partidos; lo explicaremos aquí antes de publicarlo.</li>
+      <li><strong>Sin atribuciones.</strong> Las cifras dependen de cuántos casos llegan a juicio y de cuánto tardan los procesos, que suelen juzgar hechos de años atrás. No atribuimos las subidas o bajadas a ningún Gobierno ni partido.</li>
     </ul>
     <h3>Estados de una promesa</h3>
     <p class="sub">El color solo indica el estado de la promesa, y siempre va con su nombre escrito. Los partidos no llevan color.</p>
@@ -542,7 +555,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 </main>
 <button class="totop" id="totop" aria-label="Volver arriba">↑</button>
 <footer><div class="wrap">
-  <div class="frow"><a href="#quienes">Quiénes somos</a><a href="#metodo">Método</a><a href="#criterios">Criterios</a><a href="#prensa">Prensa</a><a href="#erratas">Fe de erratas</a><a href="#privacidad">Privacidad</a><a href="#novedades">Novedades</a><a href="#balance">Balance 2023</a><a href="https://trechodemenos.es/feed.xml">RSS</a><a href="https://trechodemenos.es/promesas/">Índice de promesas</a><a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a><a href="https://www.instagram.com/trechodemenos/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/TrechoDeMenos" target="_blank" rel="noopener">X</a></div>
+  <div class="frow"><a href="#quienes">Quiénes somos</a><a href="#metodo">Método</a><a href="#criterios">Criterios</a><a href="#prensa">Prensa</a><a href="#erratas">Fe de erratas</a><a href="#privacidad">Privacidad</a><a href="#novedades">Novedades</a><a href="#balance">Balance 2023</a><a href="#corrupcion">Corrupción</a><a href="https://trechodemenos.es/feed.xml">RSS</a><a href="https://trechodemenos.es/promesas/">Índice de promesas</a><a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a><a href="https://www.instagram.com/trechodemenos/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/TrechoDeMenos" target="_blank" rel="noopener">X</a></div>
   TrechoDeMenos es un proyecto independiente y sin afiliación a ningún partido. «Sin evidencia» significa que no se ha encontrado prueba, no que esté demostrado que no existe. Ya puedes ver el <a href="#balance">balance de las promesas de 2023</a>.
 </div></footer>
 <script>
@@ -814,6 +827,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-01","Nueva página «Corrupción: lo que dicen los juzgados», dentro de «El país en datos»: sentencias por corrupción pública de 2021 a 2026 y personas condenadas con sentencia firme en 2023 y 2024, con datos oficiales del Consejo General del Poder Judicial. Sin nombres ni partidos: solo cifras de los juzgados."],
   ["2026-12-01","«El país en datos» compara ahora los tres últimos relevos de Gobierno (diciembre de 2011, junio de 2018 y diciembre de 2026) con los mismos 15 indicadores oficiales, y pasa a euros de hoy el salario mínimo y las pensiones."],
   ["2026-12-01","Nueva sección «El país en datos»: 15 indicadores oficiales (paro, salarios, pensiones, precios, vivienda, pobreza, listas de espera, PIB, deuda y déficit) como punto de partida de la XVI legislatura. Al acabar, mediremos lo mismo para comparar."],
   ["2026-11-30","Pedro Sánchez dimite como secretario general del PSOE y no recogerá su acta de diputado: lo anotamos en la ficha del PSOE (sus compromisos de campaña se siguen verificando igual) y en «Camino a la investidura» aclaramos que el Gobierno sigue en funciones hasta que tome posesión el nuevo."],
@@ -1082,6 +1096,36 @@ ind:[
   "2018":{v:"3,07 %",f:"Año 2017",s:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/en%20portada/2018/paginas/20180326_cierre_ejercicio_presupuestario_2017.aspx"]},
   "2026":{v:"2,18 %",f:"Año 2025 (con los ajustes de Eurostat, 2,4 %)",s:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/noticias/noticiaspdf/536.pdf"]}}}
 ]};
+const CORRUP={corte:"1 de diciembre de 2026",
+ src:["Repositorio de datos sobre procesos por corrupción (CGPJ)","https://www.poderjudicial.es/cgpj/es/Temas/Transparencia/Repositorio-de-datos-sobre-procesos-por-corrupcion/"],
+ firmesSrc:["CGPJ · Condenas por sentencia firme (datos del Registro Central de Penados, Ministerio de Justicia)","https://www.poderjudicial.es/cgpj/es/Temas/Transparencia/Repositorio-de-datos-sobre-procesos-por-corrupcion/Poblacion-reclusa-y-condenas-por-procesos-corrupcion/Condenas-por-sentencia-firme"],
+ sent:[
+  {y:"2021",cond:44,abs:21,tot:65,s:["CGPJ, nota del 15/03/2022","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/En-Portada/Los-jueces-abrieron-juicio-oral-o-procesaron-por-corrupcion-a-344-personas-fisicas-y-juridicas-en-2021-y-concluyeron-la-investigacion-en-53-procedimientos"]},
+  {y:"2022",cond:45,abs:16,tot:61,s:["CGPJ, nota del 28/04/2023","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Consejo-General-del-Poder-Judicial/En-Portada/Los-jueces-abrieron-juicio-oral-o-procesaron-por-corrupcion-a-200-personas-fisicas-y-juridicas-en-2022-y-concluyeron-la-investigacion-en-38-procedimientos"]},
+  {y:"2023",cond:38,abs:18,tot:56,s:["CGPJ, nota del 22/03/2024","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/En-Portada/Los-jueces-abrieron-juicio-oral-o-procesaron-por-corrupcion-a-256-personas-fisicas-y-juridicas-en-2023-y-concluyeron-la-investigacion-en-32-procedimientos"]},
+  {y:"2024",cond:30,abs:21,tot:51,s:["CGPJ, nota del 04/04/2025","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Consejo-General-del-Poder-Judicial/En-Portada/Los-jueces-abrieron-juicio-oral-o-procesaron-por-corrupcion-a-146-personas-fisicas-y-juridicas-en-2024-y-concluyeron-la-investigacion-en-35-procedimientos"]},
+  {y:"2025",cond:52,abs:19,tot:71,s:["CGPJ, nota del 06/04/2026","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/En-Portada/Los-jueces-abrieron-juicio-oral-o-procesaron-por-corrupcion-a-127-personas-fisicas-y-juridicas-en-2025-y-concluyeron-la-investigacion-en-25-procedimientos"]},
+  {y:"2026",per:"enero-junio",cond:29,abs:8,tot:37,s:["CGPJ, notas del 30/06/2026 y del 27/10/2026","https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Consejo-General-del-Poder-Judicial/Oficina-de-Comunicacion/Notas-de-prensa/Los-organos-judiciales-espanoles-procesaron-a-30-personas-fisicas-por-delitos-de-corrupcion-durante-el-segundo-trimestre-de-2026"]}],
+ firmes:[{y:"2023",cond:140,causas:78,tri:"45 + 36 + 12 + 47"},{y:"2024",cond:171,causas:97,tri:"49 + 46 + 33 + 43"}],
+ ultFirme:"4.º trimestre de 2024 (publicado el 23/01/2025)",
+ delitos:"malversación; cohecho; prevaricación de funcionarios; tráfico de influencias; fraudes y exacciones ilegales; negociaciones y actividades prohibidas a funcionarios y abusos en el ejercicio de su función; infidelidad en la custodia de documentos y violación de secretos; delitos urbanísticos y contra el patrimonio histórico cometidos por autoridades, y corrupción en los negocios"};
+function renderCorrup(){
+  const v=document.getElementById("v-corrupcion"); if(!v) return;
+  const C=CORRUP, max=Math.max(...C.sent.map(x=>x.tot));
+  const pct=(a,b)=>Math.round(100*a/b)+" %";
+  v.innerHTML=`<div class="res-kick">EL PAÍS EN DATOS · JUSTICIA</div><h2 id="h-corrupcion">Corrupción: lo que dicen los juzgados</h2>
+   <p class="sub">Cifras oficiales del Consejo General del Poder Judicial sobre corrupción pública: delitos cometidos por autoridades, funcionarios y cargos públicos en el ejercicio de su cargo. Sin nombres ni partidos: solo lo que cuentan los propios juzgados. Datos a ${esc(C.corte)}.</p>
+   <h3 class="ps-b">Personas condenadas con sentencia firme</h3>
+   <div class="cr-k">${C.firmes.map(f=>`<div class="pr-card cr-f"><span class="pr-y">${esc(f.y)}</span><b>${f.cond}</b><span>personas condenadas en firme</span><small>en ${f.causas} causas · suma de los cuatro trimestres (${esc(f.tri)})</small></div>`).join("")}</div>
+   <p class="pr-x">Una condena es firme cuando ya no se puede recurrir. El dato sale del Registro Central de Penados (Ministerio de Justicia) y lo publica el CGPJ por trimestres; el último publicado es el del ${esc(C.ultFirme)}. Cada trimestre cuenta personas distintas; al sumar los cuatro, una misma persona condenada en dos trimestres contaría dos veces. Antes de 2023 el registro contaba de otra manera, así que no lo comparamos. <a href="${esc(C.firmesSrc[1])}" rel="noopener">${esc(C.firmesSrc[0])}</a></p>
+   <h3 class="ps-b">Sentencias por corrupción, año a año</h3>
+   <p class="pr-x" style="margin-top:0">Sentencias dictadas por los juzgados y tribunales en procesos por corrupción. Pueden estar recurridas, así que no todas son firmes. «Condenatoria» incluye las que condenan solo por parte de los delitos o a parte de los acusados.</p>
+   <div class="cr-ch" role="table" aria-label="Sentencias por corrupción por año">${C.sent.map(x=>`<div class="cr-r" role="row"><span class="cr-y" role="rowheader">${esc(x.y)}${x.per?`<small>${esc(x.per)}</small>`:""}</span><div class="cr-bar" role="cell" aria-label="${x.cond} condenatorias y ${x.abs} absolutorias de ${x.tot}"><i class="cr-c" style="width:${100*x.cond/max}%"></i><i class="cr-a" style="width:${100*x.abs/max}%"></i></div><span class="cr-n" role="cell"><b>${x.tot}</b> · ${x.cond} cond. (${pct(x.cond,x.tot)}) · ${x.abs} abs.</span></div>`).join("")}</div>
+   <p class="cr-ley"><i class="cr-c"></i> Condenatorias <i class="cr-a"></i> Absolutorias</p>
+   <p class="pr-x">Fuentes: ${C.sent.map(x=>`<a href="${esc(x.s[1])}" rel="noopener">${esc(x.y)}</a>`).join(" · ")} (${esc(C.sent[C.sent.length-1].s[0])} para 2026, que de momento solo tiene publicados dos trimestres).</p>
+   <div class="note"><strong>Qué cuenta como corrupción.</strong> Usamos la misma lista de delitos que el CGPJ, sin añadir ni quitar: ${esc(C.delitos)}. No incluye a personas solo investigadas o acusadas: aquí solo hay sentencias. Estos números dependen de cuántos casos llegan a juicio cada año y de lo que tardan, así que no atribuimos las subidas o bajadas a ningún Gobierno ni partido.</div>
+   <p class="sub" style="margin-top:18px">Cómo elegimos y tratamos estos datos: <a href="#m-corrupcion">método</a>. Volver a <a href="#pais">El país en datos</a>. ¿Has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
+}
 function renderPais(){
   const v=document.getElementById("v-pais"); if(!v) return;
   const bl=[...new Set(PAIS.ind.map(x=>x.b))], R=PAIS.relevos;
@@ -1090,6 +1134,7 @@ function renderPais(){
    <p class="sub">Cómo estaba España cada vez que cambió el Gobierno: los mismos 15 indicadores, con los últimos datos oficiales que se habían publicado en ese momento. Cuando acabe la XVI legislatura, añadiremos cómo la deja el Gobierno que salga de la investidura.</p>
    <div class="pr-rel">${R.map(r=>`<div><b>${esc(r.t)}</b><span>${esc(r.sub)}</span><small>${esc(r.reg)}</small></div>`).join("")}</div>
    <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su periodo y su fuente oficial. Los euros de 2011 y de 2018 no valen lo mismo que hoy: desde entonces los precios han subido un ${PAIS.precios["2011"]} y un ${PAIS.precios["2018"]} (IPC del INE, cálculo propio), y por eso salario mínimo y pensiones llevan también su valor «en euros de hoy». Estos números dependen de muchas cosas (la economía mundial, las comunidades autónomas, el Banco Central Europeo…), así que no atribuimos cada cifra a un Gobierno: damos los datos para que cada cual saque sus conclusiones.</div>
+   <a class="cr-go" href="#corrupcion"><span class="res-kick">NUEVO</span><b>Corrupción: lo que dicen los juzgados →</b><span>Sentencias y personas condenadas en firme por corrupción pública, con datos oficiales del CGPJ.</span></a>
    ${bl.map(b=>`<h3 class="ps-b">${esc(b)}</h3>${PAIS.ind.filter(x=>x.b===b).map(x=>`
      <article class="pr-card"><div class="pr-h"><div class="ps-n">${esc(x.n)}</div><div class="pr-d">${esc(x.d)}</div></div>
      <div class="pr-row">${R.map(r=>cell(x.r[r.id],r.id)).join("")}<div class="pr-c pr-fin"><span class="pr-y">Al acabar la legislatura</span><b class="pr-v">${x.fin?esc(x.fin):"Pendiente"}</b></div></div>
@@ -1202,9 +1247,10 @@ function route(){
   if(a==="balance"){ show("v-balance","balance"); window.scrollTo(0,0); renderBalance(); return; }
   if(a==="novedades"){ renderNovedades(); show("v-novedades",""); window.scrollTo(0,0); return; }
   if(/^(pp|psoe|sumar|vox)-(viv|emp|imp)-\d+$/.test(h)){ bstate={p:"todos",t:"todos",s:"todos",open:raw.toUpperCase()}; show("v-balance","balance"); renderBalance(); return; }
+  if(a==="corrupcion"){ renderCorrup(); show("v-corrupcion","pais"); window.scrollTo(0,0); return; }
   if(a==="pais"){ renderPais(); show("v-pais","pais"); window.scrollTo(0,0); return; }
   if(a==="votaciones"){ renderVotos(b||"todos"); show("v-votaciones","votaciones"); window.scrollTo(0,0); return; }
-  if(a==="quienes"||a==="erratas"||a==="privacidad"||a==="m-pais"){ show("v-metodo","metodo"); const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
+  if(a==="quienes"||a==="erratas"||a==="privacidad"||a==="m-pais"||a==="m-corrupcion"){ show("v-metodo","metodo"); const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
   if(["programas","metodo"].includes(a)){ show("v-"+a,a); window.scrollTo(0,0); return; }
   if(a==="c-programa"||a==="c-votos"){ const el=document.getElementById(a); if(el) el.scrollIntoView({block:"start"}); return; }
   if(a==="resumen") { history.replaceState(null,"","#inicio"); }
