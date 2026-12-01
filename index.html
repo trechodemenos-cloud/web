@@ -60,7 +60,7 @@ nav.tabs.fade a.last{margin-right:28px}
 .sbox input{width:220px;font:inherit;font-size:14px;padding:7px 10px 7px 30px;border:1.5px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
 .sbox svg{pointer-events:none;position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted)}
 @media (min-width:761px){
-  nav.tabs a{padding:12px 9px 10px}
+  nav.tabs a{padding:12px 7px 10px}
   .sbox input{width:40px;padding-right:4px;cursor:pointer;transition:width .2s}
   .sbox input::placeholder{color:transparent}
   .sbox input:focus,.sbox input:not(:placeholder-shown){width:250px;cursor:text}
@@ -217,6 +217,25 @@ button.shr,a[href^="https://wa.me"]{display:inline-flex;align-items:center;min-h
 nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 /* Jornada electoral */
 .cnota{background:#fff7cc;border-left:5px solid var(--hl);padding:10px 14px;border-radius:4px;margin:4px 0 14px;font-size:16px;line-height:1.45}.cnota a{font-size:14px;color:var(--muted)}
+.ps-b{margin:26px 0 10px;font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ps-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.ps-n{font-weight:700;font-size:17px}
+.ps-v{font-weight:900;font-size:38px;line-height:1.05;letter-spacing:-0.02em}
+.ps-d{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink);flex-grow:1}
+.ps-meta{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--muted)}
+.ps-meta a{color:var(--muted)}
+.ps-fin{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--rule);padding-top:8px;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.ps-fin b{color:var(--muted);font-weight:700}
+.ip-box{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:20px 24px;margin:0 0 26px}
+.ip-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ip-head h2{margin:2px 0 0;font-size:clamp(24px,3.4vw,32px)}
+.ip-more{font-weight:700}
+.ip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ip-k{display:flex;flex-direction:column;gap:3px;border:1.5px solid var(--rule);border-radius:8px;padding:12px 14px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.ip-k:hover{border-color:var(--ink)}
+.ip-k span{font-size:14.5px;font-weight:700}.ip-k b{font-size:28px;font-weight:900;line-height:1.1}.ip-k small{font-size:13px;color:var(--muted)}
+@media (max-width:800px){.ip-grid{grid-template-columns:1fr 1fr}}
 .camino{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:22px 24px;margin:18px 0 26px}
 .cm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
 .cm-head h2{margin:2px 0 6px;font-size:clamp(28px,4vw,40px);line-height:1.05}
@@ -295,14 +314,14 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 </header>
 <div class="bar"><div class="wrap barin">
   <nav class="tabs" aria-label="Secciones">
-    <a href="#inicio">Inicio</a><a href="#investidura">Investidura</a><a href="#sumar">Frente Amplio</a><a href="#pp">PP</a><a href="#psoe">PSOE</a><a href="#vox">VOX</a><a href="#temas">Por tema</a><a href="#coincidencias">Coincidencias</a><a href="#pactos" id="nav-pactos" hidden>Pactos</a><a href="#programas">Programas</a><a href="#votaciones">Votaciones</a><a href="#parati" class="last">Tu caso</a>
+    <a href="#inicio">Inicio</a><a href="#investidura">Investidura</a><a href="#pais">El país</a><a href="#sumar">Frente Amplio</a><a href="#pp">PP</a><a href="#psoe">PSOE</a><a href="#vox">VOX</a><a href="#temas">Por tema</a><a href="#coincidencias">Coincidencias</a><a href="#pactos" id="nav-pactos" hidden>Pactos</a><a href="#programas">Programas</a><a href="#votaciones">Votaciones</a><a href="#parati" class="last">Tu caso</a>
   </nav>
   <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gq" type="search" placeholder="Buscar: pensiones, alquiler, IVA…" aria-label="Buscar en todas las promesas" title="Buscar"></div>
 </div></div>
 
 <main id="main" class="wrap">
   <section class="view" id="v-inicio" aria-labelledby="h-ini">
-    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div><div id="ini-camino" hidden></div>
+    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div><div id="ini-camino" hidden></div><div id="ini-pais"></div>
     <h2 id="h-ini">Lo que prometieron para el 29‑N</h2>
     <p class="lede">Los compromisos que hicieron el Frente Amplio, el PP, el PSOE y VOX en la campaña (sus candidatos, portavoces y programas), con fecha, lugar y fuente. Ya se ha votado: ahora toca comprobar, durante la legislatura, si se cumplen, con la prueba enlazada.</p>
     <p class="sub" id="ini-stats"></p>
@@ -417,6 +436,8 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
     <p class="count" id="vcount"></p>
     <div id="vlist"></div>
   </section>
+
+  <section class="view" id="v-pais" aria-labelledby="h-pais"></section>
 
   <section class="view" id="v-metodo" aria-labelledby="h-met">
     <h2 id="h-met">Método</h2>
@@ -767,6 +788,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-01","Nueva sección «El país en datos»: 15 indicadores oficiales (paro, salarios, pensiones, precios, vivienda, pobreza, listas de espera, PIB, deuda y déficit) como punto de partida de la XVI legislatura. Al acabar, mediremos lo mismo para comparar."],
   ["2026-11-30","Pedro Sánchez dimite como secretario general del PSOE y no recogerá su acta de diputado: lo anotamos en la ficha del PSOE (sus compromisos de campaña se siguen verificando igual) y en «Camino a la investidura» aclaramos que el Gobierno sigue en funciones hasta que tome posesión el nuevo."],
   ["2026-11-30","Después del 29-N: nueva sección «Camino a la investidura» en la portada, con los pasos que marcan la Constitución y las leyes hasta que haya Gobierno (escrutinio general, constitución de las Cortes el 23 de diciembre, grupos parlamentarios, consultas e investidura), cada uno con su fuente. Los resultados indican ahora si son provisionales u oficiales, y cada partido con escaño tiene su color en el hemiciclo."],
   ["2026-11-29","Resultados del 29-N: empezamos a publicar el escrutinio oficial del Ministerio del Interior, con escaños, votos y porcentaje de cada candidatura, participación y la calculadora de mayorías. Es un resultado provisional y lo iremos actualizando hasta el final del recuento."],
@@ -963,6 +985,44 @@ function renderCamino(){
      return `<li class="cm-${st}"><span class="cm-f">${esc(p.f)}</span><div class="cm-b"><div class="cm-t"><b>${esc(p.t)}</b><span class="cm-e">${st==="hecho"?"Hecho":st==="prox"?"Lo siguiente":"Pendiente"}</span></div>
      <p>${esc(p.d)}</p>${p.dato?`<p class="cm-dato">${esc(p.dato)}</p>`:""}<a class="cm-src" href="${esc(p.fuente[1])}" rel="noopener">${esc(p.fuente[0])}</a></div></li>`;}).join("")}</ol></section>`;
 }
+/* El país en datos: punto de partida de la XVI legislatura. Solo fuentes oficiales.
+   Cada indicador: b (bloque), n (nombre), v (valor), u (unidad/detalle corto), d (detalle), f (fecha del dato), src [nombre,url], fin (dato de final de legislatura, vacío hasta entonces) */
+const PAIS={corte:"1 de diciembre de 2026",gobierno:"Gobierno saliente presidido por Pedro Sánchez (PSOE), en coalición con Sumar, en funciones tras el 29-N.",
+ind:[
+ {b:"Empleo",n:"Tasa de paro",v:"10,18 %",d:"2.591.200 personas en paro según la Encuesta de Población Activa.",f:"3.er trimestre de 2026",src:["INE, EPA","https://www.ine.es/dyngs/Prensa/EPA3T26.htm"]},
+ {b:"Empleo",n:"Paro registrado",v:"2.422.633",d:"Personas inscritas como demandantes de empleo en las oficinas públicas (SEPE), a fin de mes.",f:"Octubre de 2026",src:["Seguridad Social / SEPE","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]},
+ {b:"Empleo",n:"Afiliados a la Seguridad Social",v:"22.624.165",d:"Media mensual de personas trabajando y cotizando.",f:"Octubre de 2026",src:["Ministerio de Inclusión, Seguridad Social y Migraciones","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]},
+ {b:"Salarios",n:"Salario mínimo (SMI)",v:"1.221 €/mes",d:"En 14 pagas (17.094 € al año). Real Decreto 126/2026.",f:"Año 2026",src:["BOE","https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815"]},
+ {b:"Salarios",n:"Salario medio",v:"29.540 €/año",d:"Bruto anual por trabajador. Mujeres: 26.905 €; hombres: 32.058 €. Es el último año publicado.",f:"Año 2024 (publicado en mayo de 2026)",src:["INE, Encuesta Anual de Estructura Salarial","https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177025&menu=ultiDatos&idp=1254735976596"]},
+ {b:"Pensiones",n:"Pensión media de jubilación",v:"1.580,6 €/mes",d:"La cobran cerca de 6,7 millones de personas. En total se pagan casi 10,6 millones de pensiones a 9,6 millones de personas.",f:"Noviembre de 2026",src:["Seguridad Social","https://revista.seg-social.es/-/nomina-pensiones-noviembre-2026"]},
+ {b:"Precios",n:"Inflación (IPC)",v:"4,1 %",d:"Subida de los precios en un año. Dato adelantado; el definitivo sale el 15 de diciembre. Subyacente: 2,6 %.",f:"Noviembre de 2026",src:["INE","https://ine.es/dyngs/Prensa/adIPC1126.htm"]},
+ {b:"Precios",n:"Precio de los alimentos",v:"+2,4 %",d:"Subida en un año de «alimentos y bebidas no alcohólicas» del IPC. Es la medida oficial más parecida a la cesta de la compra.",f:"Octubre de 2026",src:["INE, IPC","https://www.ine.es/dyngs/Prensa/IPC1026.htm"]},
+ {b:"Vivienda",n:"Precio de la vivienda",v:"+12,2 %",d:"Subida en un año del Índice de Precios de Vivienda. Nueva: +7,4 %; segunda mano: +12,9 %.",f:"2.º trimestre de 2026",src:["INE, Índice de Precios de Vivienda","https://ine.es/dyngs/Prensa/IPV2T26.htm"]},
+ {b:"Vivienda",n:"Precio del alquiler",v:"+3,5 %",d:"Subida en un año. En los contratos nuevos, +8,8 %. Es el último año publicado.",f:"Año 2024 (publicado en mayo de 2026)",src:["INE, Índice de Precios de Vivienda en Alquiler","https://ine.es/dyngs/Prensa/IPVA2024.htm"]},
+ {b:"Bienestar",n:"Riesgo de pobreza o exclusión (AROPE)",v:"25,7 %",d:"Porcentaje de la población. Unos 12,6 millones de personas.",f:"Año 2025 (Encuesta de Condiciones de Vida)",src:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/jaxiT3/Datos.htm?t=29288"]},
+ {b:"Bienestar",n:"Lista de espera para operarse",v:"853.740",d:"Pacientes esperando una operación en la sanidad pública, con una espera media de 122 días. Último corte nacional publicado.",f:"31 de diciembre de 2025",src:["Ministerio de Sanidad, SISLE-SNS","https://www.sanidad.gob.es/ca/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"]},
+ {b:"Cuentas públicas",n:"Crecimiento de la economía (PIB)",v:"+2,7 %",d:"Crecimiento en un año, en volumen. Dato de avance.",f:"3.er trimestre de 2026",src:["INE, Contabilidad Nacional Trimestral","https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm"]},
+ {b:"Cuentas públicas",n:"Deuda pública",v:"100,3 % del PIB",d:"1,767 billones de euros del conjunto de las Administraciones Públicas.",f:"Septiembre de 2026",src:["Banco de España","https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-septiembre26.html"]},
+ {b:"Cuentas públicas",n:"Déficit público",v:"2,18 % del PIB",d:"Lo que gastaron de más las Administraciones Públicas en el año. Es el cierre que comunicó Hacienda; con los ajustes de Eurostat, el dato europeo es del 2,4 %.",f:"Año 2025",src:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/noticias/noticiaspdf/536.pdf"]}
+]};
+function renderPais(){
+  const v=document.getElementById("v-pais"); if(!v) return;
+  const bl=[...new Set(PAIS.ind.map(x=>x.b))];
+  v.innerHTML=`<div class="res-kick">PUNTO DE PARTIDA DE LA XVI LEGISLATURA</div><h2 id="h-pais">El país en datos</h2>
+   <p class="sub">Cómo está España al empezar la legislatura, con los últimos datos oficiales disponibles a ${esc(PAIS.corte)}. Cuando acabe, volveremos a medir lo mismo, con las mismas fuentes y en el mismo mes del año, para comparar.</p>
+   <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su fecha y su fuente oficial: no todos se publican a la vez, así que algunos son de hace meses. ${esc(PAIS.gobierno)} Estos números dependen de muchas cosas (la economía europea, las comunidades autónomas, el Banco Central Europeo…), así que no atribuimos cada cifra a un Gobierno: damos los datos para que cada cual saque sus conclusiones.</div>
+   ${bl.map(b=>`<h3 class="ps-b">${esc(b)}</h3><div class="ps-grid">${PAIS.ind.filter(x=>x.b===b).map(x=>`
+     <article class="ps-card"><div class="ps-n">${esc(x.n)}</div><div class="ps-v">${esc(x.v)}</div><p class="ps-d">${esc(x.d)}</p>
+     <div class="ps-meta"><span>Dato de: <b>${esc(x.f)}</b></span><a href="${esc(x.src[1])}" rel="noopener">Fuente: ${esc(x.src[0])}</a></div>
+     <div class="ps-fin"><span>Al acabar la legislatura</span><b>${x.fin?esc(x.fin):"Pendiente"}</b></div></article>`).join("")}</div>`).join("")}
+   <p class="sub" style="margin-top:18px">¿Echas en falta algún indicador o has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
+}
+function renderIniPais(){
+  const box=document.getElementById("ini-pais"); if(!box) return;
+  const pick=["Tasa de paro","Salario mínimo (SMI)","Inflación (IPC)","Precio de la vivienda"].map(n=>PAIS.ind.find(x=>x.n===n));
+  box.innerHTML=`<section class="ip-box"><div class="ip-head"><div><div class="res-kick">PUNTO DE PARTIDA</div><h2>El país al empezar la legislatura</h2></div><a class="ip-more" href="#pais">Ver los ${PAIS.ind.length} indicadores →</a></div>
+   <div class="ip-grid">${pick.map(x=>`<a class="ip-k" href="#pais"><span>${esc(x.n)}</span><b>${esc(x.v)}</b><small>${esc(x.f)}</small></a>`).join("")}</div></section>`;
+}
 function renderJornada(){
   const el=document.getElementById("jornada"); if(!el) return;
   const t=Date.now(), U=s=>Date.parse(s), R=RESULTADOS;
@@ -1063,6 +1123,7 @@ function route(){
   if(a==="balance"){ show("v-balance","balance"); window.scrollTo(0,0); renderBalance(); return; }
   if(a==="novedades"){ renderNovedades(); show("v-novedades",""); window.scrollTo(0,0); return; }
   if(/^(pp|psoe|sumar|vox)-(viv|emp|imp)-\d+$/.test(h)){ bstate={p:"todos",t:"todos",s:"todos",open:raw.toUpperCase()}; show("v-balance","balance"); renderBalance(); return; }
+  if(a==="pais"){ renderPais(); show("v-pais","pais"); window.scrollTo(0,0); return; }
   if(a==="votaciones"){ renderVotos(b||"todos"); show("v-votaciones","votaciones"); window.scrollTo(0,0); return; }
   if(a==="quienes"||a==="erratas"||a==="privacidad"){ show("v-metodo","metodo"); const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
   if(["programas","metodo"].includes(a)){ show("v-"+a,a); window.scrollTo(0,0); return; }
@@ -1074,7 +1135,7 @@ let gqT; document.getElementById("gq").addEventListener("input",e=>{clearTimeout
 const tt=document.getElementById("totop");
 window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>900),{passive:true});
 tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); renderCamino(); setInterval(()=>{renderJornada();renderParticipacion();renderCamino();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
+renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); renderCamino(); renderIniPais(); setInterval(()=>{renderJornada();renderParticipacion();renderCamino();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
 window.addEventListener("hashchange",route);
 /* Enlaces externos (fuentes, PDFs, redes): siempre en pestaña nueva */
 document.addEventListener("click",e=>{const l=e.target.closest("a[href]"); if(l&&/^https?:/i.test(l.href)&&l.host!==location.host){l.target="_blank"; l.rel="noopener noreferrer";}},true);
