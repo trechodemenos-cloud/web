@@ -487,6 +487,16 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
     <h3 id="m-balance">Balance 2023-2026</h3>
     <p>Para el balance se recogen las promesas de los programas de 2023 tema a tema, con el texto tal como aparece en el programa. Cada una se comprueba con documentos oficiales (BOE, Diario de Sesiones, Boletín de las Cortes, datos del INE o de la Seguridad Social) y, cuando no los hay, con prensa que cite la fuente. Si no se encuentra prueba ni a favor ni en contra, queda como «Sin evidencia», que no es lo mismo que «Incumplida». Se tiene en cuenta el papel de cada partido: quien está en la oposición no puede aprobar leyes por sí solo.</p>
 
+    <h3 id="m-pais">El país en datos</h3>
+    <p>Recoge 15 indicadores oficiales (empleo, salarios, pensiones, precios, vivienda, bienestar y cuentas públicas) en cada relevo de Gobierno: diciembre de 2011, junio de 2018 y diciembre de 2026. Al acabar la XVI legislatura añadiremos la foto de cómo la deja el Gobierno que salga de la investidura.</p>
+    <ul>
+      <li><strong>Qué dato usamos.</strong> El último dato oficial publicado antes de cada relevo: lo que se sabía ese día, sin revisiones posteriores. Cada cifra lleva su periodo de referencia, porque no todas las estadísticas se publican a la vez (el salario medio, por ejemplo, sale con año y medio de retraso). Si solo hemos podido confirmar en fuente oficial un dato revisado más tarde, lo usamos y lo marcamos como «dato revisado».</li>
+      <li><strong>La foto de 2026.</strong> Se irá actualizando con los nuevos datos oficiales hasta el día en que tome posesión el nuevo Gobierno; ese día se congela como punto de partida de la legislatura.</li>
+      <li><strong>Fuentes.</strong> Solo organismos oficiales: INE, SEPE, Seguridad Social, BOE, Banco de España, Ministerio de Hacienda y Ministerio de Sanidad. Cada dato enlaza a su documento. Cuando no hemos podido acceder al documento original, enlazamos otra publicación oficial que recoge el dato (por ejemplo, el INAP o el instituto de estadística de una comunidad autónoma) y lo indicamos en la fuente.</li>
+      <li><strong>Euros de hoy.</strong> El salario mínimo y la pensión media de 2011 y 2018 se muestran también en euros actuales, actualizados con la variación del IPC del INE desde el mes del dato hasta el último IPC publicado (cálculo propio, redondeado). El salario medio no se actualiza, porque cada dato corresponde a un año distinto.</li>
+      <li><strong>Comparabilidad.</strong> Cuando un indicador cambia de método o le faltan datos, lo avisamos junto a la cifra en lugar de compararla como si nada (por ejemplo, la definición europea del riesgo de pobreza cambió en 2021). Si una estadística no existía en una fecha, lo decimos y no rellenamos el hueco.</li>
+      <li><strong>Sin atribuciones.</strong> Indicamos qué Gobierno salía y cuál entraba, pero no atribuimos cada cifra a un Gobierno: en ellas influyen la economía internacional, las comunidades autónomas, el Banco Central Europeo y muchos otros factores. Damos los datos para que cada cual saque sus conclusiones.</li>
+    </ul>
     <h3>Estados de una promesa</h3>
     <p class="sub">El color solo indica el estado de la promesa, y siempre va con su nombre escrito. Los partidos no llevan color.</p>
     <div class="stdef" id="stdef"></div>
@@ -1084,7 +1094,7 @@ function renderPais(){
      <article class="pr-card"><div class="pr-h"><div class="ps-n">${esc(x.n)}</div><div class="pr-d">${esc(x.d)}</div></div>
      <div class="pr-row">${R.map(r=>cell(x.r[r.id],r.id)).join("")}<div class="pr-c pr-fin"><span class="pr-y">Al acabar la legislatura</span><b class="pr-v">${x.fin?esc(x.fin):"Pendiente"}</b></div></div>
      ${x.x?`<p class="pr-x">⚠ ${esc(x.x)}</p>`:""}</article>`).join("")}`).join("")}
-   <p class="sub" style="margin-top:18px">¿Echas en falta algún indicador o has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
+   <p class="sub" style="margin-top:18px">Cómo elegimos y tratamos cada dato: <a href="#m-pais">método de «El país en datos»</a>. ¿Echas en falta algún indicador o has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
 }
 function renderIniPais(){
   const box=document.getElementById("ini-pais"); if(!box) return;
@@ -1194,7 +1204,7 @@ function route(){
   if(/^(pp|psoe|sumar|vox)-(viv|emp|imp)-\d+$/.test(h)){ bstate={p:"todos",t:"todos",s:"todos",open:raw.toUpperCase()}; show("v-balance","balance"); renderBalance(); return; }
   if(a==="pais"){ renderPais(); show("v-pais","pais"); window.scrollTo(0,0); return; }
   if(a==="votaciones"){ renderVotos(b||"todos"); show("v-votaciones","votaciones"); window.scrollTo(0,0); return; }
-  if(a==="quienes"||a==="erratas"||a==="privacidad"){ show("v-metodo","metodo"); const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
+  if(a==="quienes"||a==="erratas"||a==="privacidad"||a==="m-pais"){ show("v-metodo","metodo"); const el=document.getElementById(a); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
   if(["programas","metodo"].includes(a)){ show("v-"+a,a); window.scrollTo(0,0); return; }
   if(a==="c-programa"||a==="c-votos"){ const el=document.getElementById(a); if(el) el.scrollIntoView({block:"start"}); return; }
   if(a==="resumen") { history.replaceState(null,"","#inicio"); }
