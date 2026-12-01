@@ -217,6 +217,22 @@ button.shr,a[href^="https://wa.me"]{display:inline-flex;align-items:center;min-h
 nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 /* Jornada electoral */
 .cnota{background:#fff7cc;border-left:5px solid var(--hl);padding:10px 14px;border-radius:4px;margin:4px 0 14px;font-size:16px;line-height:1.45}.cnota a{font-size:14px;color:var(--muted)}
+.pr-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.pr-rel>div{border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--sheet);display:flex;flex-direction:column;gap:3px}
+.pr-rel b{font-size:17px}.pr-rel span{font-size:15px}.pr-rel small{font-size:13px;color:var(--muted)}
+.pr-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.pr-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.pr-d{font-size:14.5px;color:var(--muted)}
+.pr-row{display:grid;grid-template-columns:repeat(3,1fr) 0.8fr;gap:10px}
+.pr-c{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--rule);padding:2px 0 2px 10px}
+.pr-now{border-left-color:var(--ink)}
+.pr-y{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.pr-v{font-size:28px;font-weight:900;line-height:1.1}
+.pr-hoy{font-size:13.5px;font-weight:700}
+.pr-f{font-size:13.5px;color:var(--muted);line-height:1.35}
+.pr-s{font-size:13px;color:var(--muted)}
+.pr-fin{border-left-style:dashed}.pr-fin .pr-v{font-size:17px;color:var(--muted)}
+.pr-x{margin:10px 0 0;font-size:14px;color:var(--muted);line-height:1.4}
+@media (max-width:800px){.pr-rel{grid-template-columns:1fr}.pr-row{grid-template-columns:1fr 1fr}}
 .ps-b{margin:26px 0 10px;font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:4px}
 .ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .ps-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
@@ -788,6 +804,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-01","«El país en datos» compara ahora los tres últimos relevos de Gobierno (diciembre de 2011, junio de 2018 y diciembre de 2026) con los mismos 15 indicadores oficiales, y pasa a euros de hoy el salario mínimo y las pensiones."],
   ["2026-12-01","Nueva sección «El país en datos»: 15 indicadores oficiales (paro, salarios, pensiones, precios, vivienda, pobreza, listas de espera, PIB, deuda y déficit) como punto de partida de la XVI legislatura. Al acabar, mediremos lo mismo para comparar."],
   ["2026-11-30","Pedro Sánchez dimite como secretario general del PSOE y no recogerá su acta de diputado: lo anotamos en la ficha del PSOE (sus compromisos de campaña se siguen verificando igual) y en «Camino a la investidura» aclaramos que el Gobierno sigue en funciones hasta que tome posesión el nuevo."],
   ["2026-11-30","Después del 29-N: nueva sección «Camino a la investidura» en la portada, con los pasos que marcan la Constitución y las leyes hasta que haya Gobierno (escrutinio general, constitución de las Cortes el 23 de diciembre, grupos parlamentarios, consultas e investidura), cada uno con su fuente. Los resultados indican ahora si son provisionales u oficiales, y cada partido con escaño tiene su color en el hemiciclo."],
@@ -985,43 +1002,95 @@ function renderCamino(){
      return `<li class="cm-${st}"><span class="cm-f">${esc(p.f)}</span><div class="cm-b"><div class="cm-t"><b>${esc(p.t)}</b><span class="cm-e">${st==="hecho"?"Hecho":st==="prox"?"Lo siguiente":"Pendiente"}</span></div>
      <p>${esc(p.d)}</p>${p.dato?`<p class="cm-dato">${esc(p.dato)}</p>`:""}<a class="cm-src" href="${esc(p.fuente[1])}" rel="noopener">${esc(p.fuente[0])}</a></div></li>`;}).join("")}</ol></section>`;
 }
-/* El país en datos: punto de partida de la XVI legislatura. Solo fuentes oficiales.
-   Cada indicador: b (bloque), n (nombre), v (valor), u (unidad/detalle corto), d (detalle), f (fecha del dato), src [nombre,url], fin (dato de final de legislatura, vacío hasta entonces) */
-const PAIS={corte:"1 de diciembre de 2026",gobierno:"Gobierno saliente presidido por Pedro Sánchez (PSOE), en coalición con Sumar, en funciones tras el 29-N.",
+/* El país en datos: la foto de cada relevo de Gobierno con los últimos datos oficiales publicados en ese momento.
+   Cada indicador: b (bloque), n (nombre), d (qué mide), r: {"2011":{...},"2018":{...},"2026":{...}} con v (valor), f (periodo del dato), s [fuente,url], hoy (en euros de hoy, opcional), x (aviso, opcional). fin: dato al acabar la XVI legislatura. */
+const PAIS={corte:"1 de diciembre de 2026",
+ relevos:[
+  {id:"2011",t:"Diciembre de 2011",sub:"De José Luis Rodríguez Zapatero (PSOE) a Mariano Rajoy (PP)",reg:"Datos publicados antes del 21/12/2011"},
+  {id:"2018",t:"Junio de 2018",sub:"De Mariano Rajoy (PP) a Pedro Sánchez (PSOE), por moción de censura",reg:"Datos publicados antes del 1/06/2018"},
+  {id:"2026",t:"Diciembre de 2026",sub:"Sale el Gobierno de Pedro Sánchez (PSOE), en coalición con Sumar; el nuevo, pendiente de investidura",reg:"Datos publicados a 1/12/2026. Se congelarán el día que tome posesión el nuevo Gobierno"}],
+ precios:{"2011":"35,6 %","2018":"27,9 %"},
 ind:[
- {b:"Empleo",n:"Tasa de paro",v:"10,18 %",d:"2.591.200 personas en paro según la Encuesta de Población Activa.",f:"3.er trimestre de 2026",src:["INE, EPA","https://www.ine.es/dyngs/Prensa/EPA3T26.htm"]},
- {b:"Empleo",n:"Paro registrado",v:"2.422.633",d:"Personas inscritas como demandantes de empleo en las oficinas públicas (SEPE), a fin de mes.",f:"Octubre de 2026",src:["Seguridad Social / SEPE","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]},
- {b:"Empleo",n:"Afiliados a la Seguridad Social",v:"22.624.165",d:"Media mensual de personas trabajando y cotizando.",f:"Octubre de 2026",src:["Ministerio de Inclusión, Seguridad Social y Migraciones","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]},
- {b:"Salarios",n:"Salario mínimo (SMI)",v:"1.221 €/mes",d:"En 14 pagas (17.094 € al año). Real Decreto 126/2026.",f:"Año 2026",src:["BOE","https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815"]},
- {b:"Salarios",n:"Salario medio",v:"29.540 €/año",d:"Bruto anual por trabajador. Mujeres: 26.905 €; hombres: 32.058 €. Es el último año publicado.",f:"Año 2024 (publicado en mayo de 2026)",src:["INE, Encuesta Anual de Estructura Salarial","https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177025&menu=ultiDatos&idp=1254735976596"]},
- {b:"Pensiones",n:"Pensión media de jubilación",v:"1.580,6 €/mes",d:"La cobran cerca de 6,7 millones de personas. En total se pagan casi 10,6 millones de pensiones a 9,6 millones de personas.",f:"Noviembre de 2026",src:["Seguridad Social","https://revista.seg-social.es/-/nomina-pensiones-noviembre-2026"]},
- {b:"Precios",n:"Inflación (IPC)",v:"4,1 %",d:"Subida de los precios en un año. Dato adelantado; el definitivo sale el 15 de diciembre. Subyacente: 2,6 %.",f:"Noviembre de 2026",src:["INE","https://ine.es/dyngs/Prensa/adIPC1126.htm"]},
- {b:"Precios",n:"Precio de los alimentos",v:"+2,4 %",d:"Subida en un año de «alimentos y bebidas no alcohólicas» del IPC. Es la medida oficial más parecida a la cesta de la compra.",f:"Octubre de 2026",src:["INE, IPC","https://www.ine.es/dyngs/Prensa/IPC1026.htm"]},
- {b:"Vivienda",n:"Precio de la vivienda",v:"+12,2 %",d:"Subida en un año del Índice de Precios de Vivienda. Nueva: +7,4 %; segunda mano: +12,9 %.",f:"2.º trimestre de 2026",src:["INE, Índice de Precios de Vivienda","https://ine.es/dyngs/Prensa/IPV2T26.htm"]},
- {b:"Vivienda",n:"Precio del alquiler",v:"+3,5 %",d:"Subida en un año. En los contratos nuevos, +8,8 %. Es el último año publicado.",f:"Año 2024 (publicado en mayo de 2026)",src:["INE, Índice de Precios de Vivienda en Alquiler","https://ine.es/dyngs/Prensa/IPVA2024.htm"]},
- {b:"Bienestar",n:"Riesgo de pobreza o exclusión (AROPE)",v:"25,7 %",d:"Porcentaje de la población. Unos 12,6 millones de personas.",f:"Año 2025 (Encuesta de Condiciones de Vida)",src:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/jaxiT3/Datos.htm?t=29288"]},
- {b:"Bienestar",n:"Lista de espera para operarse",v:"853.740",d:"Pacientes esperando una operación en la sanidad pública, con una espera media de 122 días. Último corte nacional publicado.",f:"31 de diciembre de 2025",src:["Ministerio de Sanidad, SISLE-SNS","https://www.sanidad.gob.es/ca/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"]},
- {b:"Cuentas públicas",n:"Crecimiento de la economía (PIB)",v:"+2,7 %",d:"Crecimiento en un año, en volumen. Dato de avance.",f:"3.er trimestre de 2026",src:["INE, Contabilidad Nacional Trimestral","https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm"]},
- {b:"Cuentas públicas",n:"Deuda pública",v:"100,3 % del PIB",d:"1,767 billones de euros del conjunto de las Administraciones Públicas.",f:"Septiembre de 2026",src:["Banco de España","https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-septiembre26.html"]},
- {b:"Cuentas públicas",n:"Déficit público",v:"2,18 % del PIB",d:"Lo que gastaron de más las Administraciones Públicas en el año. Es el cierre que comunicó Hacienda; con los ajustes de Eurostat, el dato europeo es del 2,4 %.",f:"Año 2025",src:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/noticias/noticiaspdf/536.pdf"]}
+ {b:"Empleo",n:"Tasa de paro",d:"Encuesta de Población Activa del INE.",r:{
+  "2011":{v:"21,52 %",f:"3.er trimestre de 2011 · 4.978.300 personas",s:["INE, EPA","https://www.ine.es/daco/daco42/daco4211/epapro0311.pdf"]},
+  "2018":{v:"16,74 %",f:"1.er trimestre de 2018 · 3.796.100 personas",s:["INE, EPA","https://www.ine.es/daco/daco42/daco4211/epapro0118.pdf"]},
+  "2026":{v:"10,18 %",f:"3.er trimestre de 2026 · 2.591.200 personas",s:["INE, EPA","https://www.ine.es/dyngs/Prensa/EPA3T26.htm"]}}},
+ {b:"Empleo",n:"Paro registrado",d:"Demandantes de empleo inscritos en las oficinas públicas a fin de mes.",r:{
+  "2011":{v:"4.420.462",f:"Noviembre de 2011",s:["Ministerio de Trabajo","https://www.mites.gob.es/ficheros/ministerio/mundo/revista_ais/152/Cuadros.pdf"]},
+  "2018":{v:"3.335.868",f:"Abril de 2018",s:["Ministerio de Empleo","https://www.inclusion.gob.es/w/el-paro-registrado-se-reduce-en-86.683-personas-en-el-mes-de-abril"]},
+  "2026":{v:"2.422.633",f:"Octubre de 2026",s:["Seguridad Social / SEPE","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]}}},
+ {b:"Empleo",n:"Afiliados a la Seguridad Social",d:"Media mensual de personas trabajando y cotizando.",r:{
+  "2011":{v:"17.248.530",f:"Noviembre de 2011",s:["Ministerio de Trabajo","https://www.mites.gob.es/ficheros/ministerio/mundo/revista_ais/152/Cuadros.pdf"]},
+  "2018":{v:"18.678.461",f:"Abril de 2018",s:["Seguridad Social","https://www.inclusion.gob.es/w/la-seguridad-social-recupera-el-75-de-los-afiliados-y-cuenta-ya-con-18.678.461-personas"]},
+  "2026":{v:"22.624.165",f:"Octubre de 2026",s:["Seguridad Social","https://revista.seg-social.es/-/el-paro-registrado-aumenta-en-43.128-personas-en-octubre-y-se-situa-en-2.422.633-la-cifra-mas-baja-en-este-mes-desde-2007"]}}},
+ {b:"Salarios",n:"Salario mínimo (SMI)",d:"Bruto al mes, en 14 pagas.",r:{
+  "2011":{v:"641,40 €",hoy:"≈ 870 €",f:"Año 2011",s:["Ministerio de Trabajo","https://www.mites.gob.es/ficheros/ministerio/mundo/revista_ais/152/Cuadros.pdf"]},
+  "2018":{v:"735,90 €",hoy:"≈ 941 €",f:"Año 2018 · RD 1077/2017",s:["BOE","https://www.boe.es/eli/es/rd/2017/12/29/1077"]},
+  "2026":{v:"1.221 €",f:"Año 2026 · RD 126/2026",s:["BOE","https://www.boe.es/buscar/act.php?id=BOE-A-2026-3815"]}}},
+ {b:"Salarios",n:"Salario medio",d:"Bruto anual por trabajador. Último año publicado en cada fecha.",r:{
+  "2011":{v:"22.511 €",f:"Año 2009",s:["INE, Encuesta de Estructura Salarial","https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177025&menu=ultiDatos&idp=1254735976596"]},
+  "2018":{v:"23.156 €",f:"Año 2016",s:["INE, Encuesta Anual de Estructura Salarial","https://www.ine.es/prensa/ees_2016.pdf"]},
+  "2026":{v:"29.540 €",f:"Año 2024",s:["INE, Encuesta Anual de Estructura Salarial","https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177025&menu=ultiDatos&idp=1254735976596"]}},x:"Cada dato es de un año distinto (el INE lo publica con año y medio de retraso), así que no lo pasamos a euros de hoy."},
+ {b:"Pensiones",n:"Pensión media de jubilación",d:"Al mes, del sistema de la Seguridad Social.",r:{
+  "2011":{v:"921,73 €",hoy:"≈ 1.250 €",f:"Noviembre de 2011",s:["Ministerio de Trabajo","https://www.inclusion.gob.es/w/la-nomina-de-pensiones-contributivas-de-noviembre-supera-los-7.169-millones-de-euros"]},
+  "2018":{v:"1.082,94 €",hoy:"≈ 1.385 €",f:"Mayo de 2018",s:["Seguridad Social","https://revista.seg-social.es/documents/39386/1359523/pensiones-mayo-2018.pdf/804b3e2a-6c55-f5f6-e6fa-1a0313449d23"]},
+  "2026":{v:"1.580,6 €",f:"Noviembre de 2026",s:["Seguridad Social","https://revista.seg-social.es/-/nomina-pensiones-noviembre-2026"]}}},
+ {b:"Precios",n:"Inflación (IPC)",d:"Subida de los precios en un año.",r:{
+  "2011":{v:"2,9 %",f:"Noviembre de 2011",s:["INE (vía Ministerio de Trabajo)","https://www.mites.gob.es/ficheros/ministerio/mundo/revista_ais/152/Cuadros.pdf"]},
+  "2018":{v:"2,0 %",f:"Mayo de 2018 (adelantado)",s:["INE","https://www.ine.es/daco/daco42/daco4218/ipce0518.pdf"]},
+  "2026":{v:"4,1 %",f:"Noviembre de 2026 (adelantado)",s:["INE","https://ine.es/dyngs/Prensa/adIPC1126.htm"]}}},
+ {b:"Precios",n:"Precio de los alimentos",d:"Subida en un año de «alimentos y bebidas no alcohólicas» del IPC. Lo más parecido a la cesta de la compra.",r:{
+  "2011":{v:"+2,2 %",f:"Noviembre de 2011",s:["Comunidad de Madrid, con datos del INE","https://gestiona.comunidad.madrid/iestadis/fijas/coyuntu/economicos/descarga/bipc1111.pdf"]},
+  "2018":{v:"+1,6 %",f:"Abril de 2018",s:["INE","https://www.ine.es/daco/daco42/daco421/ipc0418.pdf"]},
+  "2026":{v:"+2,4 %",f:"Octubre de 2026",s:["INE","https://www.ine.es/dyngs/Prensa/IPC1026.htm"]}}},
+ {b:"Vivienda",n:"Precio de la vivienda",d:"Variación en un año del Índice de Precios de Vivienda.",r:{
+  "2011":{v:"−7,4 %",f:"3.er trimestre de 2011",s:["INE, IPV","https://www.ine.es/daco/daco42/ipv/ipv0312.pdf"]},
+  "2018":{v:"+7,2 %",f:"4.º trimestre de 2017",s:["INE, IPV","https://www.ine.es/daco/daco42/ipv/ipv0417.pdf"]},
+  "2026":{v:"+12,2 %",f:"2.º trimestre de 2026",s:["INE, IPV","https://ine.es/dyngs/Prensa/IPV2T26.htm"]}}},
+ {b:"Vivienda",n:"Precio del alquiler",d:"Variación en un año del Índice de Precios de Vivienda en Alquiler.",r:{
+  "2011":{v:"—",f:"El INE no publicaba entonces este índice"},
+  "2018":{v:"—",f:"El INE no publicaba entonces este índice"},
+  "2026":{v:"+3,5 %",f:"Año 2024 · contratos nuevos: +8,8 %",s:["INE, IPVA","https://ine.es/dyngs/Prensa/IPVA2024.htm"]}}},
+ {b:"Bienestar",n:"Riesgo de pobreza o exclusión (AROPE)",d:"Porcentaje de la población.",r:{
+  "2011":{v:"26,7 %",f:"Encuesta de 2011",s:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/prensa/ecv_2018.pdf"]},
+  "2018":{v:"27,9 %",f:"Encuesta de 2016",s:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/prensa/ecv_2018.pdf"]},
+  "2026":{v:"25,7 %",f:"Encuesta de 2025",s:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/jaxiT3/Datos.htm?t=29288"]}},x:"La Unión Europea cambió la definición del AROPE en 2021: los datos de 2011 y 2018 usan la antigua y el de 2026 la nueva, así que no son del todo comparables."},
+ {b:"Bienestar",n:"Lista de espera para operarse",d:"Pacientes esperando una operación en la sanidad pública y espera media.",r:{
+  "2011":{v:"417.407",f:"30 de junio de 2011 · 64 días de media",s:["Ministerio de Sanidad","https://vsf-iwsold-pro-01.mscbs.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/ListaEsperaJun11_CISNS.pdf"]},
+  "2018":{v:"592.175",f:"31 de diciembre de 2017 · 106 días de media",s:["Ministerio de Sanidad","https://vsf-iwsold-pro-01.mscbs.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/Indicadores_Resumen_Diciembre_2017.pdf"]},
+  "2026":{v:"853.740",f:"31 de diciembre de 2025 · 122 días de media",s:["Ministerio de Sanidad","https://www.sanidad.gob.es/ca/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"]}},x:"En el corte de 2011 faltaban los datos de una comunidad autónoma, y Sanidad prepara un cambio en la forma de medir las listas."},
+ {b:"Cuentas públicas",n:"Crecimiento de la economía (PIB)",d:"Crecimiento en un año, en volumen, tal como se publicó entonces.",r:{
+  "2011":{v:"+0,8 %",f:"3.er trimestre de 2011",s:["INE (vía Ministerio de Hacienda)","https://www.hacienda.gob.es/es-ES/Prensa/En%20Portada/2011/Paginas/Laeconom%C3%ADaespa%C3%B1olaregistr%C3%B3eneltercertrimestrelamismaactividadquedeabrilajunio,yentasainteranualavanz%C3%B3un0,8.aspx"]},
+  "2018":{v:"+3,0 %",f:"1.er trimestre de 2018",s:["INE, Contabilidad Nacional Trimestral","https://www.ine.es/daco/daco42/daco4214/cntr0118.pdf"]},
+  "2026":{v:"+2,7 %",f:"3.er trimestre de 2026 (avance)",s:["INE, Contabilidad Nacional Trimestral","https://www.ine.es/dyngs/Prensa/avCNTR3T26.htm"]}}},
+ {b:"Cuentas públicas",n:"Deuda pública",d:"Deuda del conjunto de las Administraciones Públicas, en porcentaje del PIB.",r:{
+  "2011":{v:"66,7 %",f:"Septiembre de 2011 (dato revisado)",s:["Banco de España (vía INAP)","https://laadministracionaldia.inap.es/noticia.asp?id=1500000"]},
+  "2018":{v:"98,3 %",f:"Diciembre de 2017",s:["Banco de España","https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/NotasInformativas/18/presbe2018_18.pdf"]},
+  "2026":{v:"100,3 %",f:"Septiembre de 2026",s:["Banco de España","https://www.bde.es/wbe/es/noticias-eventos/actualidad-banco-espana/deuda-aapp-septiembre26.html"]}}},
+ {b:"Cuentas públicas",n:"Déficit público",d:"Lo que gastaron de más las Administraciones Públicas en el último año cerrado, en porcentaje del PIB.",r:{
+  "2011":{v:"9,3 %",f:"Año 2010",s:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-ES/Prensa/En%20Portada/2011/Paginas/Informesobreelcumplimientodelobjetivodeestabilidadpresupuestariaen2010.aspx"]},
+  "2018":{v:"3,07 %",f:"Año 2017",s:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/en%20portada/2018/paginas/20180326_cierre_ejercicio_presupuestario_2017.aspx"]},
+  "2026":{v:"2,18 %",f:"Año 2025 (con los ajustes de Eurostat, 2,4 %)",s:["Ministerio de Hacienda","https://www.hacienda.gob.es/es-es/prensa/noticias/noticiaspdf/536.pdf"]}}}
 ]};
 function renderPais(){
   const v=document.getElementById("v-pais"); if(!v) return;
-  const bl=[...new Set(PAIS.ind.map(x=>x.b))];
-  v.innerHTML=`<div class="res-kick">PUNTO DE PARTIDA DE LA XVI LEGISLATURA</div><h2 id="h-pais">El país en datos</h2>
-   <p class="sub">Cómo está España al empezar la legislatura, con los últimos datos oficiales disponibles a ${esc(PAIS.corte)}. Cuando acabe, volveremos a medir lo mismo, con las mismas fuentes y en el mismo mes del año, para comparar.</p>
-   <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su fecha y su fuente oficial: no todos se publican a la vez, así que algunos son de hace meses. ${esc(PAIS.gobierno)} Estos números dependen de muchas cosas (la economía europea, las comunidades autónomas, el Banco Central Europeo…), así que no atribuimos cada cifra a un Gobierno: damos los datos para que cada cual saque sus conclusiones.</div>
-   ${bl.map(b=>`<h3 class="ps-b">${esc(b)}</h3><div class="ps-grid">${PAIS.ind.filter(x=>x.b===b).map(x=>`
-     <article class="ps-card"><div class="ps-n">${esc(x.n)}</div><div class="ps-v">${esc(x.v)}</div><p class="ps-d">${esc(x.d)}</p>
-     <div class="ps-meta"><span>Dato de: <b>${esc(x.f)}</b></span><a href="${esc(x.src[1])}" rel="noopener">Fuente: ${esc(x.src[0])}</a></div>
-     <div class="ps-fin"><span>Al acabar la legislatura</span><b>${x.fin?esc(x.fin):"Pendiente"}</b></div></article>`).join("")}</div>`).join("")}
+  const bl=[...new Set(PAIS.ind.map(x=>x.b))], R=PAIS.relevos;
+  const cell=(c,rid)=>!c?"":`<div class="pr-c${rid==="2026"?" pr-now":""}"><span class="pr-y">${esc(R.find(r=>r.id===rid).t)}</span><b class="pr-v">${esc(c.v)}</b>${c.hoy?`<span class="pr-hoy">${esc(c.hoy)} de hoy</span>`:""}<span class="pr-f">${esc(c.f)}</span>${c.s?`<a class="pr-s" href="${esc(c.s[1])}" rel="noopener">${esc(c.s[0])}</a>`:""}</div>`;
+  v.innerHTML=`<div class="res-kick">LOS RELEVOS DE GOBIERNO, EN DATOS</div><h2 id="h-pais">El país en datos</h2>
+   <p class="sub">Cómo estaba España cada vez que cambió el Gobierno: los mismos 15 indicadores, con los últimos datos oficiales que se habían publicado en ese momento. Cuando acabe la XVI legislatura, añadiremos cómo la deja el Gobierno que salga de la investidura.</p>
+   <div class="pr-rel">${R.map(r=>`<div><b>${esc(r.t)}</b><span>${esc(r.sub)}</span><small>${esc(r.reg)}</small></div>`).join("")}</div>
+   <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su periodo y su fuente oficial. Los euros de 2011 y de 2018 no valen lo mismo que hoy: desde entonces los precios han subido un ${PAIS.precios["2011"]} y un ${PAIS.precios["2018"]} (IPC del INE, cálculo propio), y por eso salario mínimo y pensiones llevan también su valor «en euros de hoy». Estos números dependen de muchas cosas (la economía mundial, las comunidades autónomas, el Banco Central Europeo…), así que no atribuimos cada cifra a un Gobierno: damos los datos para que cada cual saque sus conclusiones.</div>
+   ${bl.map(b=>`<h3 class="ps-b">${esc(b)}</h3>${PAIS.ind.filter(x=>x.b===b).map(x=>`
+     <article class="pr-card"><div class="pr-h"><div class="ps-n">${esc(x.n)}</div><div class="pr-d">${esc(x.d)}</div></div>
+     <div class="pr-row">${R.map(r=>cell(x.r[r.id],r.id)).join("")}<div class="pr-c pr-fin"><span class="pr-y">Al acabar la legislatura</span><b class="pr-v">${x.fin?esc(x.fin):"Pendiente"}</b></div></div>
+     ${x.x?`<p class="pr-x">⚠ ${esc(x.x)}</p>`:""}</article>`).join("")}`).join("")}
    <p class="sub" style="margin-top:18px">¿Echas en falta algún indicador o has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
 }
 function renderIniPais(){
   const box=document.getElementById("ini-pais"); if(!box) return;
   const pick=["Tasa de paro","Salario mínimo (SMI)","Inflación (IPC)","Precio de la vivienda"].map(n=>PAIS.ind.find(x=>x.n===n));
-  box.innerHTML=`<section class="ip-box"><div class="ip-head"><div><div class="res-kick">PUNTO DE PARTIDA</div><h2>El país al empezar la legislatura</h2></div><a class="ip-more" href="#pais">Ver los ${PAIS.ind.length} indicadores →</a></div>
-   <div class="ip-grid">${pick.map(x=>`<a class="ip-k" href="#pais"><span>${esc(x.n)}</span><b>${esc(x.v)}</b><small>${esc(x.f)}</small></a>`).join("")}</div></section>`;
+  box.innerHTML=`<section class="ip-box"><div class="ip-head"><div><div class="res-kick">PUNTO DE PARTIDA</div><h2>El país al empezar la legislatura</h2></div><a class="ip-more" href="#pais">Comparar con 2011 y 2018 →</a></div>
+   <div class="ip-grid">${pick.map(x=>`<a class="ip-k" href="#pais"><span>${esc(x.n)}</span><b>${esc(x.r["2026"].v)}</b><small>${esc(x.r["2026"].f.split(" · ")[0])}</small></a>`).join("")}</div></section>`;
 }
 function renderJornada(){
   const el=document.getElementById("jornada"); if(!el) return;
