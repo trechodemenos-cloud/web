@@ -223,6 +223,11 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .cr-go{display:block;background:var(--sheet);border:1.5px solid var(--ink);border-radius:10px;padding:12px 16px;margin:16px 0;text-decoration:none;color:var(--ink)}.cr-go b{display:block;font-size:18px;margin:2px 0}.cr-go span:last-child{color:var(--muted);font-size:14.5px}.cr-go:hover{border-color:var(--hl)}
 .cr-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.cr-f{display:flex;flex-direction:column;gap:2px;margin:0}.cr-f b{font-size:40px;line-height:1.1}.cr-f small{color:var(--muted);font-size:13.5px}.cr-f b.cr-eur{font-size:30px}
 .cr-ch{margin:12px 0 4px}.cr-r{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center;margin:0 0 12px}.cr-y{font-weight:700;font-family:var(--f-mono)}.cr-y small{display:block;font-weight:400;font-size:12px;color:var(--muted)}.cr-bar{display:flex;height:22px;background:transparent}.cr-bar i,.cr-ley i{display:inline-block;height:100%}.cr-c{background:var(--ink)}.cr-a{background:var(--rule);border:1px solid var(--muted);box-sizing:border-box}.cr-n{grid-column:2;font-size:14px;color:var(--muted)}.cr-n b{color:var(--ink)}.cr-ley{font-size:14px;color:var(--muted)}.cr-ley i{width:14px;height:14px;vertical-align:-2px;margin:0 4px 0 10px}
+.neg{border:2px solid var(--ink);border-radius:10px;padding:18px 20px;margin:14px 0 8px;background:var(--sheet)}.neg-h{font-size:24px;margin:4px 0 0}.neg h4{margin:22px 0 8px;font-size:18px}
+.neg-t{list-style:none;margin:0;padding:0}.neg-t li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}.neg-t .cm-src{display:inline}
+.neg-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.neg-f div{border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.cols4.cols2{grid-template-columns:1fr 1fr}@media(max-width:640px){.cols4.cols2{grid-template-columns:1fr}.neg-t li{grid-template-columns:1fr}}
+.gob-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.gob-st{display:flex;flex-wrap:wrap;gap:10px}.gob-c{border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:130px}.gob-c b{font-size:28px}
 .pr-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;margin:0 0 12px}
 .pr-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.pr-d{font-size:14.5px;color:var(--muted)}
 .pr-row{display:grid;grid-template-columns:repeat(3,1fr) 0.8fr;gap:10px}
@@ -328,7 +333,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 <header class="wrap mast">
   <div class="mastrow">
     <a class="brandrow" href="#inicio" aria-label="TrechoDeMenos, inicio"><svg class="logo" viewBox="200 250 680 580" role="img" aria-label="Logo de TrechoDeMenos: los postes DICHO y HECHO unidos por un trazo amarillo que no llega al final"><rect x="200" y="250" width="170" height="580" fill="var(--ink)"/><rect x="710" y="250" width="170" height="580" fill="var(--ink)"/><rect x="370" y="490" width="230" height="100" fill="var(--hl)"/><rect x="622" y="522" width="22" height="36" fill="var(--ink)"/><rect x="662" y="522" width="22" height="36" fill="var(--ink)"/><text x="285" y="540" transform="rotate(-90 285 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">DICHO</text><text x="795" y="540" transform="rotate(-90 795 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">HECHO</text></svg><div><h1 class="brand">Trecho<span>DeMenos</span></h1><p class="tag">Lo que va del dicho al hecho</p></div></a>
-    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 30/11/2026</span></div>
+    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 02/12/2026</span></div>
   </div>
 </header>
 <div class="bar"><div class="wrap barin">
@@ -383,6 +388,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
     <div id="coin-list"></div>
   </section>
 
+  <section class="view" id="v-gobierno" aria-labelledby="h-gob"></section>
   <section class="view" id="v-pactos" aria-labelledby="h-pac">
     <h2 id="h-pac">Pactos</h2>
     <p class="sub">Después del 29-N, cada acuerdo para formar Gobierno (de investidura o de coalición) se cruza punto por punto con los programas de quienes lo firman: qué entra de cada uno, qué se queda fuera y qué es nuevo. Con el texto del acuerdo enlazado.</p>
@@ -828,6 +834,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-02","«Pactos» sigue ya la negociación entre PP y VOX: paso a paso con fecha y fuente, las tres fórmulas posibles, las 11 medidas en las que coinciden sus programas y los 6 puntos en los que chocan. Y «En lo que coinciden» suma 6 medidas nuevas comunes a PP y VOX."],
   ["2026-12-02","Camino a la investidura: corregimos la fecha del escrutinio general, que con el voto de los españoles en el extranjero (CERA) empieza el viernes 4 de diciembre, y añadimos que unas 162.000 personas nacionalizadas por la «ley de nietos» no votan por una medida cautelar del Supremo."],
   ["2026-12-01","Nueva página «Corrupción: lo que dicen los juzgados», dentro de «El país en datos»: sentencias por corrupción pública de 2021 a 2026 y personas condenadas con sentencia firme en 2023 y 2024, con datos oficiales del Consejo General del Poder Judicial, más el dinero público que recupera cada año el Tribunal de Cuentas. Sin nombres ni partidos: solo cifras de los juzgados."],
   ["2026-12-01","«El país en datos» compara ahora los tres últimos relevos de Gobierno (diciembre de 2011, junio de 2018 y diciembre de 2026) con los mismos 15 indicadores oficiales, y pasa a euros de hoy el salario mínimo y las pensiones."],
@@ -947,6 +954,52 @@ const COLRES={"SUMAR":"#d6246e","PP":"#1d6fd6","PSOE":"#e0201b","VOX":"#4fae32"}
 const COLNOM={"ERC":"#f6b400","EH Bildu":"#2c8c7a","Junts":"#18b4c4","Adelante Andalucía":"#00754a","Compromís-EUPV-Podem-ERPV":"#e36414","BNG":"#76b9e6","EAJ-PNV":"#7a8b2e","CCa-1ºCAN":"#ffd23f","UPN-PP":"#3a5a8c"};
 const COLOTROS=["#5b626b","#7d848e","#9aa1ab","#b6bcc4","#4a5059","#c7ccd2"];
 const ESC2023={"Otros partidos":28,"PP":137,"PSOE":121,"VOX":33,"SUMAR":31,"Frente Amplio":31,"ERC":7,"JUNTS":7,"Junts":7,"EH Bildu":6,"EH BILDU":6,"EAJ-PNV":5,"PNV":5,"BNG":1,"CCa":1,"CC":1,"Coalición Canaria":1,"UPN":1};
+/* ===== Seguimiento del Gobierno de la XVI legislatura =====
+   Se enciende el día de la toma de posesión: activo:true, presidente, partidos (códigos de PARTIES u otros), toma (AAAA-MM-DD), fuente [nombre,url] (BOE del nombramiento) y, si lo hay, acuerdo (id en PACTOS).
+   Usa las mismas promesas y estados que el resto de la web: no hay una vara de medir distinta para quien gobierna. */
+const GOBIERNO={activo:false,presidente:"",partidos:[],toma:"",fuente:null,acuerdo:null};
+function renderGobierno(){
+  const v=document.getElementById("v-gobierno"); if(!v) return;
+  const G=GOBIERNO;
+  if(!G.activo){
+    v.innerHTML=`<div class="res-kick">EN PREPARACIÓN</div><h2 id="h-gob">El nuevo Gobierno, promesa a promesa</h2>
+    <p class="sub">Esta página se activará el día que tome posesión el nuevo Gobierno. Desde entonces seguiremos aquí, con su fuente, cada promesa de campaña y cada medida del programa de los partidos que lo formen, y el acuerdo de gobierno si lo firman.</p>
+    <div class="note"><strong>Qué verás:</strong> cuántos días lleva el Gobierno; cuántas promesas están cumplidas, en trámite, a medias o incumplidas; los últimos cambios de estado con la prueba oficial (BOE, Consejo de Ministros, votaciones del Congreso), y el texto del acuerdo cruzado con los programas.</div>
+    <p class="sub">Los estados y los criterios son los mismos que usamos para todos los partidos: están fijados en el <a href="#criterios">método</a> antes de empezar la legislatura. Mientras, puedes seguir el <a href="#investidura">camino a la investidura</a> y la <a href="#pactos">negociación</a>.</p>`;
+    return;
+  }
+  const ps=G.partidos.filter(p=>CAND[p]), rows=ROWS.filter(r=>ps.includes(r.p)), meds=PROWS.filter(m=>ps.includes(m.p));
+  const dias=Math.max(0,Math.floor((Date.now()-Date.parse(G.toma))/864e5));
+  const cnt=Object.fromEntries(ST.map(([n])=>[n,rows.filter(r=>r.st===n).length]));
+  const ult=rows.filter(r=>r.fv).sort((a,b)=>String(b.fv).localeCompare(String(a.fv))).slice(0,10);
+  const ac=G.acuerdo?PACTOS.find(a=>a.id===G.acuerdo):null;
+  v.innerHTML=`<div class="res-kick">XVI LEGISLATURA · DESDE EL ${fmt(G.toma)}</div><h2 id="h-gob">El Gobierno de ${esc(G.presidente)}, promesa a promesa</h2>
+   <p class="sub">Formado por ${esc(G.partidos.map(p=>CAND[p]?CAND[p].n:p).join(" y "))}. ${G.fuente?`<a href="${esc(G.fuente[1])}" rel="noopener">${esc(G.fuente[0])}</a>`:""}</p>
+   <div class="gob-k"><div class="pr-card cr-f"><b>${dias}</b><span>${dias===1?"día":"días"} de Gobierno</span></div><div class="pr-card cr-f"><b>${rows.length}</b><span>promesas de campaña</span></div><div class="pr-card cr-f"><b>${meds.length}</b><span>medidas concretas del programa</span></div></div>
+   <h3 class="ps-b">Estado de sus promesas de campaña</h3>
+   <div class="gob-st">${ST.filter(([n])=>cnt[n]).map(([n,k,d])=>`<div class="gob-c" title="${esc(d)}"><b>${cnt[n]}</b><span class="st" style="--c:var(--${k})">${esc(n)}</span></div>`).join("")}</div>
+   ${ac?`<h3 class="ps-b">El acuerdo de gobierno</h3><p class="sub"><a href="#pactos">${esc(ac.titulo)}</a> (${fmt(ac.fecha)}), cruzado con los programas.</p>`:""}
+   <h3 class="ps-b">Últimos cambios</h3>
+   ${ult.length?ult.map(r=>promHTML(r,true)).join(""):`<p class="none">Aún no hay cambios de estado: todas las promesas siguen pendientes de verificar.</p>`}
+   <p class="sub" style="margin-top:16px">Todas sus promesas, en la ficha de ${ps.map(p=>`<a href="#${p.toLowerCase()}">${esc(CAND[p].n)}</a>`).join(" y ")}. Criterios: <a href="#criterios">cuándo se marca cada estado</a>.</p>`;
+}
+/* ===== Negociación en curso (solo hechos con fecha y fuente; sin pronósticos) ===== */
+const NEGOCIACION={activa:true,partes:["PP","VOX"],titulo:"PP y VOX negocian la investidura de Feijóo",corte:"2026-12-02",
+ cuentas:"PP (132) y VOX (52) suman 184 escaños; con UPN (2), que se presentó con el PP en Navarra, 186. La mayoría absoluta son 176. Escrutinio provisional del Ministerio del Interior.",
+ formulas:[["Coalición","VOX entra en el Gobierno con ministros (y quizá una vicepresidencia), como en los gobiernos autonómicos que ya comparten."],["Acuerdo desde fuera","VOX apoya la investidura y las grandes votaciones a cambio de un programa pactado, sin ministros."],["Solo la investidura","Votos para que Feijóo sea presidente, sin más compromisos."]],
+ hitos:[
+  ["2026-11-30","Abascal fija sus mínimos para apoyar a Feijóo: «prioridad nacional», «desregulación de la economía», «bajadas fiscales» y «remigración». No aclara si pedirá entrar en el Gobierno.",["Diario de Madrid, 30/11","https://www.eldiariodemadrid.es/politica/abascal-feijoo-negociacion-gobierno-vox-52-escanos-29n/20261130144820148391.html"]],
+  ["2026-11-30","Feijóo y Abascal se felicitan la noche electoral y quedan en hablar más adelante.",["Diario de Madrid, 30/11","https://www.eldiariodemadrid.es/politica/abascal-feijoo-negociacion-gobierno-vox-52-escanos-29n/20261130144820148391.html"]],
+  ["2026-12-01","Feijóo expone sus líneas de gobierno ante la Junta Directiva del PP sin mencionar a VOX.",["Infobae, 01/12","https://www.infobae.com/espana/2026/12/01/primer-discurso-de-feijoo-tras-el-29-n-en-directo-ultima-hora-de-la-negociacion-entre-pp-y-vox-y-la-dimision-de-pedro-sanchez-del-psoe/"]],
+  ["2026-12-02","VOX nombra a Ainhoa García portavoz de la negociación. Pide un acuerdo «rápido» y dice que «hay mucho trabajo hecho» por los pactos en cuatro comunidades. Sobre entrar en el Gobierno: «Lo prioritario ahora es el acuerdo programático».",["Press Digital (Europa Press), 02/12","https://www.pressdigital.es/articulo/politica/2026-12-02/6117716-vox-quiere-acuerdo-rapido-pp-avanza-hay-mucho-trabajo-hecho-pactos-ccaa"]],
+  ["2026-12-02","El PNV y Puigdemont piden al PSOE que se abstenga para que VOX no entre en el Gobierno. El PP lo descarta y asume gobernar con el apoyo de VOX.",["El Español, directo del 02/12","https://www.elespanol.com/espana/politica/20261202/ultima-hora-politica-directo-puigdemont-suma-pnv-pide-psoe-abstenerse-investidura-feijoo-vox-no-gobierno/1003744480132_10.html"]]],
+ choques:[
+  {a:"Prioridad nacional",vox:[18],pp:[98],d:"VOX la basa en la nacionalidad; el PP, en el arraigo (padrón y cotizaciones). Es uno de los mínimos de Abascal."},
+  {a:"Remigración",vox:[13],pp:[],d:"Es otro de los mínimos de Abascal."},
+  {a:"Arraigo",vox:[11],pp:[42],d:"VOX lo suprime; el PP lo mantiene como vía excepcional e individual."},
+  {a:"Sanidad para inmigrantes en situación irregular",vox:[20],pp:[],d:""},
+  {a:"Impuesto a las remesas",vox:[21],pp:[],d:""},
+  {a:"Leyes de género",vox:[47],pp:[],d:""}]};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
@@ -973,7 +1026,13 @@ const COINCIDENCIAS=[
  {t:"Otros",a:"Atender a los animales en las emergencias",m:{SUMAR:[483],PSOE:[298]},d:"El Frente Amplio con un plan estatal; el PSOE, incorporándolo a la protección civil."},
  {t:"Campo",a:"Pagar a agricultores y ganaderos por los beneficios ambientales que generan",m:{SUMAR:[434],PP:[205]},d:"El Frente Amplio lo canaliza a través de la PAC; el PP, con un sistema compatible con el mercado europeo de emisiones."},
  {t:"Vivienda",a:"Reconocer la figura del proveedor social de vivienda",m:{SUMAR:[9],PSOE:[47]},d:"El Frente Amplio, por ley y para entidades sin ánimo de lucro; el PSOE, como certificación válida ante todas las administraciones."},
- {t:"Empleo y pensiones",a:"Calcular el Ingreso Mínimo Vital con los ingresos más recientes",m:{SUMAR:[74],PSOE:[89]},d:""}
+ {t:"Empleo y pensiones",a:"Calcular el Ingreso Mínimo Vital con los ingresos más recientes",m:{SUMAR:[74],PSOE:[89]},d:""},
+ {t:"Vivienda",a:"Derogar la Ley de Vivienda",m:{PP:[145],VOX:[30]},d:"El PP añade eliminar las zonas tensionadas y el índice de precios; VOX, incentivos al alquiler de larga duración."},
+ {t:"Inmigración",a:"Prohibir las regularizaciones masivas",m:{PP:[42],VOX:[9]},d:"Cambia el arraigo: el PP lo mantiene como vía excepcional e individual; VOX lo suprime (su medida 11)."},
+ {t:"Instituciones y justicia",a:"Por cada norma nueva, quitar tres",m:{PP:[7],VOX:[40]},d:"El PP añade reducir un 25 % las cargas administrativas antes de 2029 (un 35 % para las pymes)."},
+ {t:"Energía",a:"Quitar el calendario de cierre de las centrales nucleares",m:{PP:[228],VOX:[8]},d:"El PP nombra las cinco centrales y pone plazo para alargar su vida útil; VOX añade estudiar nuevas centrales."},
+ {t:"Instituciones y justicia",a:"Derogar la Ley de Memoria Democrática",m:{PP:[129],VOX:[46]},d:"El PP propone sustituirla por una «ley de concordia»; VOX la incluye entre las leyes que considera ideológicas."},
+ {t:"Inmigración",a:"Expulsar a los extranjeros condenados por delitos graves",m:{PP:[44],VOX:[14]},d:"Cambia el alcance: el PP habla de delitos sexuales, de sangre o multirreincidencia; VOX añade los delitos leves reiterados y a quienes impongan costumbres contra la dignidad de las mujeres."}
 ];
 function renderCompara(ts,ps){
   const sel=(ps?ps.split("+").map(x=>PARTIES.find(p=>p.toLowerCase()===x)).filter(Boolean):PARTIES.slice());
@@ -999,10 +1058,28 @@ function renderCoin(ts){
     <div class="cols4">${PARTIES.map(p=>{const ns=c.m[p]||[];const ms=ns.map(n=>PROWS.find(m=>m.p===p&&m.n===n)).filter(Boolean);
       return `<div><div class="colh">${iniHTML(p)}<div><div class="cname">${esc(CAND[p].n)}</div></div></div>${ms.length?ms.map(m=>`<div class="mini prog">${esc(m.txt)}<div class="pmeta"><span class="ptag">Programa</span> Medida ${m.n} · <a href="#${esc(m.id)}">detalles</a></div></div>`).join(""):`<p class="none">No incluye una medida así.</p>`}</div>`;}).join("")}</div></article>`;}).join("");
 }
+function negHTML(){
+  const N=NEGOCIACION; if(!N||!N.activa) return "";
+  const [A,B]=N.partes, med=(p,n)=>PROWS.find(m=>m.p===p&&m.n===n);
+  const mini=(p,ns)=>ns.length?ns.map(n=>{const m=med(p,n);return m?`<div class="mini prog">${esc(m.txt)}<div class="pmeta"><span class="ptag">Programa</span> Medida ${m.n} · <a href="#${esc(m.id)}">detalles</a></div></div>`:"";}).join(""):`<p class="none">No está entre las medidas concretas de su programa.</p>`;
+  const col=(p,ns)=>`<div><div class="colh">${iniHTML(p)}<div><div class="cname">${esc(CAND[p].n)}</div></div></div>${mini(p,ns)}</div>`;
+  const coin=COINCIDENCIAS.filter(c=>c.m[A]&&c.m[B]);
+  return `<section class="neg"><div class="res-kick">EN CURSO · SIN ACUERDO A ${fmt(N.corte)}</div><h3 class="neg-h">${esc(N.titulo)}</h3>
+   <p class="sub" style="margin-top:4px">${esc(N.cuentas)}</p>
+   <h4>Paso a paso</h4><ol class="neg-t">${N.hitos.slice().reverse().map(([d,t,src])=>`<li><span class="cm-f">${fmt(d)}</span><div>${esc(t)} <a class="cm-src" href="${esc(src[1])}" rel="noopener">${esc(src[0])}</a></div></li>`).join("")}</ol>
+   <h4>Tres fórmulas posibles</h4><div class="neg-f">${N.formulas.map(([t,d],i)=>`<div><b>${"ABC"[i]} · ${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div>
+   <p class="sub" style="font-size:14px">Ninguna está decidida. No hacemos pronósticos: cuando se firme algo, lo verás abajo cruzado con los programas.</p>
+   <h4>Donde ya coinciden sus programas <span class="muted">(${coin.length})</span></h4>
+   ${coin.map(c=>`<article class="coin"><div class="pmeta">${esc(c.t)}</div><h3>${esc(c.a)}</h3>${c.d?`<p class="sub" style="margin:0">${esc(c.d)}</p>`:""}<div class="cols4 cols2">${col(A,c.m[A])}${col(B,c.m[B])}</div></article>`).join("")}
+   <h4>Donde chocan <span class="muted">(${N.choques.length})</span></h4>
+   <p class="sub" style="margin-top:0">Medidas de un programa que el otro no recoge o plantea de otra forma.</p>
+   ${N.choques.map(c=>`<article class="coin"><h3>${esc(c.a)}</h3>${c.d?`<p class="sub" style="margin:0">${esc(c.d)}</p>`:""}<div class="cols4 cols2">${col(A,c.pp)}${col(B,c.vox)}</div></article>`).join("")}
+   <p class="sub" style="font-size:14px">Comparamos las medidas concretas y medibles de cada programa oficial (<a href="#metodo">método</a>). Que una medida no figure ahí no significa que el partido se oponga.</p></section>`;
+}
 function renderPactos(){
   const el=document.getElementById("pac-list");
-  if(!PACTOS.length){el.innerHTML=`<div class="note"><strong>Todavía no hay ningún acuerdo.</strong> Cuando se firme el primero, aparecerá aquí cruzado con los programas de quienes lo firman. Mientras, puedes ver <a href="#coincidencias">en lo que ya coinciden los programas</a>.</div>`;return;}
-  el.innerHTML=PACTOS.map(a=>`<article class="coin"><div class="pmeta">${fmt(a.fecha)} · ${esc(a.firman.map(p=>CAND[p]?CAND[p].n:p).join(", "))}</div><h3>${esc(a.titulo)}</h3><p class="sub" style="margin:0">${(a.src||[]).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(" · ")}</p>
+  if(!PACTOS.length){el.innerHTML=negHTML()+`<h3 style="margin-top:26px">Acuerdos firmados</h3><div class="note"><strong>Todavía no hay ningún acuerdo.</strong> Cuando se firme el primero, aparecerá aquí cruzado con los programas de quienes lo firman. Mientras, puedes ver <a href="#coincidencias">en lo que ya coinciden los programas</a> de los cuatro partidos.</div>`;return;}
+  el.innerHTML=negHTML()+PACTOS.map(a=>`<article class="coin"><div class="pmeta">${fmt(a.fecha)} · ${esc(a.firman.map(p=>CAND[p]?CAND[p].n:p).join(", "))}</div><h3>${esc(a.titulo)}</h3><p class="sub" style="margin:0">${(a.src||[]).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(" · ")}</p>
    ${a.puntos.map(pt=>`<div class="mini" style="margin-top:8px">${esc(pt.txt)}<div class="pmeta">${pt.nuevo?"No estaba en ningún programa de los firmantes":a.firman.map(p=>{const ids=(pt.rel||[]).filter(i=>i.startsWith("PRG-"+p+"-"));return `${esc(CAND[p]?CAND[p].n:p)}: ${ids.length?ids.map(i=>`<a href="#${i}">medida ${+i.split("-")[2].replace(/\D/g,"")}</a>`).join(", "):"no estaba en su programa"}`;}).join(" · ")}</div></div>`).join("")}</article>`).join("");
 }
 /* Camino a la investidura. Solo hechos y plazos legales; "dato" se rellena cuando ocurra (con fuente). est: "hecho" | "pendiente" */
@@ -1082,8 +1159,8 @@ ind:[
   "2018":{v:"27,9 %",f:"Encuesta de 2016",s:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/prensa/ecv_2018.pdf"]},
   "2026":{v:"25,7 %",f:"Encuesta de 2025",s:["INE, Encuesta de Condiciones de Vida","https://www.ine.es/jaxiT3/Datos.htm?t=29288"]}},x:"La Unión Europea cambió la definición del AROPE en 2021: los datos de 2011 y 2018 usan la antigua y el de 2026 la nueva, así que no son del todo comparables."},
  {b:"Bienestar",n:"Lista de espera para operarse",d:"Pacientes esperando una operación en la sanidad pública y espera media.",r:{
-  "2011":{v:"417.407",f:"30 de junio de 2011 · 64 días de media",s:["Ministerio de Sanidad","https://vsf-iwsold-pro-01.mscbs.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/ListaEsperaJun11_CISNS.pdf"]},
-  "2018":{v:"592.175",f:"31 de diciembre de 2017 · 106 días de media",s:["Ministerio de Sanidad","https://vsf-iwsold-pro-01.mscbs.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/Indicadores_Resumen_Diciembre_2017.pdf"]},
+  "2011":{v:"417.407",f:"30 de junio de 2011 · 64 días de media",s:["Ministerio de Sanidad","https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/ListaEsperaJun11_CISNS.pdf"]},
+  "2018":{v:"592.175",f:"31 de diciembre de 2017 · 106 días de media",s:["Ministerio de Sanidad","https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/docs/Indicadores_Resumen_Diciembre_2017.pdf"]},
   "2026":{v:"853.740",f:"31 de diciembre de 2025 · 122 días de media",s:["Ministerio de Sanidad","https://www.sanidad.gob.es/ca/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm"]}},x:"En el corte de 2011 faltaban los datos de una comunidad autónoma, y Sanidad prepara un cambio en la forma de medir las listas."},
  {b:"Cuentas públicas",n:"Crecimiento de la economía (PIB)",d:"Crecimiento en un año, en volumen, tal como se publicó entonces.",r:{
   "2011":{v:"+0,8 %",f:"3.er trimestre de 2011",s:["INE (vía Ministerio de Hacienda)","https://www.hacienda.gob.es/es-ES/Prensa/En%20Portada/2011/Paginas/Laeconom%C3%ADaespa%C3%B1olaregistr%C3%B3eneltercertrimestrelamismaactividadquedeabrilajunio,yentasainteranualavanz%C3%B3un0,8.aspx"]},
@@ -1248,6 +1325,7 @@ function route(){
     document.getElementById("pre-cifras").innerHTML=[[ROWS.length,"compromisos de campaña"],[n,"medidas de los programas"],[VOTOS.length,"votaciones del Congreso"],[4,"partidos, mismo método"]].map(([v,t])=>`<div><strong>${v.toLocaleString("es-ES")}</strong><span class="muted"> ${t}</span></div>`).join("")+`<p class="sub" style="grid-column:1/-1;margin:4px 0 0">${esc(up)}.</p>`;
     show("v-prensa",""); window.scrollTo(0,0); return; }
   if(a==="coincidencias"){ renderCoin(b); show("v-coincidencias","coincidencias"); window.scrollTo(0,0); return; }
+  if(a==="gobierno"){ renderGobierno(); show("v-gobierno","gobierno"); window.scrollTo(0,0); return; }
   if(a==="pactos"){ renderPactos(); show("v-pactos","pactos"); window.scrollTo(0,0); return; }
   if(a==="criterios"){ show("v-metodo","metodo"); const el=document.getElementById("criterios"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
   if(a==="investidura"){ show("v-inicio","investidura"); const el=document.getElementById("investidura"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),60); return; }
