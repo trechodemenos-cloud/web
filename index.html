@@ -333,7 +333,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 <header class="wrap mast">
   <div class="mastrow">
     <a class="brandrow" href="#inicio" aria-label="TrechoDeMenos, inicio"><svg class="logo" viewBox="200 250 680 580" role="img" aria-label="Logo de TrechoDeMenos: los postes DICHO y HECHO unidos por un trazo amarillo que no llega al final"><rect x="200" y="250" width="170" height="580" fill="var(--ink)"/><rect x="710" y="250" width="170" height="580" fill="var(--ink)"/><rect x="370" y="490" width="230" height="100" fill="var(--hl)"/><rect x="622" y="522" width="22" height="36" fill="var(--ink)"/><rect x="662" y="522" width="22" height="36" fill="var(--ink)"/><text x="285" y="540" transform="rotate(-90 285 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">DICHO</text><text x="795" y="540" transform="rotate(-90 795 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">HECHO</text></svg><div><h1 class="brand">Trecho<span>DeMenos</span></h1><p class="tag">Lo que va del dicho al hecho</p></div></a>
-    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 02/12/2026</span></div>
+    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 03/12/2026</span></div>
   </div>
 </header>
 <div class="bar"><div class="wrap barin">
@@ -834,6 +834,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-03","«Pactos» añade la primera reunión de Feijóo y Abascal y cómo han votado PP y VOX en el Congreso: de las votaciones que seguimos en las que consta el voto de los dos, coincidieron en 20 y se separaron en 10, con la lista de estas últimas."],
   ["2026-12-02","«Pactos» sigue ya la negociación entre PP y VOX: paso a paso con fecha y fuente, las tres fórmulas posibles, las 11 medidas en las que coinciden sus programas y los 6 puntos en los que chocan. Y «En lo que coinciden» suma 6 medidas nuevas comunes a PP y VOX."],
   ["2026-12-02","Camino a la investidura: corregimos la fecha del escrutinio general, que con el voto de los españoles en el extranjero (CERA) empieza el viernes 4 de diciembre, y añadimos que unas 162.000 personas nacionalizadas por la «ley de nietos» no votan por una medida cautelar del Supremo."],
   ["2026-12-01","Nueva página «Corrupción: lo que dicen los juzgados», dentro de «El país en datos»: sentencias por corrupción pública de 2021 a 2026 y personas condenadas con sentencia firme en 2023 y 2024, con datos oficiales del Consejo General del Poder Judicial, más el dinero público que recupera cada año el Tribunal de Cuentas. Sin nombres ni partidos: solo cifras de los juzgados."],
@@ -984,7 +985,7 @@ function renderGobierno(){
    <p class="sub" style="margin-top:16px">Todas sus promesas, en la ficha de ${ps.map(p=>`<a href="#${p.toLowerCase()}">${esc(CAND[p].n)}</a>`).join(" y ")}. Criterios: <a href="#criterios">cuándo se marca cada estado</a>.</p>`;
 }
 /* ===== Negociación en curso (solo hechos con fecha y fuente; sin pronósticos) ===== */
-const NEGOCIACION={activa:true,partes:["PP","VOX"],titulo:"PP y VOX negocian la investidura de Feijóo",corte:"2026-12-02",
+const NEGOCIACION={activa:true,partes:["PP","VOX"],titulo:"PP y VOX negocian la investidura de Feijóo",corte:"2026-12-03",
  cuentas:"PP (132) y VOX (52) suman 184 escaños; con UPN (2), que se presentó con el PP en Navarra, 186. La mayoría absoluta son 176. Escrutinio provisional del Ministerio del Interior.",
  formulas:[["Coalición","VOX entra en el Gobierno con ministros (y quizá una vicepresidencia), como en los gobiernos autonómicos que ya comparten."],["Acuerdo desde fuera","VOX apoya la investidura y las grandes votaciones a cambio de un programa pactado, sin ministros."],["Solo la investidura","Votos para que Feijóo sea presidente, sin más compromisos."]],
  hitos:[
@@ -992,6 +993,7 @@ const NEGOCIACION={activa:true,partes:["PP","VOX"],titulo:"PP y VOX negocian la 
   ["2026-11-30","Feijóo y Abascal se felicitan la noche electoral y quedan en hablar más adelante.",["Diario de Madrid, 30/11","https://www.eldiariodemadrid.es/politica/abascal-feijoo-negociacion-gobierno-vox-52-escanos-29n/20261130144820148391.html"]],
   ["2026-12-01","Feijóo expone sus líneas de gobierno ante la Junta Directiva del PP sin mencionar a VOX.",["Infobae, 01/12","https://www.infobae.com/espana/2026/12/01/primer-discurso-de-feijoo-tras-el-29-n-en-directo-ultima-hora-de-la-negociacion-entre-pp-y-vox-y-la-dimision-de-pedro-sanchez-del-psoe/"]],
   ["2026-12-02","VOX nombra a Ainhoa García portavoz de la negociación. Pide un acuerdo «rápido» y dice que «hay mucho trabajo hecho» por los pactos en cuatro comunidades. Sobre entrar en el Gobierno: «Lo prioritario ahora es el acuerdo programático».",["Press Digital (Europa Press), 02/12","https://www.pressdigital.es/articulo/politica/2026-12-02/6117716-vox-quiere-acuerdo-rapido-pp-avanza-hay-mucho-trabajo-hecho-pactos-ccaa"]],
+  ["2026-12-02","Primera reunión de Feijóo y Abascal, en un hotel de Madrid (comunicada el 3/12). Acuerdan un equipo negociador «de carácter reducido» que trabajará primero el programa del nuevo Gobierno, y no poner el foco en sus integrantes.",["EFE vía Infobae, 03/12","https://www.infobae.com/espana/agencias/2026/12/03/feijoo-y-abascal-mantienen-una-primera-reunion-para-la-formacion-de-un-nuevo-gobierno/"]],
   ["2026-12-02","El PNV y Puigdemont piden al PSOE que se abstenga para que VOX no entre en el Gobierno. El PP lo descarta y asume gobernar con el apoyo de VOX.",["El Español, directo del 02/12","https://www.elespanol.com/espana/politica/20261202/ultima-hora-politica-directo-puigdemont-suma-pnv-pide-psoe-abstenerse-investidura-feijoo-vox-no-gobierno/1003744480132_10.html"]]],
  choques:[
   {a:"Prioridad nacional",vox:[18],pp:[98],d:"VOX la basa en la nacionalidad; el PP, en el arraigo (padrón y cotizaciones). Es uno de los mínimos de Abascal."},
@@ -1071,6 +1073,10 @@ function negHTML(){
    <p class="sub" style="font-size:14px">Ninguna está decidida. No hacemos pronósticos: cuando se firme algo, lo verás abajo cruzado con los programas.</p>
    <h4>Donde ya coinciden sus programas <span class="muted">(${coin.length})</span></h4>
    ${coin.map(c=>`<article class="coin"><div class="pmeta">${esc(c.t)}</div><h3>${esc(c.a)}</h3>${c.d?`<p class="sub" style="margin:0">${esc(c.d)}</p>`:""}<div class="cols4 cols2">${col(A,c.m[A])}${col(B,c.m[B])}</div></article>`).join("")}
+   ${(()=>{const vo=(v,p)=>{const g=PVOTE[p];return v.psi.includes(g)?"Sí":v.pno.includes(g)?"No":(v.pab||[]).includes(g)?"Abstención":"";};
+     const L=VSORT().filter(v=>vo(v,A)&&vo(v,B)), dif=L.filter(v=>vo(v,A)!==vo(v,B));
+     return `<h4>Cómo han votado en el Congreso</h4><p class="sub" style="margin-top:0">De las ${VOTOS.length} votaciones que seguimos en la sección <a href="#votaciones">Votaciones</a>, en ${L.length} consta el voto de los dos: votaron lo mismo en <b>${L.length-dif.length}</b> y distinto en <b>${dif.length}</b>.</p>
+     <div class="tscroll"><table class="ttable"><thead><tr><th style="text-align:left">Fecha</th><th style="text-align:left">Votaciones en las que se separaron</th><th>${esc(A)}</th><th>${esc(B)}</th></tr></thead><tbody>${dif.map(v=>`<tr><td style="white-space:nowrap;text-align:left">${esc(v.fecha)}</td><td style="text-align:left">${esc(v.titulo)}<br><span class="vmeta">${esc(v.organo)} · ${esc(v.res)}</span></td><td>${vo(v,A)}</td><td>${vo(v,B)}</td></tr>`).join("")}</tbody></table></div>`;})()}
    <h4>Donde chocan <span class="muted">(${N.choques.length})</span></h4>
    <p class="sub" style="margin-top:0">Medidas de un programa que el otro no recoge o plantea de otra forma.</p>
    ${N.choques.map(c=>`<article class="coin"><h3>${esc(c.a)}</h3>${c.d?`<p class="sub" style="margin:0">${esc(c.d)}</p>`:""}<div class="cols4 cols2">${col(A,c.pp)}${col(B,c.vox)}</div></article>`).join("")}
