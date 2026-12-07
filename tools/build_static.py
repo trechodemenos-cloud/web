@@ -13,7 +13,9 @@ Lee DATA, PROGRAMAS, PROG_INFO y VOTOS de index.html y escribe:
 Las páginas son legibles sin JavaScript (para buscadores y vistas previas)
 y enlazan a la ficha de la web interactiva.
 """
-import html, json, os, re, shutil, unicodedata
+import html, json, os, re, shutil, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import og
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -102,7 +104,7 @@ footer{margin:40px 0 0;border-top:2px solid var(--ink);padding:18px 0 40px;font-
 LOGO = '<svg class="logo" viewBox="200 250 680 580" aria-hidden="true"><rect x="200" y="250" width="170" height="580" fill="#14181f"/><rect x="710" y="250" width="170" height="580" fill="#14181f"/><rect x="370" y="490" width="230" height="100" fill="#FFD60A"/><rect x="622" y="522" width="22" height="36" fill="#14181f"/><rect x="662" y="522" width="22" height="36" fill="#14181f"/></svg>'
 FAVICON = re.search(r'<link rel="icon" href="([^"]+)"', SRC).group(1)
 
-def page(path, title, desc, body, crumbs, jsonld=None):
+def page(path, title, desc, body, crumbs, jsonld=None, img=None):
     url = BASE + "/" + path
     full_title = title if "TrechoDeMenos" in title else f"{title} · TrechoDeMenos"
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -120,7 +122,7 @@ def page(path, title, desc, body, crumbs, jsonld=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
-<meta property="og:image" content="{BASE}/og.png">
+<meta property="og:image" content="{BASE}{img or "/og.png"}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:image" content="{BASE}{img or "/og.png"}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TrechoDeMenos">
@@ -178,8 +180,9 @@ for r in DATA:
     desc = f"{pp['n']}: {r['txt']} Dicho el {fecha(r['fecha'])} ({r.get('acto')}, {r.get('lugar')}). Estado: {r['st']}. Con fuente."
     jl = {"@context": "https://schema.org", "@type": "Claim", "text": r["txt"], "datePublished": r["fecha"],
           "author": {"@type": "Organization", "name": pp["n"]}, "url": f"{BASE}/promesa/{r['id']}/"}
+    img = og.make(f"promesa/{r['id']}/", f"{pp['n']} · {r['t']} · campaña 29-N", r['txt'], r['st'], f"Dicho el {fecha(r['fecha'])} · con fuente enlazada")
     URLS.append(page(f"promesa/{r['id']}/", f"{pp['corto']}: {r['txt'].rstrip('.')}", desc[:300], body,
-                     [("Inicio", "/"), (pp["n"], f"/partido/{pp['slug']}/"), (r["id"], None)], jl))
+                     [("Inicio", "/"), (pp["n"], f"/partido/{pp['slug']}/"), (r["id"], None)], jl, img))
 
 # 2) Medidas de programa
 for mm in PROWS:
@@ -196,8 +199,9 @@ for mm in PROWS:
 <p class="muted" style="font-size:13px;margin:10px 0 0">Referencia: {e(mm['id'])}</p></div>
 <p><a href="/partido/{pp['slug']}/">Todo lo de {e(pp['n'])} →</a> · <a href="/tema/{slug(mm['t'])}/">{e(mm['t'])}: los cuatro partidos →</a></p>"""
     desc = f"Programa electoral {pp['de']} para el 29-N, medida {mm['n']}: {mm['txt']}"
+    img = og.make(f"medida/{mm['id']}/", f"{pp['n']} · {mm['t']} · programa electoral", mm['txt'], f"MEDIDA {mm['n']}", f"Programa oficial, pág. {mm['pag']} · con enlace")
     URLS.append(page(f"medida/{mm['id']}/", f"{pp['corto']}, medida {mm['n']}: {mm['txt'].rstrip('.')}", desc[:300], body,
-                     [("Inicio", "/"), (pp["n"], f"/partido/{pp['slug']}/"), (f"Medida {mm['n']}", None)]))
+                     [("Inicio", "/"), (pp["n"], f"/partido/{pp['slug']}/"), (f"Medida {mm['n']}", None)], None, img))
 
 # 3) Partidos
 for p in PARTIES:
@@ -215,7 +219,8 @@ for p in PARTIES:
 <h2>En su programa electoral</h2>{('<p class="muted">«' + e(I['titulo']) + '», presentado el ' + e(I['presentado']) + '. <a href="' + e(I['url']) + '" target="_blank" rel="noopener">Programa oficial</a>.</p><ul class="list">' + ''.join(li_med(x) for x in ms) + '</ul>') if I else '<p>Pendiente de revisar el programa electoral.</p>'}
 {('<h2>Cómo ha votado su grupo en el Congreso</h2><ul class="list">' + ''.join(vot) + '</ul><p><a href="/#votaciones">Todas las votaciones →</a></p>') if vot else ''}"""
     desc = f"Las promesas {pp['de']} para las elecciones generales del 29 de noviembre de 2026: {len(rs)} compromisos de campaña" + (f" y {len({x['n'] for x in ms})} medidas de su programa" if I else "") + ", con fecha, lugar y fuente."
-    URLS.append(page(f"partido/{pp['slug']}/", f"Promesas {pp['de']} para el 29-N", desc, body, [("Inicio", "/"), (pp["n"], None)]))
+    img = og.make(f"partido/{pp['slug']}/", "Elecciones generales 29-N", f"Las promesas {pp['de']}, con fuente", f"{len(rs)} COMPROMISOS", (f"{len({x['n'] for x in ms})} medidas de su programa · " if I else "") + "y cómo ha votado")
+    URLS.append(page(f"partido/{pp['slug']}/", f"Promesas {pp['de']} para el 29-N", desc, body, [("Inicio", "/"), (pp["n"], None)], None, img))
 
 # 4) Temas
 usados = [t for t in TEMAS if any(r["t"] == t for r in DATA) or any(x["t"] == t for x in PROWS)]
@@ -231,7 +236,7 @@ for t in usados:
 <div class="cols">{''.join(cols)}</div>"""
     URLS.append(page(f"tema/{slug(t)}/", f"{t}: qué prometen los partidos para el 29-N",
                      f"{t}: las promesas del Frente Amplio, el PP, el PSOE y VOX para las elecciones generales del 29-N, una al lado de otra y con fuente.", body,
-                     [("Inicio", "/"), (t, None)]))
+                     [("Inicio", "/"), (t, None)], None, og.make(f"tema/{slug(t)}/", "Comparador · elecciones generales 29-N", f"{t}: qué promete cada partido", "4 PARTIDOS", "Frente Amplio, PP, PSOE y VOX, una al lado de otra")))
 
 # 5) Índice
 body = "<h1>Índice de promesas del 29-N</h1><p class=\"muted\">Todo lo recogido hasta el " + e(UPD) + ", por partido.</p>"
@@ -283,4 +288,5 @@ sm += [f"<url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in URLS]
 sm.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+og.save_cache()
 print(f"{len(URLS)} páginas generadas ({len(DATA)} promesas, {len(PROWS)} medidas, {len(usados)} temas).")
