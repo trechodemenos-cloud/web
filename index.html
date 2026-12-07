@@ -178,6 +178,12 @@ ul.erratas{padding-left:18px;max-width:75ch}ul.erratas li{margin:0 0 8px}
 .vcard h3{margin:4px 0 8px;font-size:19px}
 .vhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vdate,.vmeta{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.acu-card{display:block;text-decoration:none;color:inherit;background:var(--sheet);border:2px solid var(--ink);border-radius:10px;padding:16px 18px;margin:12px 0}.acu-card h3{margin:4px 0 10px}.acu-go{font-weight:700;text-decoration:underline}
+.acu-nums{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.acu-nums span{display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;padding:8px 12px;font-size:13.5px;color:var(--muted);min-width:110px;flex:1}.acu-nums b{font-size:26px;color:var(--ink);line-height:1.1}.acu-nums.big b{font-size:34px}
+.acu-pt{background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:14px 16px;margin:10px 0}.acu-txt{font-size:18px;line-height:1.45;margin:6px 0 10px;font-weight:500}
+.acu-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acu-p{border-left:4px solid var(--rule);padding:4px 0 4px 10px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}.acu-p span{font-family:var(--f-mono);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.acu-igual{border-left-color:var(--ink)}.acu-parcial{border-left-color:var(--ink);border-left-style:dashed}.acu-no span{color:var(--muted)}.acu-p a{color:var(--ink)}
+.acu-fuera li,.acu-cargos li{margin:6px 0}@media (max-width:640px){.acu-g{grid-template-columns:1fr}}
 .vres{font-family:var(--f-mono);font-size:14px;font-weight:600;border:1.5px solid var(--c,var(--ink));color:var(--c,var(--ink));padding:2px 8px;border-radius:4px;white-space:nowrap}
 @media (max-width:640px){.vres{white-space:normal;display:inline-block}}
 @media (max-width:360px){.brand{font-size:27px}.tag{font-size:12px;letter-spacing:.04em}.brandrow{gap:8px}}
@@ -394,6 +400,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
   </section>
 
   <section class="view" id="v-gobierno" aria-labelledby="h-gob"></section>
+  <section class="view" id="v-acuerdo" aria-labelledby="h-acu"></section>
   <section class="view" id="v-pactos" aria-labelledby="h-pac">
     <h2 id="h-pac">Pactos</h2>
     <p class="sub">Después del 29-N, cada acuerdo para formar Gobierno (de investidura o de coalición) se cruza punto por punto con los programas de quienes lo firman: qué entra de cada uno, qué se queda fuera y qué es nuevo. Con el texto del acuerdo enlazado.</p>
@@ -839,6 +846,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-07","Mejoras: cada promesa, medida, partido y tema sale ahora con su propia imagen al compartirla en redes y mensajería. Repaso completo en móvil: enlaces y botones más fáciles de tocar y nada que se salga de la pantalla."],
   ["2026-12-07","Termina el plazo del escrutinio general; la proclamación de diputados, hasta el 16/12. En Pactos: la primera iniciativa conjunta de PP y VOX (impugnar Melilla y una comisión sobre el censo y el voto exterior) y los plazos que se marcan. En El país, el paro y la afiliación de noviembre."],
   ["2026-12-05","Escrutinio general: el voto CERA da al PSOE el último escaño de A Coruña, que era del BNG (PSOE 117, BNG 2). Actualizados Resultados y el Camino a la investidura. En Pactos, la negociación PP-VOX a 5/12. El PSOE ya tiene gestora, presidida por Francina Armengol."],
   ["2026-12-03","«Votaciones» suma 8 votaciones de la legislatura que acaba: la reforma del artículo 49 de la Constitución, la ley de VOX contra el arraigo, el embargo de armas a Israel, la ley de multirreincidencia, el decreto fiscal por la guerra en Irán, y tres de VOX sobre «prioridad nacional» y expulsiones. Ya son 43, con sus fuentes."],
@@ -987,7 +995,7 @@ function renderGobierno(){
    <div class="gob-k"><div class="pr-card cr-f"><b>${dias}</b><span>${dias===1?"día":"días"} de Gobierno</span></div><div class="pr-card cr-f"><b>${rows.length}</b><span>promesas de campaña</span></div><div class="pr-card cr-f"><b>${meds.length}</b><span>medidas concretas del programa</span></div></div>
    <h3 class="ps-b">Estado de sus promesas de campaña</h3>
    <div class="gob-st">${ST.filter(([n])=>cnt[n]).map(([n,k,d])=>`<div class="gob-c" title="${esc(d)}"><b>${cnt[n]}</b><span class="st" style="--c:var(--${k})">${esc(n)}</span></div>`).join("")}</div>
-   ${ac?`<h3 class="ps-b">El acuerdo de gobierno</h3><p class="sub"><a href="#pactos">${esc(ac.titulo)}</a> (${fmt(ac.fecha)}), cruzado con los programas.</p>`:""}
+   ${ac?`<h3 class="ps-b">El acuerdo de gobierno</h3><p class="sub"><a href="#acuerdo/${esc(ac.id)}">${esc(ac.titulo)}</a> (${fmt(ac.fecha)}), cruzado con los programas.</p>`:""}
    <h3 class="ps-b">Últimos cambios</h3>
    ${ult.length?ult.map(r=>promHTML(r,true)).join(""):`<p class="none">Aún no hay cambios de estado: todas las promesas siguen pendientes de verificar.</p>`}
    <p class="sub" style="margin-top:16px">Todas sus promesas, en la ficha de ${ps.map(p=>`<a href="#${p.toLowerCase()}">${esc(CAND[p].n)}</a>`).join(" y ")}. Criterios: <a href="#criterios">cuándo se marca cada estado</a>.</p>`;
@@ -1016,6 +1024,13 @@ const NEGOCIACION={activa:true,partes:["PP","VOX"],titulo:"PP y VOX negocian la 
   {a:"Impuesto a las remesas",vox:[21],pp:[],d:""},
   {a:"Leyes de género",vox:[47],pp:[],d:""}]};
 /* ===== Pactos de investidura o coalición (vacío hasta que haya acuerdos) ===== */
+/* PACTOS: un objeto por acuerdo firmado. Se rellena el día que se publique el texto.
+   id (para la URL #acuerdo/<id>), titulo, tipo ("programático" | "de investidura" | "de coalición"), fecha (AAAA-MM-DD), firman ["PP","VOX"],
+   src [[nombre,url]] (texto íntegro primero), cargos [{cargo,quien,p}] si hay reparto de Gobierno,
+   puntos [{n, t (tema de TEMAS), txt (literal o resumen fiel), pag, rel ["PRG-PP-145",...] medidas relacionadas,
+            g {PP:"igual"|"parcial"|"no", VOX:...} cómo estaba en cada programa, nota, st (estado de cumplimiento, de ST; por defecto "Pendiente de verificar")}]
+   IMPORTANTE: escribirlo en JSON válido (claves entre comillas), porque también lo lee tools/build_static.py para la página /acuerdo/<id>/.
+   Lo que no entra: se calcula con los choques de NEGOCIACION y la lista opcional fuera [{p, rel:[...], nota}]. */
 const PACTOS=[];
 /* ===== En lo que coinciden (comprobado en los programas oficiales) ===== */
 const COINCIDENCIAS=[
@@ -1098,9 +1113,43 @@ function negHTML(){
 function renderPactos(){
   const el=document.getElementById("pac-list");
   if(!PACTOS.length){el.innerHTML=negHTML()+`<h3 style="margin-top:26px">Acuerdos firmados</h3><div class="note"><strong>Todavía no hay ningún acuerdo.</strong> Cuando se firme el primero, aparecerá aquí cruzado con los programas de quienes lo firman. Mientras, puedes ver <a href="#coincidencias">en lo que ya coinciden los programas</a> de los cuatro partidos.</div>`;return;}
-  el.innerHTML=negHTML()+PACTOS.map(a=>`<article class="coin"><div class="pmeta">${fmt(a.fecha)} · ${esc(a.firman.map(p=>CAND[p]?CAND[p].n:p).join(", "))}</div><h3>${esc(a.titulo)}</h3><p class="sub" style="margin:0">${(a.src||[]).map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(" · ")}</p>
-   ${a.puntos.map(pt=>`<div class="mini" style="margin-top:8px">${esc(pt.txt)}<div class="pmeta">${pt.nuevo?"No estaba en ningún programa de los firmantes":a.firman.map(p=>{const ids=(pt.rel||[]).filter(i=>i.startsWith("PRG-"+p+"-"));return `${esc(CAND[p]?CAND[p].n:p)}: ${ids.length?ids.map(i=>`<a href="#${i}">medida ${+i.split("-")[2].replace(/\D/g,"")}</a>`).join(", "):"no estaba en su programa"}`;}).join(" · ")}</div></div>`).join("")}</article>`).join("");
+  el.innerHTML=negHTML()+`<h3 style="margin-top:26px">Acuerdos firmados</h3>`+PACTOS.map(a=>{const c=acuCuenta(a);return `<a class="acu-card" href="#acuerdo/${esc(a.id)}"><div class="pmeta">${fmt(a.fecha)} · Acuerdo ${esc(a.tipo||"")} · ${esc(a.firman.map(pn).join(" y "))}</div><h3>${esc(a.titulo)}</h3>
+   <div class="acu-nums">${[[a.puntos.length,"puntos"],[c.ambos,"en los dos programas"],...a.firman.map(p=>[c.solo[p],"solo en el "+(p==="VOX"?"de VOX":"del "+p)]),[c.nuevo,"en ningún programa"]].map(([n,l])=>`<span><b>${n}</b>${esc(l)}</span>`).join("")}</div><span class="acu-go">Ver punto por punto →</span></a>`;}).join("");
 }
+/* Acuerdo firmado, punto por punto */
+const pn=p=>p==="SUMAR"?"Frente Amplio":p;
+const progDe=p=>p==="VOX"?"de VOX":p==="SUMAR"?"del Frente Amplio":"del "+p;
+function acuG(pt,p){ if(pt.g&&pt.g[p]) return pt.g[p]; return (pt.rel||[]).some(i=>i.startsWith("PRG-"+p+"-"))?"igual":"no"; }
+function acuCuenta(a){ const c={ambos:0,nuevo:0,solo:{}}; a.firman.forEach(p=>c.solo[p]=0);
+  a.puntos.forEach(pt=>{const en=a.firman.filter(p=>acuG(pt,p)!=="no"); if(en.length===a.firman.length)c.ambos++; else if(!en.length)c.nuevo++; else en.forEach(p=>c.solo[p]++);}); return c; }
+const GTXT={igual:"Estaba en su programa",parcial:"Estaba, con cambios",no:"No estaba en su programa"};
+function renderAcuerdo(id,filtro){
+  const v=document.getElementById("v-acuerdo"), a=PACTOS.find(x=>x.id.toLowerCase()===String(id||"").toLowerCase());
+  if(!a){ v.innerHTML=`<div><p class="sub" style="margin:0 0 8px"><a href="#pactos">← Pactos</a></p><h2 id="h-acu">Acuerdo no encontrado</h2><p class="sub">Todavía no hay ningún acuerdo firmado con ese nombre. <a href="#pactos">Ver la negociación</a>.</p></div>`; return; }
+  const c=acuCuenta(a), temas=TEMAS.filter(t=>a.puntos.some(pt=>pt.t===t)), f=filtro||"todos";
+  const ok=pt=>f==="todos"||(f==="ambos"&&a.firman.every(p=>acuG(pt,p)!=="no"))||(f==="nuevo"&&a.firman.every(p=>acuG(pt,p)==="no"))||(f.startsWith("solo-")&&acuG(pt,f.slice(5).toUpperCase())!=="no"&&a.firman.some(p=>acuG(pt,p)==="no"))||pt.t&&f===slugT(pt.t);
+  const med=i=>PROWS.find(m=>m.id===i);
+  const punto=pt=>{const rel=(pt.rel||[]).map(med).filter(Boolean);
+    return `<article class="acu-pt" id="acu-${esc(a.id)}-${pt.n}"><div class="pmeta">Punto ${pt.n}${pt.pag?` · pág. ${pt.pag}`:""} · ${esc(pt.t||"")} · ${esc(pt.st||"Pendiente de verificar")}</div><p class="acu-txt">${esc(pt.txt)}</p>
+      <div class="acu-g">${a.firman.map(p=>{const g=acuG(pt,p),ms=rel.filter(m=>m.p===p);return `<div class="acu-p acu-${g}"><b>${esc(pn(p))}</b><span>${GTXT[g]}</span>${ms.map(m=>`<a href="#${m.id}">Medida ${m.n}: ${esc(m.txt)}</a>`).join("")}</div>`;}).join("")}</div>
+      ${pt.nota?`<p class="sub" style="margin:8px 0 0">${esc(pt.nota)}</p>`:""}</article>`;};
+  const fuera=[]; (NEGOCIACION.choques||[]).forEach(ch=>a.firman.forEach(p=>{const ids=(ch[p.toLowerCase()]||[]).map(n=>PROWS.filter(m=>m.p===p&&m.n===n)).flat();
+    ids.forEach(m=>{ if(!a.puntos.some(pt=>(pt.rel||[]).includes(m.id))&&!fuera.some(x=>x.m.id===m.id)) fuera.push({p,m,a:ch.a}); });}));
+  (a.fuera||[]).forEach(x=>(x.rel||[]).map(med).filter(Boolean).forEach(m=>{ if(!fuera.some(y=>y.m.id===m.id)) fuera.push({p:x.p,m,a:x.nota||""}); }));
+  const chip=(k,l,n)=>`<a class="chip"${f===k?` aria-current="page"`:""} href="#acuerdo/${esc(a.id)}${k==="todos"?"":"/"+k}">${esc(l)} <b>${n}</b></a>`;
+  const vis=a.puntos.filter(ok);
+  v.innerHTML=`<div><p class="sub" style="margin:0 0 8px"><a href="#pactos">← Pactos</a></p>
+   <div class="res-kick">ACUERDO ${esc((a.tipo||"").toUpperCase())} · ${fmt(a.fecha)}</div><h2 id="h-acu">${esc(a.titulo)}</h2>
+   <p class="sub">Firman: ${esc(a.firman.map(pn).join(" y "))}. Cada punto, cruzado con los programas electorales que presentaron al 29-N. Sin valoraciones: solo si estaba o no en su programa. ${(a.src||[]).map(([n,u],i)=>`<a href="${esc(u)}" rel="noopener">${i?esc(n):"Texto íntegro ("+esc(n)+")"}</a>`).join(" · ")}</p>
+   ${a.cargos&&a.cargos.length?`<h3>Reparto del Gobierno</h3><ul class="acu-cargos">${a.cargos.map(x=>`<li><b>${esc(x.cargo)}</b> ${esc(x.quien||"")} <span class="pmeta">${esc(pn(x.p||""))}</span></li>`).join("")}</ul>`:""}
+   <div class="acu-nums big">${[[a.puntos.length,"puntos"],[c.ambos,"estaban en los dos programas"],...a.firman.map(p=>[c.solo[p],"solo en el programa "+progDe(p)]),[c.nuevo,"no estaban en ningún programa"]].map(([n,l])=>`<span><b>${n}</b>${esc(l)}</span>`).join("")}</div>
+   <div class="chips" role="group" aria-label="Filtrar puntos">${chip("todos","Todos",a.puntos.length)}${chip("ambos","En los dos",c.ambos)}${a.firman.map(p=>chip("solo-"+p.toLowerCase(),"Solo "+pn(p),c.solo[p])).join("")}${chip("nuevo","En ninguno",c.nuevo)}</div>
+   <div class="chips" role="group" aria-label="Filtrar por tema">${temas.map(t=>chip(slugT(t),t,a.puntos.filter(pt=>pt.t===t).length)).join("")}</div>
+   <div class="acu-list">${vis.map(punto).join("")||`<p class="sub">Ningún punto con ese filtro.</p>`}</div>
+   ${fuera.length?`<h3>Lo que se queda fuera</h3><p class="sub">Medidas de los programas que estaban en el centro de la negociación y no aparecen en el acuerdo. Que no figure no quiere decir que se descarte.</p><ul class="acu-fuera">${fuera.map(x=>`<li><b>${esc(pn(x.p))}</b> · ${esc(x.a)}: <a href="#${x.m.id}">medida ${x.m.n}</a>, ${esc(x.m.txt)}</li>`).join("")}</ul>`:""}
+   <p class="sub" style="margin-top:22px">Cómo lo hacemos: «estaba en su programa» quiere decir que el programa electoral recoge la misma medida; «con cambios», que la recoge con otra cifra, plazo o alcance. Cada punto pasará a tener su estado de cumplimiento, como las promesas. <a href="#metodo">Método</a></p></div>`;
+}
+const slugT=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
 /* Camino a la investidura. Solo hechos y plazos legales; "dato" se rellena cuando ocurra (con fuente). est: "hecho" | "pendiente" */
 const CAMINO={constitutiva:"2026-12-23T09:00:00Z",pasos:[
  {f:"29 nov",t:"Elecciones generales",d:"Se eligen los 350 diputados del Congreso y los senadores. Escrutinio provisional del Ministerio del Interior.",est:"hecho",dato:"",fuente:["Resultados provisionales (Interior)","https://resultados.29neleccionesgenerales.es"]},
@@ -1346,6 +1395,7 @@ function route(){
   if(a==="coincidencias"){ renderCoin(b); show("v-coincidencias","coincidencias"); window.scrollTo(0,0); return; }
   if(a==="gobierno"){ renderGobierno(); show("v-gobierno","gobierno"); window.scrollTo(0,0); return; }
   if(a==="pactos"){ renderPactos(); show("v-pactos","pactos"); window.scrollTo(0,0); return; }
+  if(a==="acuerdo"){ renderAcuerdo(b,(h.split("/")[2]||"")); show("v-acuerdo","pactos"); window.scrollTo(0,0); return; }
   if(a==="criterios"){ show("v-metodo","metodo"); const el=document.getElementById("criterios"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),30); return; }
   if(a==="investidura"){ show("v-inicio","investidura"); const el=document.getElementById("investidura"); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),60); return; }
   if(a==="parati"){ renderParati(b); show("v-parati","parati"); window.scrollTo(0,0); return; }

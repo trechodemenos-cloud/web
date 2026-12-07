@@ -238,6 +238,35 @@ for t in usados:
                      f"{t}: las promesas del Frente Amplio, el PP, el PSOE y VOX para las elecciones generales del 29-N, una al lado de otra y con fuente.", body,
                      [("Inicio", "/"), (t, None)], None, og.make(f"tema/{slug(t)}/", "Comparador · elecciones generales 29-N", f"{t}: qué promete cada partido", "4 PARTIDOS", "Frente Amplio, PP, PSOE y VOX, una al lado de otra")))
 
+# 4b) Acuerdos firmados (PACTOS, en JSON válido)
+try:
+    PACTOS = grab("PACTOS")
+except Exception:
+    PACTOS = []
+MED = {m["id"]: m for m in PROWS}
+for ac in PACTOS:
+    fir = " y ".join(P[x]["corto"] if x in P else x for x in ac["firman"])
+    def gr(pt, x):
+        if pt.get("g", {}).get(x): return pt["g"][x]
+        return "igual" if any(i.startswith(f"PRG-{x}-") for i in pt.get("rel", [])) else "no"
+    GT = {"igual": "estaba en su programa", "parcial": "estaba, con cambios", "no": "no estaba en su programa"}
+    lis = []
+    for pt in ac["puntos"]:
+        partes = []
+        for x in ac["firman"]:
+            ms = [MED[i] for i in pt.get("rel", []) if i in MED and MED[i]["p"] == x]
+            partes.append(f"<b>{e(P[x]['corto'] if x in P else x)}</b>: {GT[gr(pt, x)]}" + "".join(f' (<a href="/medida/{m["id"]}/">medida {m["n"]}</a>)' for m in ms))
+        lis.append(f'<li>{e(pt["txt"])}<small>Punto {pt["n"]}{" · pág. " + str(pt["pag"]) if pt.get("pag") else ""} · {e(pt.get("t", ""))} · ' + " · ".join(partes) + "</small></li>")
+    n_amb = sum(1 for pt in ac["puntos"] if all(gr(pt, x) != "no" for x in ac["firman"]))
+    body = f"""<h1>{e(ac['titulo'])}</h1>
+<p class="meta"><span>Acuerdo {e(ac.get('tipo', ''))}</span><span>{e(fecha(ac['fecha']))}</span><span>Firman: {e(fir)}</span></p>
+<p>{len(ac['puntos'])} puntos; {n_amb} estaban en los programas de todos los firmantes. Cada punto, cruzado con los programas electorales del 29-N.</p>
+<p>{''.join(f'<a class="btn alt" href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in ac.get('src', []))}<a class="btn" href="/#acuerdo/{e(ac['id'])}">Ver con filtros en la web interactiva</a></p>
+<h2>Punto por punto</h2><ul class="list">{''.join(lis)}</ul>"""
+    img = og.make(f"acuerdo/{ac['id']}/", f"Acuerdo {ac.get('tipo', '')} · {fir}", ac["titulo"], f"{len(ac['puntos'])} PUNTOS", f"{n_amb} estaban en los dos programas · cruzado con fuente")
+    URLS.append(page(f"acuerdo/{ac['id']}/", ac["titulo"], f"{ac['titulo']}: {len(ac['puntos'])} puntos firmados por {fir}, cruzados uno a uno con sus programas electorales.", body,
+                     [("Inicio", "/"), ("Pactos", "/#pactos"), (ac["titulo"], None)], None, img))
+
 # 5) Índice
 body = "<h1>Índice de promesas del 29-N</h1><p class=\"muted\">Todo lo recogido hasta el " + e(UPD) + ", por partido.</p>"
 body += "<h2>Por tema</h2><p>" + " · ".join(f'<a href="/tema/{slug(t)}/">{e(t)}</a>' for t in usados) + "</p>"
