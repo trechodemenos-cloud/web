@@ -252,6 +252,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .pr-c{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--rule);padding:2px 0 2px 10px}
 .pr-now{border-left-color:var(--ink)}
 .pr-y{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.pr-g{font-size:13px;font-weight:700;color:var(--ink);margin-top:-2px}.pr-gob{font-weight:700}.ip-gob{margin:4px 0 0;font-size:14.5px;font-weight:700}
 .pr-v{font-size:28px;font-weight:900;line-height:1.1}
 .pr-hoy{font-size:13.5px;font-weight:700}
 .pr-f{font-size:13.5px;color:var(--muted);line-height:1.35}
@@ -854,6 +855,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-10","El país en datos: cada cifra indica ahora qué Gobierno salía en esa fecha (2011: PSOE, Zapatero · 2018: PP, Rajoy · 2026: PSOE, Pedro Sánchez, en coalición con Sumar)."],
   ["2026-12-10","Nuevo en El país en datos: «Derechos y prestaciones», 25 derechos medibles que reconoce hoy la ley (permisos por nacimiento o fallecimiento, paro, pensiones mínimas, Ingreso Mínimo Vital, dependencia, discapacidad, derechos civiles), con su ley y su fuente, para compararlos al acabar la legislatura."],
   ["2026-12-10","Sin acuerdo PP-VOX todavía: no hay documento firmado. Camino a la investidura: los recursos de VOX contra el voto CERA paralizan la entrega de credenciales; la Junta Electoral Central resolverá entre el 11 y el 15 de diciembre. Pactos actualizado a 10/12."],
   ["2026-12-07","Mejoras: cada promesa, medida, partido y tema sale ahora con su propia imagen al compartirla en redes y mensajería. Repaso completo en móvil: enlaces y botones más fáciles de tocar y nada que se salga de la pantalla."],
@@ -1189,9 +1191,9 @@ function renderCamino(){
    Cada indicador: b (bloque), n (nombre), d (qué mide), r: {"2011":{...},"2018":{...},"2026":{...}} con v (valor), f (periodo del dato), s [fuente,url], hoy (en euros de hoy, opcional), x (aviso, opcional). fin: dato al acabar la XVI legislatura. */
 const PAIS={corte:"7 de diciembre de 2026",
  relevos:[
-  {id:"2011",t:"Diciembre de 2011",sub:"De José Luis Rodríguez Zapatero (PSOE) a Mariano Rajoy (PP)",reg:"Datos publicados antes del 21/12/2011"},
-  {id:"2018",t:"Junio de 2018",sub:"De Mariano Rajoy (PP) a Pedro Sánchez (PSOE), por moción de censura",reg:"Datos publicados antes del 1/06/2018"},
-  {id:"2026",t:"Diciembre de 2026",sub:"Sale el Gobierno de Pedro Sánchez (PSOE), en coalición con Sumar; el nuevo, pendiente de investidura",reg:"Datos publicados a 7/12/2026. Se congelarán el día que tome posesión el nuevo Gobierno"}],
+  {id:"2011",t:"Diciembre de 2011",sub:"De José Luis Rodríguez Zapatero (PSOE) a Mariano Rajoy (PP)",reg:"Datos publicados antes del 21/12/2011",gob:"PSOE · José Luis Rodríguez Zapatero"},
+  {id:"2018",t:"Junio de 2018",sub:"De Mariano Rajoy (PP) a Pedro Sánchez (PSOE), por moción de censura",reg:"Datos publicados antes del 1/06/2018",gob:"PP · Mariano Rajoy"},
+  {id:"2026",t:"Diciembre de 2026",sub:"Sale el Gobierno de Pedro Sánchez (PSOE), en coalición con Sumar; el nuevo, pendiente de investidura",reg:"Datos publicados a 7/12/2026. Se congelarán el día que tome posesión el nuevo Gobierno",gob:"PSOE · Pedro Sánchez (en coalición con Sumar)",gobc:"PSOE · Pedro Sánchez"}],
  precios:{"2011":"35,6 %","2018":"27,9 %"},
 ind:[
  {b:"Empleo",n:"Tasa de paro",d:"Encuesta de Población Activa del INE.",r:{
@@ -1299,16 +1301,16 @@ const DERECHOS={"corte": "10 de diciembre de 2026", "bloques": [{"b": "Trabajo y
 function renderPais(){
   const v=document.getElementById("v-pais"); if(!v) return;
   const bl=[...new Set(PAIS.ind.map(x=>x.b))], R=PAIS.relevos;
-  const cell=(c,rid)=>!c?"":`<div class="pr-c${rid==="2026"?" pr-now":""}"><span class="pr-y">${esc(R.find(r=>r.id===rid).t)}</span><b class="pr-v">${esc(c.v)}</b>${c.hoy?`<span class="pr-hoy">${esc(c.hoy)} de hoy</span>`:""}<span class="pr-f">${esc(c.f)}</span>${c.s?`<a class="pr-s" href="${esc(c.s[1])}" rel="noopener">${esc(c.s[0])}</a>`:""}</div>`;
+  const cell=(c,rid)=>!c?"":`<div class="pr-c${rid==="2026"?" pr-now":""}"><span class="pr-y">${esc(R.find(r=>r.id===rid).t)}</span><span class="pr-g">${esc(R.find(r=>r.id===rid).gobc||R.find(r=>r.id===rid).gob)}</span><b class="pr-v">${esc(c.v)}</b>${c.hoy?`<span class="pr-hoy">${esc(c.hoy)} de hoy</span>`:""}<span class="pr-f">${esc(c.f)}</span>${c.s?`<a class="pr-s" href="${esc(c.s[1])}" rel="noopener">${esc(c.s[0])}</a>`:""}</div>`;
   v.innerHTML=`<div class="res-kick">LOS RELEVOS DE GOBIERNO, EN DATOS</div><h2 id="h-pais">El país en datos</h2>
    <p class="sub">Cómo estaba España cada vez que cambió el Gobierno: los mismos 15 indicadores, con los últimos datos oficiales que se habían publicado en ese momento. Cuando acabe la XVI legislatura, añadiremos cómo la deja el Gobierno que salga de la investidura.</p>
-   <div class="pr-rel">${R.map(r=>`<div><b>${esc(r.t)}</b><span>${esc(r.sub)}</span><small>${esc(r.reg)}</small></div>`).join("")}</div>
-   <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su periodo y su fuente oficial. Los euros de 2011 y de 2018 no valen lo mismo que hoy: desde entonces los precios han subido un ${PAIS.precios["2011"]} y un ${PAIS.precios["2018"]} (IPC del INE, cálculo propio), y por eso salario mínimo y pensiones llevan también su valor «en euros de hoy». Estos números dependen de muchas cosas (la economía mundial, las comunidades autónomas, el Banco Central Europeo…), así que no atribuimos cada cifra a un Gobierno: damos los datos para que cada cual saque sus conclusiones.</div>
+   <div class="pr-rel">${R.map(r=>`<div><b>${esc(r.t)}</b><span class="pr-gob">Gobierno saliente: ${esc(r.gob)}</span><span>${esc(r.sub)}</span><small>${esc(r.reg)}</small></div>`).join("")}</div>
+   <div class="note"><strong>Cómo leerlo.</strong> Cada dato lleva su periodo y su fuente oficial. Los euros de 2011 y de 2018 no valen lo mismo que hoy: desde entonces los precios han subido un ${PAIS.precios["2011"]} y un ${PAIS.precios["2018"]} (IPC del INE, cálculo propio), y por eso salario mínimo y pensiones llevan también su valor «en euros de hoy». Estos números dependen de muchas cosas (la economía mundial, las comunidades autónomas, el Banco Central Europeo…), así que indicamos qué Gobierno había en cada fecha, pero no le atribuimos cada cifra: damos los datos para que cada cual saque sus conclusiones.</div>
    <a class="cr-go" href="#corrupcion"><span class="res-kick">NUEVO</span><b>Corrupción: lo que dicen los juzgados →</b><span>Sentencias y personas condenadas en firme por corrupción pública, con datos oficiales del CGPJ.</span></a>
    <a class="cr-go" href="#derechos"><span class="res-kick">NUEVO</span><b>Derechos y prestaciones →</b><span>25 derechos medibles que reconoce hoy la ley: permisos, paro, pensiones, Ingreso Mínimo Vital, dependencia, discapacidad y derechos civiles.</span></a>
    ${bl.map(b=>`<h3 class="ps-b">${esc(b)}</h3>${PAIS.ind.filter(x=>x.b===b).map(x=>`
      <article class="pr-card"><div class="pr-h"><div class="ps-n">${esc(x.n)}</div><div class="pr-d">${esc(x.d)}</div></div>
-     <div class="pr-row">${R.map(r=>cell(x.r[r.id],r.id)).join("")}<div class="pr-c pr-fin"><span class="pr-y">Al acabar la legislatura</span><b class="pr-v">${x.fin?esc(x.fin):"Pendiente"}</b></div></div>
+     <div class="pr-row">${R.map(r=>cell(x.r[r.id],r.id)).join("")}<div class="pr-c pr-fin"><span class="pr-y">Al acabar la legislatura</span><span class="pr-g">Gobierno por formar</span><b class="pr-v">${x.fin?esc(x.fin):"Pendiente"}</b></div></div>
      ${x.x?`<p class="pr-x">⚠ ${esc(x.x)}</p>`:""}</article>`).join("")}`).join("")}
    ${derHTML()}
    <p class="sub" style="margin-top:18px">Cómo elegimos y tratamos cada dato: <a href="#m-pais">método de «El país en datos»</a>. ¿Echas en falta algún indicador o has visto un error? Escríbenos a <a href="mailto:info@trechodemenos.es">info@trechodemenos.es</a>.</p>`;
@@ -1316,7 +1318,7 @@ function renderPais(){
 function derHTML(){
   const D=DERECHOS, n=D.bloques.reduce((a,b)=>a+b.items.length,0);
   return `<section id="derechos" class="der"><div class="res-kick">LO QUE RECONOCE LA LEY HOY</div><h2>Derechos y prestaciones</h2>
-   <p class="sub">${n} derechos medibles que tiene hoy cualquier persona en España, como trabajadora, pensionista, persona con discapacidad o en su vida civil, con la ley que los fija. Datos a ${esc(D.corte)}. Al acabar la XVI legislatura los volveremos a mirar para ver qué ha cambiado.</p>
+   <p class="sub">${n} derechos medibles que tiene hoy cualquier persona en España, como trabajadora, pensionista, persona con discapacidad o en su vida civil, con la ley que los fija. Datos a ${esc(D.corte)} (Gobierno saliente: ${esc(PAIS.relevos.find(r=>r.id==="2026").gob)}). Al acabar la XVI legislatura los volveremos a mirar para ver qué ha cambiado.</p>
    <div class="der-idx">${D.bloques.map((b,i)=>`<a href="#derechos" data-der="${i}">${esc(b.b)} <b>${b.items.length}</b></a>`).join("")}</div>
    ${D.bloques.map((b,i)=>`<h3 class="ps-b" id="der-${i}">${esc(b.b)}</h3><div class="der-grid">${b.items.map(x=>`<article class="der-card">
      <div class="ps-n">${esc(x.n)}</div><b class="der-v">${esc(x.v)}</b><p class="der-d">${esc(x.d)}</p>
@@ -1329,7 +1331,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-der]"); if
 function renderIniPais(){
   const box=document.getElementById("ini-pais"); if(!box) return;
   const pick=["Tasa de paro","Salario mínimo (SMI)","Inflación (IPC)","Precio de la vivienda"].map(n=>PAIS.ind.find(x=>x.n===n));
-  box.innerHTML=`<section class="ip-box"><div class="ip-head"><div><div class="res-kick">PUNTO DE PARTIDA</div><h2>El país al empezar la legislatura</h2></div><a class="ip-more" href="#pais">Comparar con 2011 y 2018 →</a></div>
+  box.innerHTML=`<section class="ip-box"><div class="ip-head"><div><div class="res-kick">PUNTO DE PARTIDA</div><h2>El país al empezar la legislatura</h2><p class="ip-gob">Lo que deja el Gobierno saliente: ${esc(PAIS.relevos.find(r=>r.id==="2026").gob)}</p></div><a class="ip-more" href="#pais">Comparar con 2011 y 2018 →</a></div>
    <div class="ip-grid">${pick.map(x=>`<a class="ip-k" href="#pais"><span>${esc(x.n)}</span><b>${esc(x.r["2026"].v)}</b><small>${esc(x.r["2026"].f.split(" · ")[0])}</small></a>`).join("")}</div></section>`;
 }
 function renderJornada(){
