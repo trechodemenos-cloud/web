@@ -290,6 +290,21 @@ if os.path.exists(B23P):
         body += "".join(f'<li><a href="/#{e(b["id"])}">{e(b["txt"][:220])}{"…" if len(b["txt"])>220 else ""}</a><small>{e(b["t"])} · {e(b["st"])} · {e(b["id"])}</small></li>' for b in xs) + "</ul>"
     URLS.append(page("balance-2023/", "Balance de las promesas de 2023", "Qué prometieron el PP, el PSOE, Sumar y VOX en 2023 y qué se hizo en la legislatura 2023-2026, con la prueba de cada promesa.", body, [("Inicio", "/"), ("Balance 2023", None)]))
 
+# Guía: cómo se forma el Gobierno (desde la sección v-guia del index)
+mG = re.search(r'<section class="view" id="v-guia"[^>]*>(.*?)\n  </section>', SRC, re.S)
+if mG:
+    g = mG.group(1)
+    g = re.sub(r'<p class="sub" style="margin:0 0 8px">.*?</p>', '', g, count=1, flags=re.S)
+    g = re.sub(r'<nav class="gu-idx">.*?</nav>', '', g, flags=re.S)
+    g = re.sub(r'<div class="gu-calc">.*?</div>\s*</div>', '', g, flags=re.S)
+    g = re.sub(r'<h2 id="h-gu">.*?</h2>', '', g, flags=re.S)
+    g = re.sub(r'<span class="gu-n">\d+</span>', '', g)
+    g = '<h1>Cómo se forma el Gobierno</h1>' + g
+    g = g.replace('href="#', 'href="/#').replace('<h3', '<h2').replace('</h3>', '</h2>').replace('<h4', '<h3').replace('</h4>', '</h3>')
+    g = g.replace('Prueba cualquier reparto de votos y mira qué pasaría en cada votación. Es una calculadora de las reglas, no una previsión:', 'En la web hay una calculadora para probar cualquier reparto de votos (<a href="/#guia/cuentas">ir a la calculadora</a>). Es una calculadora de las reglas, no una previsión:')
+    img = og.make("como-se-forma-el-gobierno/", "Después del 29-N · guía", "Cómo se forma el Gobierno: Cortes e investidura, paso a paso", "GUÍA", "Con el artículo de cada regla · sin pronósticos")
+    URLS.append(page("como-se-forma-el-gobierno/", "Cómo se forma el Gobierno tras el 29-N", "Qué pasa el 23 de diciembre en el Congreso y el Senado (Mesa, votaciones, juramento) y cómo funciona la investidura: mayoría absoluta de 176, mayoría simple 48 horas después y plazo de dos meses.", g, [("Inicio", "/"), ("Cómo se forma el Gobierno", None)], None, img))
+
 from email.utils import format_datetime
 from datetime import datetime, timezone
 def rfc(d):
