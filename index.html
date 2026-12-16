@@ -351,6 +351,20 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 .gu-calc{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:var(--sheet);border:1.5px solid var(--rule);border-radius:12px;padding:16px;margin:10px 0 0}
 .gu-calc label{display:flex;flex-direction:column;font-weight:700;font-size:14px;gap:4px}.gu-calc input{width:96px;font:inherit;font-size:18px;padding:6px 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
 #gu-res{flex:1 1 100%;line-height:1.55}#gu-res b.ok{color:var(--ok)}#gu-res b.no{color:var(--bad)}
+.ahora{background:var(--sheet);border:1.5px solid var(--ink);border-radius:12px;padding:22px 24px;margin:8px 0 22px}
+.ah-head h2{margin:2px 0 4px}.ah-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0 18px}
+.ah-t{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--rule);border-radius:10px;padding:16px;text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .15s}
+.ah-t:hover,.ah-t:focus-visible{border-color:var(--ink)}.ah-t.ah-y{background:var(--hl);border-color:var(--ink);color:#14181f}.ah-t.ah-y .ah-k,.ah-t.ah-y .ah-go{color:#14181f}
+.ah-k{font-family:var(--mono,monospace);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ah-t b{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.1}.ah-d{font-size:14.5px;line-height:1.45}.ah-go{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ah-nov h3{margin:0 0 6px;font-size:17px}.ah-nov ul{list-style:none;margin:0 0 10px;padding:0}.ah-nov li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;line-height:1.45}
+.resmini{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;background:var(--sheet);border:1.5px solid var(--rule);border-radius:10px;padding:18px 22px;margin:0 0 22px}
+.rm-hemi svg{width:100%;height:auto}.rm-b h2{margin:2px 0 10px}.rm-chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.rm-chips span{display:inline-flex;align-items:center;gap:6px}.rm-chips i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cm-tog{font:inherit;font-weight:700;font-size:14px;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;margin:6px 0 10px;color:var(--ink);cursor:pointer;min-height:38px}
+.cm-list li.cm-hecho{display:none}.cm-list.cm-open li.cm-hecho{display:grid}
+#res-full .resbox{margin-top:0}
+@media (max-width:900px){.ah-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ah-grid{grid-template-columns:1fr}.ahora{padding:18px 16px}.resmini{grid-template-columns:1fr;gap:10px}.rm-hemi{max-width:280px;margin:0 auto}.ah-nov li{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -370,7 +384,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 
 <main id="main" class="wrap">
   <section class="view" id="v-inicio" aria-labelledby="h-ini">
-    <div id="jornada"></div><div id="ini-part" hidden></div><div id="ini-res" hidden></div><div id="ini-camino" hidden></div><div id="ini-pais"></div>
+    <div id="jornada"></div><div id="ini-ahora"></div><div id="ini-camino" hidden></div><div id="ini-res" hidden></div><div id="ini-part" hidden></div><div id="ini-pais"></div>
     <h2 id="h-ini">Lo que prometieron para el 29‑N</h2>
     <p class="lede">Los compromisos que hicieron el Frente Amplio, el PP, el PSOE y VOX en la campaña (sus candidatos, portavoces y programas), con fecha, lugar y fuente. Ya se ha votado: ahora toca comprobar, durante la legislatura, si se cumplen, con la prueba enlazada.</p>
     <p class="sub" id="ini-stats"></p>
@@ -887,6 +901,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-16","Nueva portada: el bloque «Ahora mismo» resume en cuatro datos dónde está la formación del Gobierno. Debajo, el camino a la investidura (con los pasos ya hechos plegados) y los resultados del 29-N en versión compacta, con el detalle completo a un clic."],
   ["2026-12-16","Camino a la investidura: electos proclamados y entrega de credenciales en marcha (hasta el 22/12). VOX recurre ante el Supremo el resultado de Melilla. Nuevo paso: la Diputación Permanente del 22/12 vota los últimos cuatro decretos, entre ellos el de los permisos por duelo y nacimiento."],
   ["2026-12-16","Negociación PP-VOX: hitos del 14 al 16 de diciembre (traspaso de poderes, reparto de la Mesa del Congreso, Melilla). Sigue sin acuerdo firmado."],
   ["2026-12-13","Nueva guía «Cómo se forma el Gobierno»: qué pasa el 23 de diciembre en el Congreso y el Senado, la investidura paso a paso y una calculadora de las mayorías, con el artículo de cada regla."],
@@ -1222,6 +1237,27 @@ const CAMINO={constitutiva:"2026-12-23T09:00:00Z",pasos:[
  {f:"Sin fecha fija",t:"Debate y votación de investidura",guia:"investidura",d:"En la primera votación hace falta mayoría absoluta (176). Si no la logra, 48 horas después basta con más síes que noes.",est:"pendiente",dato:"",fuente:["Constitución, art. 99.2 y 99.3","https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"]},
  {f:"2 meses",t:"Plazo límite",d:"Si en los dos meses siguientes a la primera votación ningún candidato es investido, se disuelven las Cortes y se repiten las elecciones.",est:"pendiente",dato:"",fuente:["Constitución, art. 99.5","https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"]}
 ]};
+function renderAhora(){
+  const box=document.getElementById("ini-ahora"); if(!box) return;
+  if(!RESULTADOS||!CAMINO){box.innerHTML="";return;}
+  const next=CAMINO.pasos.find(p=>p.est!=="hecho"), hechos=CAMINO.pasos.filter(p=>p.est==="hecho").length;
+  const ms=Date.parse(CAMINO.constitutiva)-Date.now(), dias=Math.ceil(ms/864e5);
+  const N=NEGOCIACION, ult=N&&N.hitos&&N.hitos.length?N.hitos[N.hitos.length-1]:null;
+  const g26=(PAIS.relevos.find(r=>r.id==="2026")||{}).gob||"";
+  const firmado=PACTOS&&PACTOS.length;
+  const nov=NOVEDADES.slice(0,4);
+  box.innerHTML=`<section class="ahora">
+   <div class="ah-head"><div><div class="res-kick">DESPUÉS DEL 29-N · ACTUALIZADO EL ${fmt(N&&N.corte||CAMINO.constitutiva)}</div><h2>Ahora mismo</h2>
+   <p class="sub">Dónde está la formación del nuevo Gobierno, en cuatro datos. Todo con su fuente, sin pronósticos.</p></div></div>
+   <div class="ah-grid">
+    <a class="ah-t ah-y" href="#investidura"><span class="ah-k">Lo siguiente</span><b>${next?esc(next.t):"—"}</b><span class="ah-d">${next?esc(next.f):""}${ms>0?` · faltan <strong>${dias}</strong> ${dias===1?"día":"días"} para que se constituyan las Cortes`:""}</span><span class="ah-go">${hechos} de ${CAMINO.pasos.length} pasos hechos · ver el camino →</span></a>
+    <a class="ah-t" href="#pactos"><span class="ah-k">¿Hay acuerdo ${N?esc(N.partes.join("-")):""}?</span><b>${firmado?"Sí":"Todavía no"}</b><span class="ah-d">${firmado?"Acuerdo firmado: compáralo con los programas.":ult?`Último paso (${fmt(ult[0])}): ${esc(ult[1].length>150?ult[1].slice(0,ult[1].lastIndexOf(" ",150))+"…":ult[1])}`:""}</span><span class="ah-go">${firmado?"Ver el acuerdo →":"Ver la negociación paso a paso →"}</span></a>
+    <a class="ah-t" href="#pais"><span class="ah-k">Gobierno</span><b>En funciones</b><span class="ah-d">${esc(g26)}, hasta que tome posesión el nuevo (Constitución, art. 101.2).</span><span class="ah-go">Cómo deja el país, en datos →</span></a>
+    <a class="ah-t" href="#derechos"><span class="ah-k">Tus derechos hoy</span><b>${DERECHOS.bloques.reduce((a,b)=>a+b.items.length,0)} medidos</b><span class="ah-d">Permisos, paro, pensiones, ayudas y derechos civiles, a ${esc(DERECHOS.corte)}, para comparar al final de la legislatura.</span><span class="ah-go">Ver derechos y prestaciones →</span></a>
+   </div>
+   <div class="ah-nov"><h3>Últimos cambios</h3><ul>${nov.map(([d,t])=>`<li><span class="cm-f">${fmt(d)}</span><span>${esc(t)}</span></li>`).join("")}</ul><a href="#novedades" class="cgo">Todas las novedades →</a> &nbsp; <a href="#guia" class="cgo">Cómo se forma el Gobierno →</a></div>
+  </section>`;
+}
 function renderCamino(){
   const box=document.getElementById("ini-camino"); if(!box) return;
   if(!RESULTADOS){box.hidden=true;return;} box.hidden=false;
@@ -1230,7 +1266,7 @@ function renderCamino(){
   const cuenta=ms>0?`<div class="cm-count"><b>${dias}</b><span>${dias===1?"día":"días"} para que se constituyan las Cortes<br>23 de diciembre, 10:00 (9:00 en Canarias)</span></div>`:"";
   box.innerHTML=`<section class="camino" id="investidura"><div class="cm-head"><div><div class="res-kick">DESPUÉS DEL 29-N</div><h2>Camino a la investidura</h2>
    <p class="sub">Los pasos que marcan la Constitución y las leyes hasta que haya Gobierno. Lo iremos completando con lo que pase, con la fuente de cada dato. Sin pronósticos. <a href="#guia">Guía: cómo se forma el Gobierno →</a></p><p class="sub" style="margin-top:6px"><b>Mientras tanto:</b> el Gobierno actual, presidido por Pedro Sánchez, sigue en funciones hasta que tome posesión el nuevo (Constitución, art. 101.2), aunque él haya dejado la secretaría general del PSOE y no vaya a recoger su acta.</p></div>${cuenta}</div>
-   <ol class="cm-list">${CAMINO.pasos.map((p,i)=>{const st=p.est==="hecho"?"hecho":(i===next?"prox":"pend");
+   ${next>0?`<button class="cm-tog" type="button" aria-expanded="false" onclick="const l=this.nextElementSibling;l.classList.toggle('cm-open');this.setAttribute('aria-expanded',l.classList.contains('cm-open'));this.textContent=l.classList.contains('cm-open')?'Ocultar los pasos ya hechos':'Ver los ${next} pasos ya hechos';">Ver los ${next} pasos ya hechos</button>`:""}<ol class="cm-list">${CAMINO.pasos.map((p,i)=>{const st=p.est==="hecho"?"hecho":(i===next?"prox":"pend");
      return `<li class="cm-${st}"><span class="cm-f">${esc(p.f)}</span><div class="cm-b"><div class="cm-t"><b>${esc(p.t)}</b><span class="cm-e">${st==="hecho"?"Hecho":st==="prox"?"Lo siguiente":"Pendiente"}</span></div>
      <p>${esc(p.d)}</p>${p.dato?`<p class="cm-dato">${esc(p.dato)}</p>`:""}<a class="cm-src" href="${esc(p.fuente[1])}" rel="noopener">${esc(p.fuente[0])}</a>${p.guia?` · <a class="cm-src" href="#guia/${p.guia}">Cómo funciona</a>`:""}</div></li>`;}).join("")}</ol></section>`;
 }
@@ -1431,7 +1467,10 @@ function renderResultados(){
   const e23=x=>ESC2023[x.p]??ESC2023[x.n];
   const ini=x=>x.p&&CAND[x.p]?CAND[x.p].ini:"";
   const dif=x=>{const o=e23(x);if(o==null)return `<span class="dl new">nuevo</span>`;const d=x.esc-o;return `<span class="dl ${d>0?"up":d<0?"down":"eq"}">${d>0?"▲ +"+d:d<0?"▼ "+d:"= 0"}</span>`;};
-  box.innerHTML=`<section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N · ${R.oficial?"ESCRUTINIO GENERAL (OFICIAL)":R.ajuste?"ESCAÑOS TRAS EL ESCRUTINIO GENERAL":"ESCRUTINIO PROVISIONAL"}</div><h2>Resultados</h2></div>
+  const mini=`<section class="resmini"><div class="rm-hemi">${hemiSVG(ps,tot)}</div><div class="rm-b"><div class="res-kick">RESULTADOS DEL 29-N · ${R.ajuste?esc(R.ajuste.sub.split(" · ")[0]).toUpperCase():"ESCRUTINIO"}</div><h2>Así queda el Congreso</h2>
+   <div class="rm-chips">${ps.map(x=>`<span><i style="background:${x.col}"></i>${esc(x.n)} <b>${x.esc}</b></span>`).join("")}</div>
+   <p class="sub">Mayoría absoluta: 176. <button class="cm-tog" type="button" aria-expanded="false" onclick="const f=document.getElementById('res-full');f.hidden=!f.hidden;this.setAttribute('aria-expanded',!f.hidden);this.textContent=f.hidden?'Ver resultados completos (votos, participación y las cuentas)':'Ocultar resultados completos';">Ver resultados completos (votos, participación y las cuentas)</button></p></div></section>`;
+  box.innerHTML=mini+`<div id="res-full" hidden><section class="resbox"><div class="res-head"><div><div class="res-kick">ELECCIONES GENERALES · 29-N · ${R.oficial?"ESCRUTINIO GENERAL (OFICIAL)":R.ajuste?"ESCAÑOS TRAS EL ESCRUTINIO GENERAL":"ESCRUTINIO PROVISIONAL"}</div><h2>Resultados</h2></div>
      ${R.ajuste?`<div class="res-esc"><b>${esc(R.ajuste.cab)}</b><span>${esc(R.ajuste.sub)}</span><i style="width:100%"></i>`:`<div class="res-esc"><b>${esc(R.escrutado)}</b><span>${/\d/.test(R.escrutado)?"escrutado":"escrutinio"}${R.hora?` · ${esc(R.hora)}`:""}</span><i style="width:${parseFloat((String(R.escrutado).match(/[\d.,]+/)||["0"])[0].replace(",","."))||0}%"></i>`}</div></div>
    <div class="res-grid"><div class="res-hemi">${hemiSVG(ps,tot)}</div>
      <div class="res-bars">${ps.map(x=>`<div class="rb"><div class="rb-top">${x.p&&CAND[x.p]?`<a href="#${x.p.toLowerCase()}" class="rb-ini" style="background:${x.col}">${esc(ini(x))}</a>`:`<span class="rb-ini" style="background:${x.col}">${esc(ini(x))}</span>`}<span class="rb-n">${esc(x.n)}</span><span class="rb-esc">${x.esc}</span>${dif(x)}</div>
@@ -1441,7 +1480,7 @@ function renderResultados(){
    <h3>Las cuentas</h3><p class="sub">Marca las candidaturas que quieras sumar. Para la investidura hace falta mayoría absoluta (176 de ${tot}) en la primera votación, o más síes que noes en la segunda. Es solo aritmética: no indicamos quién debería pactar con quién.</p>
    <div class="chips" id="sumchips">${ps.map((x,i)=>`<button type="button" class="chip" aria-pressed="false" data-i="${i}" style="--pc:${x.col}"><i class="dot" style="background:${x.col}"></i>${esc(x.n)} <b>${x.esc}</b></button>`).join("")}</div>
    <div class="seats" id="sumbar"></div><div class="sumbox" id="sumtxt"></div>
-   <p class="sub">¿Y ahora? <a href="#temas">Lo que prometió cada uno, tema a tema</a> · <a href="#pactos">Pactos</a>, cuando los haya, cruzados con los programas.</p></section>`;
+   <p class="sub">¿Y ahora? <a href="#temas">Lo que prometió cada uno, tema a tema</a> · <a href="#pactos">Pactos</a>, cuando los haya, cruzados con los programas.</p></section></div>`;
   const upd=()=>{const on=[...box.querySelectorAll('#sumchips .chip[aria-pressed="true"]')].map(b=>ps[+b.dataset.i]);const n=on.reduce((a,x)=>a+x.esc,0);
     document.getElementById("sumbar").innerHTML=on.map(x=>`<span style="width:${x.esc/tot*100}%;background:${x.col}"></span>`).join("")+`<span class="off" style="width:${(tot-n)/tot*100}%"></span><i class="m176"></i>`;
     const t=document.getElementById("sumtxt");t.className="sumbox"+(on.length?(n>=176?" ok":" ko"):"");
@@ -1502,7 +1541,7 @@ let gqT; document.getElementById("gq").addEventListener("input",e=>{clearTimeout
 const tt=document.getElementById("totop");
 window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>900),{passive:true});
 tt.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); renderCamino(); renderIniPais(); setInterval(()=>{renderJornada();renderParticipacion();renderCamino();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
+renderInicio(); renderJornada(); renderParticipacion(); renderResultados(); renderCamino(); renderAhora(); renderIniPais(); setInterval(()=>{renderJornada();renderParticipacion();renderCamino();renderAhora();},60000); renderVotos(); renderProgramas(); renderMetodo(); route();
 window.addEventListener("hashchange",route);
 /* Enlaces externos (fuentes, PDFs, redes): siempre en pestaña nueva */
 document.addEventListener("click",e=>{const l=e.target.closest("a[href]"); if(l&&/^https?:/i.test(l.href)&&l.host!==location.host){l.target="_blank"; l.rel="noopener noreferrer";}},true);
