@@ -372,7 +372,7 @@ nav.tabs a{min-height:44px;display:inline-flex;align-items:center}
 <header class="wrap mast">
   <div class="mastrow">
     <a class="brandrow" href="#inicio" aria-label="TrechoDeMenos, inicio"><svg class="logo" viewBox="200 250 680 580" role="img" aria-label="Logo de TrechoDeMenos: los postes DICHO y HECHO unidos por un trazo amarillo que no llega al final"><rect x="200" y="250" width="170" height="580" fill="var(--ink)"/><rect x="710" y="250" width="170" height="580" fill="var(--ink)"/><rect x="370" y="490" width="230" height="100" fill="var(--hl)"/><rect x="622" y="522" width="22" height="36" fill="var(--ink)"/><rect x="662" y="522" width="22" height="36" fill="var(--ink)"/><text x="285" y="540" transform="rotate(-90 285 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">DICHO</text><text x="795" y="540" transform="rotate(-90 795 540)" text-anchor="middle" dominant-baseline="central" font-family="Schibsted Grotesk, Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="2" fill="var(--paper)">HECHO</text></svg><div><h1 class="brand">Trecho<span>DeMenos</span></h1><p class="tag">Lo que va del dicho al hecho</p></div></a>
-    <div class="upd">Elecciones generales · 29 nov 2026<br><span id="upd">Actualizado el 23/12/2026</span></div>
+    <div class="upd">XVI legislatura · desde el 23 dic 2026<br><span id="upd">Actualizado el 23/12/2026</span></div>
   </div>
 </header>
 <div class="bar"><div class="wrap barin">
@@ -901,6 +901,7 @@ document.addEventListener("click",e=>{
 
 /* Novedades: hitos de la web y compromisos de campaña por día */
 const NOVEDADES=[
+  ["2026-12-23","La cabecera de la web pasa de «Elecciones generales · 29 nov 2026» a «XVI legislatura», que empezó con la constitución de las Cortes."],
   ["2026-12-23","Constituidas las Cortes de la XVI legislatura: Cayetana Álvarez de Toledo (PP) preside el Congreso con 186 votos y Pedro Rollán (PP), el Senado. La Mesa del Congreso queda con 3 puestos del PP, 3 del PSOE, 2 de VOX y 1 de ERC. Resultados completos en el Camino a la investidura."],
   ["2026-12-23","Derechos y prestaciones: la Diputación Permanente convalidó el 22/12 el decreto de los permisos (duelo de 10 días hábiles, 20 semanas por nacimiento desde marzo de 2027 y el día para acompañar en la eutanasia). Quitamos el aviso de «pendiente de convalidación»."],
   ["2026-12-21","Primer acuerdo PP-VOX: el PP presidirá el Congreso y el Senado y VOX entra en las dos Mesas. El acuerdo de programa no llegará antes del 23/12. Actualizados la negociación, el paso del 23 de diciembre y las fechas previstas para las consultas del Rey y la investidura."],
@@ -1257,7 +1258,7 @@ function renderAhora(){
   const firmado=PACTOS&&PACTOS.length;
   const nov=NOVEDADES.slice(0,4);
   box.innerHTML=`<section class="ahora">
-   <div class="ah-head"><div><div class="res-kick">DESPUÉS DEL 29-N · ACTUALIZADO EL ${fmt(N&&N.corte||CAMINO.constitutiva)}</div><h2>Ahora mismo</h2>
+   <div class="ah-head"><div><div class="res-kick">XVI LEGISLATURA · ACTUALIZADO EL ${fmt(N&&N.corte||CAMINO.constitutiva)}</div><h2>Ahora mismo</h2>
    <p class="sub">Dónde está la formación del nuevo Gobierno, en cuatro datos. Todo con su fuente, sin pronósticos.</p></div></div>
    <div class="ah-grid">
     <a class="ah-t ah-y" href="#investidura"><span class="ah-k">Lo siguiente</span><b>${next?esc(next.t):"—"}</b><span class="ah-d">${next?esc(next.f):""}${ms>0?` · faltan <strong>${dias}</strong> ${dias===1?"día":"días"} para que se constituyan las Cortes`:""}</span><span class="ah-go">${hechos} de ${CAMINO.pasos.length} pasos hechos · ver el camino →</span></a>
